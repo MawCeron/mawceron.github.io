@@ -36,7 +36,7 @@ const PROJECTS = {
       image: "wassup/chat-dark.png",
       size: [1280, 720],
       alt: "A group chat in Wassup, dark style: a photo, a link preview, a reply and a mention, next to a list of chats with unread counts",
-      version: "v0.1.0",
+      version: "v0.2.0",
       meta: "Go, Rust, GTK 4 and libadwaita. GPL‑3.0 license.",
       page: "wassup/",
       repo: GITHUB + "/Wassup",
@@ -66,6 +66,18 @@ const PROJECTS = {
       blurb: "Definitely Not Road Fighter: a top-down driving game in the spirit of Road Fighter, built in Go with Ebitengine.",
       meta: "Go. Early development.",
       repo: GITHUB + "/dnrf",
+    },
+    {
+      name: "Myne",
+      blurb: "A desktop editor for groff documents written with the mom macros. Write on the left, read the PDF on the right; every save compiles it.",
+      meta: "Rust, GTK 4 and libadwaita. GPL‑3.0 license. Early development.",
+      repo: "https://github.com/calmecac-dev/myne",
+    },
+    {
+      name: "Michi Linux",
+      blurb: "An independent, minimalist GNU/Linux distribution built from Linux From Scratch, with systemd, XBPS packages, a labwc Wayland desktop and a small set of its own apps, like the sysnyan system monitor.",
+      meta: "Linux From Scratch. Early development.",
+      repo: "https://github.com/michi-linux",
     },
   ],
 };
