@@ -34,8 +34,8 @@ const PROJECTS = {
       accent: "#2ec27e",  // the app icon's green (GNOME Green 4)
       blurb: "An unofficial, native WhatsApp client for GNOME. No web view: the daemon and the window use about 64 MB together, where clients that wrap WhatsApp Web use hundreds.",
       image: "wassup/chat-dark.png",
-      size: [1280, 720],
-      alt: "A group chat in Wassup, dark style: a photo, a link preview, a reply and a mention, next to a list of chats with unread counts",
+      size: [1280, 1000],
+      alt: "A group chat in Wassup, dark style: a link preview, a voice note with its waveform, a forwarded message, a deleted one, an edited reply and a mention, next to a list of chats with unread counts",
       version: "v0.2.0",
       meta: "Go, Rust, GTK 4 and libadwaita. GPL‑3.0 license.",
       page: "wassup/",
