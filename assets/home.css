@@ -127,7 +127,7 @@ code, .code { font-family: var(--code); }
 .other:hover { text-decoration: none; background: var(--surface-2); }
 .other .name { flex: 0 0 180px; font-size: 16px; font-weight: 600; color: var(--fg); }
 .other .desc { flex: 1 1 380px; font-size: 16px; line-height: 1.65; }
-.other .stack { flex: 0 0 auto; font-size: 14px; color: var(--muted); }
+.other .stack { flex: 0 0 240px; font-size: 14px; color: var(--muted); }
 .other .stack.warn { color: var(--pink); }
 .other .go { flex: 0 0 auto; font-size: 14px; color: var(--blue); }
 .other .go { display: inline-flex; align-items: center; gap: 6px; }
