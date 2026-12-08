@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIS</title>
+<meta name="description" content="AIS, the Attention Interrupt System, covers every monitor at the times you choose with a message you wrote earlier. For eight seconds there is nothing to click. Linux and Windows.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a href="../">← mawceron.github.io</a>
+  <a href="https://github.com/MawCeron/ais">Source</a>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-text">
+      <p class="name"><img src="icon.svg" width="40" height="40" alt=""> AIS <span>Attention Interrupt System</span></p>
+      <h1>Stop when you said you would.</h1>
+      <p class="sub">AIS covers every monitor at the times you choose, with a message you wrote earlier. For eight seconds there's nothing to click and the keyboard does nothing. Then a Dismiss button shows up somewhere, on one of the screens.</p>
+      <div class="actions">
+        <button type="button" class="btn primary" id="try">Try an interrupt</button>
+        <a class="btn" href="#install">Install</a>
+      </div>
+      <p class="hint">In this page, Esc ends it early. On your desktop, nothing does.</p>
+    </div>
+    <svg class="ring" viewBox="-80 -80 160 160" role="img" aria-label="The AIS icon: a ring that closes over eight seconds, then a white dot appears">
+      <circle class="track" r="60"/>
+      <circle class="arc" r="60" transform="rotate(-18)"/>
+      <circle class="core" r="26"/>
+      <circle class="dot" cx="54" cy="-54" r="10"/>
+    </svg>
+  </section>
+
+  <section class="block split">
+    <h2>Why it exists</h2>
+    <p class="lead">Hyperfocus is an absorption in a task deep enough that everything else drops away: the time, the people calling you, sometimes lunch and sleep. From inside it, stopping rarely seems like a good idea, and a notification is easy to swipe away. With AIS you make that call earlier, before you're absorbed, by picking the time.</p>
+    <p class="more"><a href="hyperfocus.html">About hyperfocus: what research says, and what it doesn't</a></p>
+  </section>
+
+  <section class="block">
+    <h2>What eight seconds look like</h2>
+    <p class="lead">Eight seconds is enough time to look up and notice where you are.</p>
+    <ol class="timeline">
+      <li><b>0 s</b><span>A black screen covers every monitor, with your message in the middle.</span></li>
+      <li><b>0 to 8 s</b><span>Alt+Tab, the Windows key and your compositor's shortcuts do nothing.</span></li>
+      <li><b>8 s</b><span>Dismiss appears at a random spot on a random monitor. You have to go find it.</span></li>
+    </ol>
+    <figure class="shot">
+      <img src="overlay.png" width="1920" height="1080" loading="lazy" alt="An AIS interrupt on a full HD monitor: a black screen with the message Lunch time. Step away. in the middle, and a blue Dismiss button near the bottom right">
+      <figcaption>The real overlay, eight seconds in. On this monitor, Dismiss landed near the bottom right.</figcaption>
+    </figure>
+  </section>
+
+  <section class="block day">
+    <div>
+      <h2>Your day, in a file</h2>
+      <p class="lead">Each interrupt is a time and a message. Write the message for the person who will read it mid-task.</p>
+<pre class="toml"><code><span class="k">[[interrupt]]</span>
+time = <span class="s">"10:30"</span>
+message = <span class="s">"Stand up. Drink water."</span>
+
+<span class="k">[[interrupt]]</span>
+time = <span class="s">"12:30"</span>
+message = <span class="s">"Lunch time. Step away."</span>
+
+<span class="k">[[interrupt]]</span>
+time = <span class="s">"18:00"</span>
+message = <span class="s">"Done for today. Write where you left off."</span></code></pre>
+      <p class="where">Linux: <code>~/.config/ais/config.toml</code><br>Windows: <code>%APPDATA%\ais\config.toml</code></p>
+    </div>
+    <figure class="strip" aria-label="The three interrupts above on a 24-hour line: 10:30, 12:30 and 18:00">
+      <div class="line">
+        <i style="--h:10.5"><span>10:30</span></i>
+        <i style="--h:12.5"><span>12:30</span></i>
+        <i style="--h:18"><span>18:00</span></i>
+      </div>
+      <div class="hours" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+    </figure>
+  </section>
+
+  <section class="block split field">
+    <h2>What it leaves out</h2>
+    <p class="lead">In the middle of hyperfocus, any way out gets taken, so AIS doesn't offer one. To change your day, change the file. To stop AIS, quit it from the tray, deliberately, before the interrupt arrives.</p>
+    <p class="none" aria-label="No pause, no snooze, no skip"><s>Pause</s> <s>Snooze</s> <s>Skip</s></p>
+  </section>
+
+  <section class="block tray-row">
+    <div>
+      <h2>In the tray</h2>
+      <p class="lead">The icon shows the next interrupt and changes when one is close. Edit config opens the file; Reload config applies it without restarting.</p>
+    </div>
+    <img class="menu" src="tray.png" width="247" height="161" alt="The AIS tray menu: Next: 18:00 · Done for today. Write…, then Edit config, Reload config and Quit">
+  </section>
+
+  <section class="block split" id="install">
+    <h2>Install</h2>
+    <p class="lead" id="rel">There's no release yet. These are the ways it will install; each one also starts AIS at login.</p>
+
+    <div class="os">
+      <h3>Fedora</h3>
+      <p>Get the RPM from the <a class="dl-rpm" href="https://github.com/MawCeron/ais/releases/latest">releases page</a> and install it. AIS starts at your next login.</p>
+      <p class="cmd">sudo dnf install ./ais-*.x86_64.rpm</p>
+    </div>
+
+    <div class="os">
+      <h3>Other Linux distributions</h3>
+      <p>Installs into your home folder, no root needed, and starts AIS right away.</p>
+      <p class="cmd">curl -fsSL https://mawceron.github.io/ais/install.sh | bash</p>
+    </div>
+
+    <div class="os">
+      <h3>Windows 10 and 11</h3>
+      <p>Run the installer from the <a class="dl-exe" href="https://github.com/MawCeron/ais/releases/latest">releases page</a>. It installs for your user only, without admin rights, and starts AIS at sign-in.</p>
+    </div>
+
+    <div class="os">
+      <h3>On GNOME</h3>
+      <p>GNOME 50 needs the AIS extension, which both Linux installs include. Log out and back in, then enable it:</p>
+      <p class="cmd">gnome-extensions enable ais@mawceron.github.io</p>
+      <p class="note">Sway, Hyprland, KDE, niri and other compositors with layer-shell need nothing extra.</p>
+    </div>
+  </section>
+
+  <section class="block split">
+    <h2>How it's built</h2>
+    <p class="lead">One binary written in Rust, with <a href="https://iced.rs">iced</a> and tiny-skia drawing the overlay. On Linux, a systemd user service starts it and restarts it if it crashes; logs are in <code>journalctl --user -u ais</code>. On Windows, Task Scheduler does the same. Bugs and ideas go to the <a href="https://github.com/MawCeron/ais/issues">issues</a>.</p>
+  </section>
+</main>
+
+<footer>
+  <span>MIT license © 2026 Mauricio Cerón</span>
+  <a href="https://github.com/MawCeron/ais">Source</a>
+  <a href="https://github.com/MawCeron/ais/issues">Issues</a>
+</footer>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="ov-msg" tabindex="-1" hidden>
+  <p id="ov-msg">This is an interrupt. In eight seconds, find the Dismiss button.</p>
+  <button type="button" id="dismiss" hidden>Dismiss</button>
+</div>
+
+<script>
+// The demo: the same black screen, 8 s wait and randomly placed Dismiss button as the real overlay.
+(function () {
+  var ov = document.getElementById("overlay"), btn = document.getElementById("dismiss"), trigger = document.getElementById("try"), timer;
+  function close() {
+    clearTimeout(timer); ov.hidden = true; btn.hidden = true;
+    document.body.style.overflow = ""; trigger.focus();
+  }
+  trigger.addEventListener("click", function () {
+    ov.hidden = false; document.body.style.overflow = "hidden"; ov.focus();
+    timer = setTimeout(function () {
+      btn.hidden = false;
+      btn.style.left = Math.random() * (innerWidth - btn.offsetWidth) + "px";
+      btn.style.top = Math.random() * (innerHeight - btn.offsetHeight) + "px";
+      btn.focus();
+    }, 8000);
+  });
+  btn.addEventListener("click", close);
+  ov.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") close();
+    else if (e.key === "Tab") e.preventDefault();
+  });
+})();
+
+// Once there is a release: the downloads point at its files and the note names it.
+fetch("https://api.github.com/repos/MawCeron/ais/releases/latest")
+  .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+  .then(function (rel) {
+    document.getElementById("rel").textContent = rel.tag_name + " is the latest release. Each way of installing also starts AIS at login.";
+    (rel.assets || []).forEach(function (a) {
+      var cls = /\.x86_64\.rpm$/.test(a.name) ? ".dl-rpm" : /\.exe$/.test(a.name) ? ".dl-exe" : null;
+      if (cls) document.querySelector(cls).href = a.browser_download_url;
+    });
+  })
+  .catch(function () {});
+
+// Copy buttons on the commands.
+document.querySelectorAll(".cmd").forEach(function (el) {
+  var text = el.textContent.trim(), span = document.createElement("span"), b = document.createElement("button");
+  span.className = "cmd-text"; span.textContent = text; el.textContent = "";
+  b.type = "button"; b.className = "copy"; b.textContent = "Copy"; b.setAttribute("aria-label", "Copy command");
+  b.addEventListener("click", function () {
+    navigator.clipboard.writeText(text).then(function () {
+      b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1600);
+    });
+  });
+  el.append(span, b);
+});
+</script>
+</body>
+</html>
