@@ -41,6 +41,40 @@ const PROJECTS = {
       page: "wassup/",
       repo: GITHUB + "/Wassup",
     },
+    {
+      name: "AIS",
+      accent: "#f5a524",  // the app icon's amber
+      blurb: "Interrupts hyperfocus at the times you choose: a black screen on every monitor, eight seconds with no way out, then a Dismiss button somewhere.",
+      image: "ais/overlay.png",
+      size: [1920, 1080],
+      alt: "An AIS interrupt: a black screen with the message Lunch time. Step away. and a blue Dismiss button near the bottom right",
+      version: "No release yet",
+      meta: "Rust, iced and tiny-skia. Linux and Windows. MIT license.",
+      page: "ais/",
+      repo: GITHUB + "/ais",
+    },
+    {
+      name: "Myne",
+      accent: "#5f8dd3",  // the app icon's blue
+      blurb: "A desktop editor for groff documents written with the mom macros. Write on the left, read the PDF on the right; every save compiles it.",
+      image: "assets/myne.png",
+      size: [1400, 891],
+      alt: "Myne with a mom document in the editor on the left and its compiled PDF on the right",
+      version: "No release yet",
+      meta: "Rust, GTK 4 and libadwaita. GPL‑3.0 license.",
+      page: "https://github.com/calmecac-dev/myne",   // until it has its own page here
+      repo: "https://github.com/calmecac-dev/myne",
+    },
+    {
+      name: "SEDA Asistencia",
+      accent: "#f2477f",  // the app's pink, a step lighter so small text keeps 4.5:1 on the page
+      blurb: "Attendance for a home nursing service. Nurses check in and out by scanning the patient's QR code with their phone; the office manages staff, patients, shifts and reports from a desktop panel.",
+      image: "assets/seda.png",
+      size: [1440, 900],
+      alt: "The SEDA Asistencia attendance report: visits and hours per nurse for November 2026, with sample names",
+      version: "In production",
+      meta: "SvelteKit, Svelte 5, TypeScript and PocketBase. Private client project, so there is no public site or code.",
+    },
   ],
   others: [
     {
@@ -66,12 +100,6 @@ const PROJECTS = {
       blurb: "Definitely Not Road Fighter: a top-down driving game in the spirit of Road Fighter, built in Go with Ebitengine.",
       meta: "Go. Early development.",
       repo: GITHUB + "/dnrf",
-    },
-    {
-      name: "Myne",
-      blurb: "A desktop editor for groff documents written with the mom macros. Write on the left, read the PDF on the right; every save compiles it.",
-      meta: "Rust, GTK 4 and libadwaita. GPL‑3.0 license. Early development.",
-      repo: "https://github.com/calmecac-dev/myne",
     },
     {
       name: "Michi Linux",
