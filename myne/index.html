@@ -9,7 +9,7 @@
   <!-- Google Fonts: Inter, Newsreader (editorial serif) y JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
 
   <!-- Estilos: Tailwind compilado a partir de la configuración original (sin CDN) -->
   <link rel="stylesheet" href="myne.css">
@@ -51,6 +51,9 @@
     ::-webkit-scrollbar-thumb:hover {
       background: rgba(120, 120, 128, 0.55);
     }
+
+    /* "mom" en el titular: monoespaciada clásica */
+    .mom-tag { font-family: 'IBM Plex Mono', monospace; font-weight: 600; }
 
     /* Estilo de teclas kbd */
     kbd {
@@ -148,8 +151,8 @@
         </div>
 
         <!-- Titular principal -->
-        <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-[1.28] mb-6" data-i18n="hero_title">
-          Escribe <code class="font-mono text-[0.82em] px-2 py-0.5 rounded-lg bg-shumil-blue/10 dark:bg-shumil-blue/25 text-shumil-blue dark:text-blue-300 font-semibold">mom</code> a la izquierda.<br class="hidden sm:inline" /> Lee el PDF a la derecha.
+        <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-[1.3] sm:leading-[1.3] md:leading-[1.3] mb-6" data-i18n="hero_title">
+          Escribe <code class="mom-tag text-[0.8em] px-2 py-0 rounded-lg bg-shumil-blue/10 dark:bg-shumil-blue/25 text-shumil-blue dark:text-blue-300">mom</code> a la izquierda.<br class="hidden sm:inline" /> Lee el PDF a la derecha.
         </h1>
 
         <!-- Subtítulo -->
@@ -521,7 +524,7 @@ cargo run --release</pre>
         theme_paper: "Papel",
         theme_carbon: "Carbón",
         hero_badge: "v0.1.0 Desarrollo temprano • Linux (Wayland y X11)",
-        hero_title: 'Escribe <code class="font-mono text-[0.82em] px-2 py-0.5 rounded-lg bg-shumil-blue/10 dark:bg-shumil-blue/25 text-shumil-blue dark:text-blue-300 font-semibold">mom</code> a la izquierda.<br class="hidden sm:inline" /> Lee el PDF a la derecha.',
+        hero_title: 'Escribe <code class="mom-tag text-[0.8em] px-2 py-0 rounded-lg bg-shumil-blue/10 dark:bg-shumil-blue/25 text-shumil-blue dark:text-blue-300">mom</code> a la izquierda.<br class="hidden sm:inline" /> Lee el PDF a la derecha.',
         hero_subtitle: 'Un editor de escritorio nativo construido en Rust con GTK 4, libadwaita y Poppler. Reúne tu código fuente, la compilación automática con <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-paper-border/70 dark:bg-carbon-card">pdfmom</code> al guardar y un visor PDF instantáneo en una sola ventana.',
         cta_build: "Compilar desde el código fuente",
         cta_lore: "Conoce la historia",
@@ -588,7 +591,7 @@ cargo run --release</pre>
         theme_paper: "Paper",
         theme_carbon: "Carbon",
         hero_badge: "v0.1.0 Early Development • Linux (Wayland & X11)",
-        hero_title: 'Write <code class="font-mono text-[0.82em] px-2 py-0.5 rounded-lg bg-shumil-blue/10 dark:bg-shumil-blue/25 text-shumil-blue dark:text-blue-300 font-semibold">mom</code> on the left.<br class="hidden sm:inline" /> Read the PDF on the right.',
+        hero_title: 'Write <code class="mom-tag text-[0.8em] px-2 py-0 rounded-lg bg-shumil-blue/10 dark:bg-shumil-blue/25 text-shumil-blue dark:text-blue-300">mom</code> on the left.<br class="hidden sm:inline" /> Read the PDF on the right.',
         hero_subtitle: 'A native desktop editor written in Rust with GTK 4, libadwaita, and Poppler. Unifies your source markup, automatic <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-paper-border/70 dark:bg-carbon-card">pdfmom</code> compilation on save, and an instant PDF preview in one window.',
         cta_build: "Build from Source",
         cta_lore: "Explore the Lore",
