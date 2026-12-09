@@ -32,15 +32,6 @@
       background-size: 100% 24px;
     }
 
-    /* Hoja de papel A4/Carta simulada en el visor PDF */
-    .pdf-sheet {
-      background-color: #FFFFFF;
-      color: #161616;
-      box-shadow: 0 12px 32px -4px rgba(0, 0, 0, 0.22), 0 0 0 1px rgba(0, 0, 0, 0.08);
-      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-      transform-origin: top center;
-    }
-
     /* Barras de desplazamiento discretas estilo GTK 4 */
     ::-webkit-scrollbar {
       width: 8px;
@@ -98,7 +89,7 @@
 
       <!-- Enlaces de navegación (Desktop) -->
       <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-paper-muted dark:text-carbon-muted">
-        <a href="#demo" class="hover:text-paper-ink dark:hover:text-carbon-ink transition-colors" data-i18n="nav_demo">Vista previa</a>
+        <a href="#demo" class="hover:text-paper-ink dark:hover:text-carbon-ink transition-colors" data-i18n="nav_demo">Captura</a>
         <a href="#features" class="hover:text-paper-ink dark:hover:text-carbon-ink transition-colors" data-i18n="nav_features">Características</a>
         <a href="#lore" class="hover:text-paper-ink dark:hover:text-carbon-ink transition-colors" data-i18n="nav_lore">Historia</a>
         <a href="#install" class="hover:text-paper-ink dark:hover:text-carbon-ink transition-colors" data-i18n="nav_install">Instalación</a>
@@ -191,142 +182,19 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- 3. INTERACTIVE APP WINDOW MOCKUP (HERO SHOWCASE)                      -->
+    <!-- 3. SCREENSHOT                                                         -->
     <!-- ===================================================================== -->
     <section id="demo" class="py-14 sm:py-20 px-4 sm:px-6 max-w-6xl mx-auto">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
-        <div>
-          <span class="text-xs font-mono uppercase tracking-wider text-paper-amber dark:text-carbon-amber font-semibold" data-i18n="demo_eyebrow">Demostración interactiva</span>
-          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1" data-i18n="demo_title">Prueba el flujo de edición y compilación</h2>
-          <p class="text-xs text-paper-muted dark:text-carbon-muted mt-1.5" data-i18n="demo_note">Una ilustración en el navegador: el PDF de aquí es una aproximación en HTML. Myne compila con groff y dibuja con Poppler.</p>
-        </div>
-
-        <!-- Selector rápido de fragmentos .mom -->
-        <div class="flex flex-wrap items-center gap-1.5 bg-paper-card dark:bg-carbon-card p-1 rounded-xl border border-paper-border dark:border-carbon-border">
-          <button type="button" onclick="loadSnippet('title')" class="snippet-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-shumil-blue text-white transition-colors cursor-pointer" data-snippet="title" data-i18n="snip_title">Título y Metadatos</button>
-          <button type="button" onclick="loadSnippet('headings')" class="snippet-btn px-3 py-1.5 rounded-lg text-xs font-medium text-paper-muted dark:text-carbon-muted hover:text-paper-ink dark:hover:text-carbon-ink transition-colors cursor-pointer" data-snippet="headings" data-i18n="snip_headings">Capítulos y Cuerpo</button>
-          <button type="button" onclick="loadSnippet('eqn')" class="snippet-btn px-3 py-1.5 rounded-lg text-xs font-medium text-paper-muted dark:text-carbon-muted hover:text-paper-ink dark:hover:text-carbon-ink transition-colors cursor-pointer" data-snippet="eqn" data-i18n="snip_eqn">Matemáticas / eqn</button>
-        </div>
+      <div class="mb-6">
+        <span class="text-xs font-mono uppercase tracking-wider text-paper-amber dark:text-carbon-amber font-semibold" data-i18n="demo_eyebrow">Captura real</span>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1" data-i18n="demo_title">Así se ve Myne</h2>
       </div>
-
-      <!-- Ventana estilo GNOME / libadwaita -->
-      <div class="rounded-2xl border border-paper-border dark:border-carbon-border bg-paper-card dark:bg-carbon-card shadow-xl overflow-hidden">
-        
-        <!-- AdwHeaderBar -->
-        <div class="h-12 px-3 sm:px-4 bg-[#F3F1ED] dark:bg-carbon-header border-b border-paper-border dark:border-carbon-border flex items-center justify-between gap-2 select-none">
-          
-          <!-- Izquierda: Abrir + Guardar y Compilar -->
-          <div class="flex items-center gap-2">
-            <button type="button" onclick="compileMom(false)" class="h-8 px-3 rounded-lg bg-shumil-blue hover:bg-shumil-light text-white text-xs font-medium flex items-center gap-1.5 shadow-2xs transition-colors cursor-pointer" title="Ctrl+S">
-              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/>
-              </svg>
-              <span data-i18n="win_save_compile">Guardar y compilar</span>
-              <span class="hidden md:inline opacity-75 font-mono text-[10px] ml-1">Ctrl+S</span>
-            </button>
-
-            <button type="button" onclick="compileMom(true)" class="h-8 px-2.5 rounded-lg bg-paper-card dark:bg-carbon-card border border-paper-border dark:border-carbon-border hover:border-paper-amber dark:hover:border-carbon-amber text-xs font-medium text-paper-muted dark:text-carbon-muted hover:text-paper-ink dark:hover:text-carbon-ink transition-colors cursor-pointer" data-i18n="win_sim_error">
-              Simular error
-            </button>
-          </div>
-
-          <!-- Centro: AdwWindowTitle -->
-          <div class="text-center truncate">
-            <div class="text-xs font-semibold flex items-center justify-center gap-1.5">
-              <span>tratado-imprenta.mom</span>
-              <span id="unsaved-dot" class="hidden w-2 h-2 rounded-full bg-paper-amber dark:bg-carbon-amber" title="Cambios sin guardar"></span>
-            </div>
-            <div class="text-[10px] font-mono text-paper-muted dark:text-carbon-muted hidden sm:block">~/Documentos/ehrenfest</div>
-          </div>
-
-          <!-- Derecha: Toggle Log + Botones de ventana libadwaita -->
-          <div class="flex items-center gap-2">
-            <button type="button" onclick="toggleLogPanel()" class="h-8 px-2.5 rounded-lg border border-paper-border dark:border-carbon-border bg-paper-card dark:bg-carbon-card text-xs font-mono flex items-center gap-1.5 hover:border-shumil-blue transition-colors cursor-pointer" title="Ctrl+Shift+L">
-              <span id="log-status-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
-              <span class="hidden sm:inline" data-i18n="win_log">Registro</span>
-            </button>
-
-            <!-- Controles decorativos GNOME -->
-            <div class="hidden sm:flex items-center gap-1.5 pl-2 border-l border-paper-border dark:border-carbon-border">
-              <span class="w-3 h-3 rounded-full bg-paper-border dark:bg-carbon-border"></span>
-              <span class="w-3 h-3 rounded-full bg-paper-border dark:bg-carbon-border"></span>
-              <span class="w-3 h-3 rounded-full bg-paper-border dark:bg-carbon-border"></span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Banner de error (AdwBanner) - Oculto por defecto -->
-        <div id="error-banner" class="hidden bg-amber-500/15 border-b border-amber-500/30 px-4 py-2 text-xs flex items-center justify-between gap-3">
-          <div class="flex items-center gap-2 text-amber-900 dark:text-amber-200 font-medium">
-            <svg class="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
-            </svg>
-            <span data-i18n="banner_error">La compilación falló. Se mantiene en pantalla el último PDF válido.</span>
-          </div>
-          <button type="button" onclick="document.getElementById('error-banner').classList.add('hidden')" class="text-[11px] font-semibold underline opacity-80 hover:opacity-100 cursor-pointer" data-i18n="banner_dismiss">Cerrar</button>
-        </div>
-
-        <!-- Paned Split: Editor GtkSourceView (Izquierda) | Visor Poppler (Derecha) -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 min-h-[450px] divide-y lg:divide-y-0 lg:divide-x divide-paper-border dark:divide-carbon-border">
-          
-          <!-- Panel Izquierdo: Editor de código mom -->
-          <div class="flex flex-col bg-paper-card dark:bg-[#191E24]">
-            <div class="px-3 py-1.5 border-b border-paper-border/60 dark:border-carbon-border/60 flex items-center justify-between text-[11px] font-mono text-paper-muted dark:text-carbon-muted">
-              <span>GtkSourceView 5 • UTF-8 (-k)</span>
-              <span data-i18n="editor_hint">Edita el texto y pulsa Ctrl+S</span>
-            </div>
-            
-            <div class="relative flex flex-1 font-mono text-xs sm:text-[13px] leading-6 overflow-hidden">
-              <!-- Números de línea -->
-              <div id="line-numbers" class="w-10 py-4 pr-2.5 text-right select-none text-paper-muted/50 dark:text-carbon-muted/40 bg-paper-bg/50 dark:bg-carbon-bg/30 border-r border-paper-border/50 dark:border-carbon-border/50">
-                1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>10<br>11<br>12<br>13<br>14<br>15<br>16
-              </div>
-              
-              <!-- Área editable -->
-              <textarea id="mom-editor" spellcheck="false" aria-label="Editor de macros mom" class="flex-1 p-4 bg-transparent resize-none focus:outline-none text-paper-ink dark:text-carbon-ink leading-6 whitespace-pre overflow-x-auto"></textarea>
-            </div>
-          </div>
-
-          <!-- Panel Derecho: Visor PDF Poppler -->
-          <div class="flex flex-col bg-[#E8E5DF] dark:bg-[#121519]">
-            <!-- Barra de controles del visor PDF -->
-            <div class="px-3 py-1.5 bg-paper-card/80 dark:bg-carbon-card/80 border-b border-paper-border/60 dark:border-carbon-border/60 flex items-center justify-between text-xs">
-              <div class="flex items-center gap-1 font-mono text-[11px] text-paper-muted dark:text-carbon-muted">
-                <span data-i18n="pdf_page">Página</span> <strong class="text-paper-ink dark:text-carbon-ink">1</strong> / 1
-              </div>
-
-              <!-- Controles de Zoom -->
-              <div class="flex items-center gap-1">
-                <button type="button" onclick="adjustZoom(-0.1)" class="w-6 h-6 rounded hover:bg-paper-border/60 dark:hover:bg-carbon-border flex items-center justify-center font-mono cursor-pointer" title="Ctrl+-">−</button>
-                <button type="button" onclick="resetZoom()" id="zoom-label" class="px-2 h-6 rounded hover:bg-paper-border/60 dark:hover:bg-carbon-border font-mono text-[11px] cursor-pointer" title="Ctrl+0">100%</button>
-                <button type="button" onclick="adjustZoom(0.1)" class="w-6 h-6 rounded hover:bg-paper-border/60 dark:hover:bg-carbon-border flex items-center justify-center font-mono cursor-pointer" title="Ctrl++">+</button>
-              </div>
-            </div>
-
-            <!-- Viewport del PDF -->
-            <div class="flex-1 p-5 sm:p-8 overflow-auto flex justify-center items-start max-h-[460px]">
-              <div id="pdf-canvas" class="pdf-sheet w-full max-w-[420px] min-h-[380px] p-8 sm:p-10 rounded-xs font-serif">
-                <!-- Contenido renderizado dinámicamente desde el editor -->
-                <div id="pdf-rendered-content"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Panel inferior colapsable: Registro de compilación (Log Panel) -->
-        <div id="log-panel" class="border-t border-paper-border dark:border-carbon-border bg-paper-bg dark:bg-[#121519] text-xs font-mono">
-          <div class="px-4 py-1.5 border-b border-paper-border/60 dark:border-carbon-border/60 flex items-center justify-between text-[11px] text-paper-muted dark:text-carbon-muted">
-            <span data-i18n="log_header">Salida de pdfmom (grupo de procesos aislado)</span>
-            <span id="compile-time">14 ms</span>
-          </div>
-          <div id="log-entries" class="p-3 space-y-1.5 max-h-28 overflow-y-auto">
-            <div class="flex items-center gap-2 text-emerald-700 dark:text-emerald-400">
-              <span class="px-1.5 py-0.2 rounded bg-emerald-500/15 text-[10px] font-semibold">OK</span>
-              <span>pdfmom -k tratado-imprenta.mom → tratado-imprenta.pdf</span>
-            </div>
-          </div>
-        </div>
-      </div>
+      <figure>
+        <img src="main-window.webp" width="1600" height="1018" loading="lazy" decoding="async"
+             class="w-full h-auto rounded-2xl border border-paper-border dark:border-carbon-border shadow-xl"
+             alt="Ventana principal de Myne: código mom a la izquierda y el PDF compilado a la derecha" data-i18n-alt="demo_alt" />
+        <figcaption class="text-xs text-paper-muted dark:text-carbon-muted mt-3 text-center" data-i18n="demo_note">Ventana principal: el archivo <code class="font-mono">.mom</code> a la izquierda y el PDF que generó groff, dibujado con Poppler, a la derecha.</figcaption>
+      </figure>
     </section>
 
     <!-- ===================================================================== -->
@@ -632,7 +500,7 @@ cargo run --release</pre>
   </footer>
 
   <!-- ===================================================================== -->
-  <!-- JAVASCRIPT: TEMA, IDIOMA, EDITOR INTERACTIVO Y PORTAPAPELES           -->
+  <!-- JAVASCRIPT: TEMA, IDIOMA Y PORTAPAPELES                                -->
   <!-- ===================================================================== -->
   <script>
     // -----------------------------------------------------------------------
@@ -640,7 +508,7 @@ cargo run --release</pre>
     // -----------------------------------------------------------------------
     const i18n = {
       es: {
-        nav_demo: "Vista previa",
+        nav_demo: "Captura",
         nav_features: "Características",
         nav_lore: "Historia",
         nav_install: "Instalación",
@@ -652,20 +520,10 @@ cargo run --release</pre>
         hero_subtitle: 'Un editor de escritorio nativo construido en Rust con GTK 4, libadwaita y Poppler. Reúne tu código fuente, la compilación automática con <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-paper-border/70 dark:bg-carbon-card">pdfmom</code> al guardar y un visor PDF instantáneo en una sola ventana.',
         cta_build: "Compilar desde el código fuente",
         cta_lore: "Conoce la historia",
-        demo_eyebrow: "Demostración interactiva",
-        demo_title: "Prueba el flujo de edición y compilación",
-        demo_note: "Una ilustración en el navegador: el PDF de aquí es una aproximación en HTML. Myne compila con groff y dibuja con Poppler.",
-        snip_title: "Título y Metadatos",
-        snip_headings: "Capítulos y Cuerpo",
-        snip_eqn: "Matemáticas / eqn",
-        win_save_compile: "Guardar y compilar",
-        win_sim_error: "Simular error",
-        win_log: "Registro",
-        banner_error: "La compilación falló. Se mantiene en pantalla el último PDF válido.",
-        banner_dismiss: "Cerrar",
-        editor_hint: "Edita el texto y pulsa Ctrl+S",
-        pdf_page: "Página",
-        log_header: "Salida de pdfmom (grupo de procesos aislado)",
+        demo_eyebrow: "Captura real",
+        demo_title: "Así se ve Myne",
+        demo_note: 'Ventana principal: el archivo <code class="font-mono">.mom</code> a la izquierda y el PDF que generó groff, dibujado con Poppler, a la derecha.',
+        demo_alt: "Ventana principal de Myne: código mom a la izquierda y el PDF compilado a la derecha",
         feat_eyebrow: "Ingeniería nativa",
         feat_title: "Diseñado para escribir sin fricciones",
         feat_subtitle: "Olvídate de alternar entre tu editor, una terminal ejecutando pdfmom y un visor externo que recarga manualmente.",
@@ -714,12 +572,10 @@ cargo run --release</pre>
         r3_desc: "Selección de texto en el visor, salto inverso desde el PDF hacia el código fuente y recarga automática ante cambios externos en disco.",
         footer_license: "Licencia GPL-3.0-or-later",
         footer_credits: 'Construido sobre GNU groff y las macros <span class="font-mono">mom</span> de Peter Schaffter.',
-        toast_copied: "Comandos copiados al portapapeles",
-        toast_compiled: "Compilado con pdfmom (0 errores)",
-        log_kept: "PDF anterior conservado sin modificaciones."
+        toast_copied: "Comandos copiados al portapapeles"
       },
       en: {
-        nav_demo: "Live Demo",
+        nav_demo: "Screenshot",
         nav_features: "Features",
         nav_lore: "The Lore",
         nav_install: "Install",
@@ -731,20 +587,10 @@ cargo run --release</pre>
         hero_subtitle: 'A native desktop editor written in Rust with GTK 4, libadwaita, and Poppler. Unifies your source markup, automatic <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-paper-border/70 dark:bg-carbon-card">pdfmom</code> compilation on save, and an instant PDF preview in one window.',
         cta_build: "Build from Source",
         cta_lore: "Explore the Lore",
-        demo_eyebrow: "Interactive Showcase",
-        demo_title: "Try the edit-and-compile workflow",
-        demo_note: "An in-browser illustration: the PDF here is an HTML approximation. Myne compiles with groff and draws with Poppler.",
-        snip_title: "Title & Metadata",
-        snip_headings: "Headings & Body",
-        snip_eqn: "Math / eqn",
-        win_save_compile: "Save & Compile",
-        win_sim_error: "Simulate Error",
-        win_log: "Log",
-        banner_error: "Compilation failed. Keeping the previous valid PDF on screen.",
-        banner_dismiss: "Dismiss",
-        editor_hint: "Edit markup & press Ctrl+S",
-        pdf_page: "Page",
-        log_header: "pdfmom output (isolated process group)",
+        demo_eyebrow: "Real screenshot",
+        demo_title: "This is Myne",
+        demo_note: 'Main window: the <code class="font-mono">.mom</code> file on the left, and the PDF groff produced, drawn with Poppler, on the right.',
+        demo_alt: "Myne main window: mom source on the left and the compiled PDF on the right",
         feat_eyebrow: "Native Engineering",
         feat_title: "Built for frictionless typesetting",
         feat_subtitle: "Stop juggling an editor in one window, a terminal running pdfmom in another, and a PDF viewer reloaded by hand.",
@@ -793,9 +639,7 @@ cargo run --release</pre>
         r3_desc: "PDF text selection, reverse sync jumping from the PDF back to the source line, and auto-reload on external disk changes.",
         footer_license: "Distributed under GPL-3.0-or-later",
         footer_credits: 'Powered by GNU groff and Peter Schaffter\'s <span class="font-mono">mom</span> macros.',
-        toast_copied: "Commands copied to clipboard",
-        toast_compiled: "Compiled with pdfmom (0 errors)",
-        log_kept: "Previous PDF kept unchanged."
+        toast_copied: "Commands copied to clipboard"
       }
     };
 
@@ -852,6 +696,10 @@ cargo run --release</pre>
           el.innerHTML = i18n[lang][key];
         }
       });
+      document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+        const key = el.getAttribute('data-i18n-alt');
+        if (i18n[lang][key]) el.alt = i18n[lang][key];
+      });
 
       // Actualizar etiqueta del botón de tema según el estado actual
       themeLabel.textContent = isDark ? i18n[lang].theme_carbon : i18n[lang].theme_paper;
@@ -860,242 +708,6 @@ cargo run --release</pre>
     langToggle.addEventListener('click', () => {
       applyLanguage(currentLang === 'es' ? 'en' : 'es');
     });
-
-    // -----------------------------------------------------------------------
-    // 4. Editor Interactivo .mom y Renderizador PDF Simulado
-    // -----------------------------------------------------------------------
-    const snippets = {
-      title: `.TITLE "Sobre la fabricación de papel en Ehrenfest"
-.SUBTITLE "Notas tipográficas con macros mom"
-.AUTHOR "Myne"
-.DOCTYPE DEFAULT
-.PRINTSTYLE TYPESET
-.PAPER A4
-.START
-
-.HEADING 1 "Introducción"
-.PP
-Escribir documentos estructurados con \\fIgroff\\fP y las macros
-\\fBmom\\fP ofrece una calidad tipográfica clásica con tiempos de
-compilación de apenas unos milisegundos.
-.PP
-Al guardar con Ctrl+S, Myne invoca \\fCpdfmom -k\\fP y actualiza
-esta vista previa sin perder tu posición de lectura.`,
-
-      headings: `.TITLE "Manual de Imprenta de Tipos Móviles"
-.AUTHOR "Taller Gutenberg"
-.PRINTSTYLE TYPESET
-.START
-
-.HEADING 1 "Preparación de la tinta"
-.PP
-Una buena impresión exige densidad uniforme y un secado limpio
-sobre fibras vegetales prensadas.
-
-.HEADING 2 "Calibración de la prensa"
-.PP
-Cada pliego debe asentarse con precisión antes de aplicar
-presión vertical sobre los tipos metálicos.`,
-
-      eqn: `.TITLE "Proporciones Geométricas de Página"
-.AUTHOR "Cánones Clásicos"
-.PRINTSTYLE TYPESET
-.START
-
-.HEADING 1 "La sección áurea en márgenes"
-.PP
-Para construir una caja tipográfica armónica, la relación
-entre el ancho y el alto de la página sigue:
-.EQ
-phi = { 1 + sqrt 5 } over 2 approx 1.618
-.EN
-.PP
-El preprocesador \\fCeqn\\fP puede activarse directamente desde
-la ventana de Preferencias de Myne.`
-    };
-
-    const editorEl = document.getElementById('mom-editor');
-    const lineNumbersEl = document.getElementById('line-numbers');
-    const pdfContentEl = document.getElementById('pdf-rendered-content');
-    const unsavedDot = document.getElementById('unsaved-dot');
-    const logEntriesEl = document.getElementById('log-entries');
-    const logStatusDot = document.getElementById('log-status-dot');
-    const errorBanner = document.getElementById('error-banner');
-    const compileTimeEl = document.getElementById('compile-time');
-
-    let currentZoom = 1.0;
-
-    function updateLineNumbers() {
-      const lines = editorEl.value.split('\n').length;
-      lineNumbersEl.innerHTML = Array.from({ length: Math.max(lines, 16) }, (_, i) => i + 1).join('<br>');
-    }
-
-    // Intérprete ligero de macros .mom para la demostración visual
-    function renderMomToPdf(source) {
-      const lines = source.split('\n');
-      let title = '';
-      let subtitle = '';
-      let author = '';
-      let bodyHtml = '';
-      let inEqn = false;
-      let eqnBuffer = [];
-
-      const formatInline = (text) => {
-        return text
-          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-          .replace(/\\fI(.*?)\\f[PR]/g, '<em>$1</em>')
-          .replace(/\\fB(.*?)\\f[PR]/g, '<strong>$1</strong>')
-          .replace(/\\fC(.*?)\\f[PR]/g, '<code class="font-mono text-[11px] bg-stone-100 px-1 rounded">$1</code>');
-      };
-
-      lines.forEach(rawLine => {
-        const line = rawLine.trim();
-
-        if (line.startsWith('.EQ')) {
-          inEqn = true;
-          eqnBuffer = [];
-          return;
-        }
-        if (line.startsWith('.EN')) {
-          inEqn = false;
-          const expr = eqnBuffer.join(' ')
-            .replace('phi', 'φ')
-            .replace('sqrt 5', '√5')
-            .replace('over', '⁄')
-            .replace('approx', '≈');
-          bodyHtml += `<div class="my-4 py-2.5 px-4 bg-stone-50 border-y border-stone-200 text-center font-serif italic text-base text-stone-800">${expr || 'φ = (1 + √5) / 2 ≈ 1.618'}</div>`;
-          return;
-        }
-        if (inEqn) {
-          eqnBuffer.push(line);
-          return;
-        }
-
-        if (line.startsWith('.TITLE')) {
-          const m = line.match(/\.TITLE\s+"([^"]+)"/);
-          if (m) title = m[1];
-        } else if (line.startsWith('.SUBTITLE')) {
-          const m = line.match(/\.SUBTITLE\s+"([^"]+)"/);
-          if (m) subtitle = m[1];
-        } else if (line.startsWith('.AUTHOR')) {
-          const m = line.match(/\.AUTHOR\s+"([^"]+)"/);
-          if (m) author = m[1];
-        } else if (line.startsWith('.HEADING 1')) {
-          const m = line.match(/\.HEADING\s+1\s+"([^"]+)"/);
-          if (m) bodyHtml += `<h3 class="font-bold text-sm uppercase tracking-wider text-stone-900 mt-5 mb-2 border-b border-stone-200 pb-1">${m[1]}</h3>`;
-        } else if (line.startsWith('.HEADING 2')) {
-          const m = line.match(/\.HEADING\s+2\s+"([^"]+)"/);
-          if (m) bodyHtml += `<h4 class="font-semibold italic text-sm text-stone-800 mt-4 mb-1.5">${m[1]}</h4>`;
-        } else if (line.startsWith('.PP')) {
-          bodyHtml += `<p class="text-[12.5px] leading-[1.65] text-justify indent-5 mb-2.5 text-stone-800">`;
-        } else if (!line.startsWith('.') && line.length > 0) {
-          bodyHtml += formatInline(line) + ' ';
-        }
-      });
-
-      let headerHtml = '';
-      if (title || author) {
-        headerHtml = `
-          <div class="text-center mb-6 pb-4 border-b border-stone-300">
-            ${title ? `<div class="font-bold text-lg leading-snug text-stone-950">${title}</div>` : ''}
-            ${subtitle ? `<div class="italic text-xs text-stone-600 mt-1">${subtitle}</div>` : ''}
-            ${author ? `<div class="text-[11px] uppercase tracking-widest text-stone-500 mt-2.5">${author}</div>` : ''}
-          </div>
-        `;
-      }
-
-      pdfContentEl.innerHTML = headerHtml + bodyHtml;
-    }
-
-    function compileMom(simulateError = false) {
-      const elapsed = Math.floor(Math.random() * 11) + 9;
-      compileTimeEl.textContent = `${elapsed} ms`;
-
-      if (simulateError) {
-        errorBanner.classList.remove('hidden');
-        logStatusDot.classList.remove('bg-emerald-500');
-        logStatusDot.classList.add('bg-amber-500');
-        document.getElementById('log-panel').classList.remove('hidden');
-
-        logEntriesEl.innerHTML = `
-          <div class="flex items-start gap-2 text-amber-700 dark:text-amber-400">
-            <span class="px-1.5 py-0.2 rounded bg-amber-500/20 text-[10px] font-semibold shrink-0">ERROR</span>
-            <span>eqn:tratado-imprenta.mom:14: error: syntax error</span>
-          </div>
-          <div class="flex items-start gap-2 text-paper-muted dark:text-carbon-muted">
-            <span class="px-1.5 py-0.2 rounded bg-paper-border dark:bg-carbon-border text-[10px] shrink-0">INFO</span>
-            <span>${i18n[currentLang].log_kept}</span>
-          </div>
-        `;
-        return;
-      }
-
-      // Compilación exitosa
-      errorBanner.classList.add('hidden');
-      unsavedDot.classList.add('hidden');
-      logStatusDot.classList.remove('bg-amber-500');
-      logStatusDot.classList.add('bg-emerald-500');
-
-      renderMomToPdf(editorEl.value);
-
-      logEntriesEl.innerHTML = `
-        <div class="flex items-center gap-2 text-emerald-700 dark:text-emerald-400">
-          <span class="px-1.5 py-0.2 rounded bg-emerald-500/15 text-[10px] font-semibold">OK</span>
-          <span>pdfmom -k tratado-imprenta.mom → tratado-imprenta.pdf</span>
-        </div>
-      `;
-
-      showToast(i18n[currentLang].toast_compiled);
-    }
-
-    function loadSnippet(key) {
-      editorEl.value = snippets[key];
-      updateLineNumbers();
-      compileMom(false);
-
-      document.querySelectorAll('.snippet-btn').forEach(btn => {
-        if (btn.getAttribute('data-snippet') === key) {
-          btn.classList.add('bg-shumil-blue', 'text-white');
-          btn.classList.remove('text-paper-muted', 'dark:text-carbon-muted');
-        } else {
-          btn.classList.remove('bg-shumil-blue', 'text-white');
-          btn.classList.add('text-paper-muted', 'dark:text-carbon-muted');
-        }
-      });
-    }
-
-    editorEl.addEventListener('input', () => {
-      updateLineNumbers();
-      unsavedDot.classList.remove('hidden');
-    });
-
-    // Atajo Ctrl+S dentro del editor
-    editorEl.addEventListener('keydown', (e) => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
-        e.preventDefault();
-        compileMom(false);
-      }
-    });
-
-    // Controles de Zoom del visor PDF
-    const pdfCanvas = document.getElementById('pdf-canvas');
-    const zoomLabel = document.getElementById('zoom-label');
-
-    function adjustZoom(delta) {
-      currentZoom = Math.min(1.4, Math.max(0.7, +(currentZoom + delta).toFixed(2)));
-      pdfCanvas.style.transform = `scale(${currentZoom})`;
-      zoomLabel.textContent = `${Math.round(currentZoom * 100)}%`;
-    }
-
-    function resetZoom() {
-      currentZoom = 1.0;
-      pdfCanvas.style.transform = 'scale(1)';
-      zoomLabel.textContent = '100%';
-    }
-
-    function toggleLogPanel() {
-      document.getElementById('log-panel').classList.toggle('hidden');
-    }
 
     // -----------------------------------------------------------------------
     // 5. Selector de Distribución e Instalación + Copiar al Portapapeles
@@ -1146,12 +758,6 @@ la ventana de Preferencias de Myne.`
       }, 2400);
     }
 
-    // Inicializar estado por defecto al cargar
-    window.addEventListener('DOMContentLoaded', () => {
-      editorEl.value = snippets.title;
-      updateLineNumbers();
-      renderMomToPdf(snippets.title);
-    });
   </script>
 </body>
 </html>
