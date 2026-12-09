@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maw Cerón · demo: contact sheet</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Demo of the "contact sheet" direction: every screenshot at once, in one lit strip you drag
+   sideways; text at two small sizes; soot ground, white middle, one lime accent. */
+:root {
+  --bg: #0f0f0f; --surface: #1a1a1a; --ink: #fff; --muted: #a3a3a3; --accent: #dafa9c; --accent-ink: #0f0f0f;
+  --paper: #fff; --paper-ink: #0f0f0f; --paper-muted: #5c5c5c;
+  --teal: #08bdba; --cyan: #33b1ff;
+  --face: "Hanken Grotesk", system-ui, sans-serif;
+  --small: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+  --body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  --side: clamp(20px, 5vw, 72px);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 var(--body)/1.45 var(--face); letter-spacing: -0.005em; }
+h1, h2, h3, p { margin: 0; font-weight: 500; }
+p { font-weight: 400; }
+a { color: inherit; text-underline-offset: 4px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* first screen: four corners and one lit strip across the middle */
+.hero { min-height: 100svh; display: grid; grid-template-rows: auto 1fr auto; padding-block: 44px; }
+.corner-top, .corner-bottom { display: flex; justify-content: space-between; align-items: end; gap: 24px; padding-inline: var(--side); }
+.hero h1 { font-size: var(--lead); letter-spacing: -0.02em; }
+.hero nav { display: flex; gap: 20px; font-size: var(--small); font-weight: 500; }
+.hero nav a { text-decoration: none; color: var(--muted); }
+.hero nav a:hover { color: var(--ink); }
+.corner-bottom p { max-width: 40ch; }
+.button { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; background: var(--accent); color: var(--accent-ink); text-decoration: none; font-weight: 500; transition: transform .15s; }
+.button:hover { transform: translateY(-2px); }
+
+.strip {
+  align-self: center; display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+  padding-inline: calc(50vw - 20vh); padding-block: 24px 8px;
+}
+.strip::-webkit-scrollbar { display: none; }
+.frame { flex: none; margin: 0; scroll-snap-align: center; }
+.frame img { display: block; height: 34vh; width: auto; filter: brightness(.45); transition: filter .4s; }
+.frame.lit img, .frame:hover img { filter: none; }
+.frame figcaption { font-size: var(--small); color: var(--muted); padding-top: 10px; visibility: hidden; }
+.frame.lit figcaption { visibility: visible; }
+.frame figcaption b { color: var(--ink); font-weight: 500; }
+
+/* the middle, on white: a ledger of the work with a picture that follows the pointer's row */
+.ledger { background: var(--paper); color: var(--paper-ink); padding: 160px var(--side); position: relative; }
+.ledger-in { margin-left: 22%; width: min(640px, 100%); }
+.ledger h2, .others h2 { font-size: clamp(1.5rem, 1.2rem + .8vw, 1.75rem); margin-bottom: 32px; }
+.ledger ol { list-style: none; margin: 0; padding: 0; }
+.ledger li a { display: grid; grid-template-columns: 2fr 3fr auto; gap: 16px; align-items: baseline; min-height: 52px; padding-block: 12px; text-decoration: none; transition: color .15s; }
+.ledger .kind, .ledger .year { color: var(--paper-muted); font-size: var(--small); }
+.ledger .name { font-weight: 500; display: flex; align-items: center; gap: 10px; }
+.ledger .name img { width: 24px; height: 24px; }
+.ledger .year { text-align: right; font-variant-numeric: tabular-nums; }
+.ledger ol:hover a:not(:hover) { color: var(--paper-muted); }
+.ledger .blurb { display: none; }
+.preview { position: absolute; right: var(--side); width: 340px; aspect-ratio: 4 / 3; object-fit: cover; object-position: top left; opacity: 0; transition: opacity .15s, top .2s; pointer-events: none; background: var(--bg); }
+.preview.on { opacity: 1; }
+
+/* other projects: two-ended rows in a narrow column */
+.others { padding: 160px var(--side) 120px; }
+.others-in { margin-left: 22%; width: min(560px, 100%); }
+.others ul { list-style: none; margin: 0; padding: 0; }
+.others li a { display: flex; justify-content: space-between; gap: 24px; min-height: 40px; align-items: baseline; text-decoration: none; padding-block: 6px; }
+.others .name::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); margin-right: 10px; }
+.others .kind { color: var(--muted); }
+.others .stack { color: var(--muted); font-size: var(--small); text-align: right; flex: none; }
+.others a:hover .name { text-decoration: underline; }
+
+/* footer: a board of filled tiles */
+.board { display: grid; grid-template-columns: repeat(12, 1fr); gap: 8px; padding: 8px; }
+.tile { background: var(--surface); padding: 24px; min-height: 220px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+.t-state { grid-column: span 4; } .t-nav { grid-column: span 3; } .t-time { grid-column: span 2; } .t-gh { grid-column: span 3; }
+.t-state p:first-child { font-size: var(--lead); }
+.t-nav ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.t-nav a { text-decoration: none; } .t-nav a:hover { text-decoration: underline; }
+.t-time .clock { font-size: var(--lead); font-variant-numeric: tabular-nums; }
+.small { font-size: var(--small); color: var(--muted); }
+.t-word { grid-column: span 8; min-height: 320px; background: var(--ink); color: var(--bg); justify-content: center; align-items: center; font-size: 9vw; font-weight: 500; letter-spacing: -0.05em; line-height: .9; }
+.t-go { grid-column: span 4; min-height: 320px; background: var(--accent); color: var(--accent-ink); text-decoration: none; font-size: var(--lead); font-weight: 500; transition: background-color .15s; }
+.t-go:hover { background: #e6ffb5; }
+.t-go svg { align-self: flex-end; }
+
+@media (max-width: 760px) {
+  .corner-top, .corner-bottom { flex-direction: column; align-items: flex-start; }
+  .strip { padding-inline: 20px; }
+  .frame img { height: 30vh; }
+  .ledger-in, .others-in { margin-left: 0; }
+  .ledger li a { grid-template-columns: 1fr auto; }
+  .ledger .kind { grid-column: 1 / -1; grid-row: 2; }
+  .preview { display: none; }
+  .others li a { flex-direction: column; gap: 0; }
+  .others .stack { text-align: left; }
+  .board { grid-template-columns: 1fr 1fr; gap: 6px; }
+  .tile { grid-column: span 1; min-height: 160px; padding: 20px; }
+  .t-word, .t-go { grid-column: 1 / -1; min-height: 160px; font-size: 18vw; }
+  .t-go { font-size: var(--lead); order: -1; } .t-word { order: -2; }
+  .t-state { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="corner-top">
+    <h1>Maw Cerón, software engineer</h1>
+    <nav aria-label="On this page"><a href="#work">Work</a><a href="#others">Other projects</a><a href="https://github.com/MawCeron">GitHub</a></nav>
+  </div>
+  <div class="strip" id="strip" tabindex="0" aria-label="Every screenshot, in order: drag sideways or use the arrow keys"></div>
+  <div class="corner-bottom">
+    <p>Open-source tools in Go and Rust for the terminal and the Linux desktop, and web apps for clients. From Aguascalientes, Mexico.</p>
+    <a class="button" href="#work">See the projects</a>
+  </div>
+</header>
+
+<main>
+  <section class="ledger" id="work" aria-labelledby="work-title">
+    <div class="ledger-in">
+      <h2 id="work-title">Selected work</h2>
+      <ol id="ledger"></ol>
+    </div>
+    <img class="preview" id="preview" alt="">
+  </section>
+
+  <section class="others" id="others" aria-labelledby="others-title">
+    <div class="others-in">
+      <h2 id="others-title">Other projects</h2>
+      <ul id="rows"></ul>
+    </div>
+  </section>
+</main>
+
+<footer class="board">
+  <div class="tile t-state"><p>Everything else is on GitHub.</p><p class="small">© 2026 Maw Cerón</p></div>
+  <nav class="tile t-nav" aria-label="Project sites"><ul>
+    <li><a href="../../lazyftp/">lazyftp</a></li><li><a href="../../justwrite/">justwrite</a></li>
+    <li><a href="../../wassup/">Wassup</a></li><li><a href="../../ais/">AIS</a></li></ul></nav>
+  <div class="tile t-time"><p class="small">Aguascalientes</p><p class="clock" id="clock">--:--</p></div>
+  <div class="tile t-gh"><p class="small">Code</p><a href="https://github.com/MawCeron">github.com/MawCeron</a></div>
+  <div class="tile t-word" aria-hidden="true">Maw Cerón</div>
+  <a class="tile t-go" href="https://github.com/MawCeron?tab=repositories">See every repository
+    <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><path d="M12 44 44 12M20 12h24v24" fill="none" stroke="currentColor" stroke-width="4"/></svg></a>
+</footer>
+
+<script src="../../assets/projects.js"></script>
+<script>
+const R = (p) => (p && !/^(https?:|\.\.)/.test(p) ? "../../" + p : p);
+const el = (tag, attrs = {}, ...kids) => {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) k === "text" ? (n.textContent = v) : n.setAttribute(k, v);
+  n.append(...kids.filter((k) => k !== null));
+  return n;
+};
+// Every screenshot there is, each project as a run of frames.
+const EXTRA = {
+  lazyftp: [["lazyftp/theme-borland.png", "the Borland theme"], ["lazyftp/theme-catppuccin-mocha.png", "the Catppuccin Mocha theme"]],
+  justwrite: [["justwrite/shot-mono.png", "the mono theme"], ["justwrite/shot-paper.png", "the paper theme"]],
+  Wassup: [["wassup/chat-light.png", "light style"]],
+};
+const strip = document.getElementById("strip");
+const frames = [];
+PROJECTS.featured.forEach((p) => {
+  const run = [[p.image, p.kind], ...(EXTRA[p.name] || [])];
+  run.forEach(([src, note]) => {
+    const f = el("figure", { class: "frame" },
+      el("img", { src: R(src), alt: p.name + ", " + note, loading: frames.length < 4 ? "eager" : "lazy" }),
+      el("figcaption", {}, el("b", { text: p.name }), " · " + note));
+    frames.push(f);
+  });
+});
+strip.append(...frames);
+const light = () => {
+  const mid = strip.scrollLeft + strip.clientWidth / 2;
+  let best = 0, dist = Infinity;
+  frames.forEach((f, i) => { const d = Math.abs(f.offsetLeft + f.offsetWidth / 2 - mid); if (d < dist) { dist = d; best = i; } });
+  frames.forEach((f, i) => f.classList.toggle("lit", i === best));
+  return best;
+};
+strip.addEventListener("scroll", () => requestAnimationFrame(light), { passive: true });
+strip.addEventListener("keydown", (e) => {
+  const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!step) return;
+  e.preventDefault(); const f = frames[Math.max(0, Math.min(frames.length - 1, light() + step))];
+  f.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+});
+// Drag with the mouse too, not only with a trackpad or a finger.
+let drag = null;
+strip.addEventListener("pointerdown", (e) => { if (e.pointerType === "mouse") { drag = { x: e.clientX, s: strip.scrollLeft }; strip.style.scrollSnapType = "none"; } });
+addEventListener("pointermove", (e) => { if (drag) strip.scrollLeft = drag.s - (e.clientX - drag.x); });
+addEventListener("pointerup", () => { if (drag) { drag = null; strip.style.scrollSnapType = ""; } });
+light();
+
+// Selected work as a ledger; the row under the pointer shows its picture beside the column.
+const ledger = document.getElementById("ledger"), preview = document.getElementById("preview");
+PROJECTS.featured.forEach((p) => {
+  const a = el("a", { href: R(p.page) || p.repo || "#work" },
+    el("span", { class: "name" }, p.icon ? el("img", { src: R(p.icon), alt: "", width: 24, height: 24 }) : null, p.name),
+    el("span", { class: "kind", text: p.kind }),
+    el("span", { class: "year", text: p.version }));
+  a.addEventListener("pointerenter", () => {
+    preview.src = R(p.image);
+    preview.style.top = a.getBoundingClientRect().top - ledger.closest("section").getBoundingClientRect().top - 40 + "px";
+    preview.classList.add("on");
+  });
+  ledger.append(el("li", {}, a));
+});
+ledger.addEventListener("pointerleave", () => preview.classList.remove("on"));
+
+document.getElementById("rows").append(...PROJECTS.others.map((p) =>
+  el("li", {}, el("a", { href: p.repo },
+    el("span", {}, el("span", { class: "name", text: p.name }), " ", el("span", { class: "kind", text: p.kind })),
+    el("span", { class: "stack", text: p.stack })))));
+
+// The one live thing: the time where the work is made.
+const clock = document.getElementById("clock");
+const tick = () => { clock.textContent = new Date().toLocaleTimeString("en-GB", { timeZone: "America/Mexico_City", hour: "2-digit", minute: "2-digit" }); };
+tick(); setInterval(tick, 15000);
+</script>
+</body>
+</html>

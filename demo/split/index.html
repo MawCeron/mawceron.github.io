@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maw Cerón · demo: split stage</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* Demo of the "split stage" direction: the reading column scrolls on orange; the other half is a
+   dark stage that never moves and shows the screenshot of whatever project you are reading. */
+:root {
+  --bg: #ff7a1f; --ink: #050f16; --muted: #5a2306; --stage: #050f16; --paper: #ffffff;
+  --teal: #08bdba; --cyan: #33b1ff;
+  --face: "STIX Two Text", Georgia, serif;
+  --small: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+  --body: clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem);
+  --lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  --head: clamp(2rem, 1.3rem + 3.2vw, 4rem);
+  --pad: clamp(24px, 4.5vw, 72px);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 var(--body)/1.45 var(--face); }
+h1, h2, h3, p { margin: 0; }
+h1, h2 { font-weight: 400; letter-spacing: -0.026em; line-height: 1.1; }
+a { color: var(--ink); text-underline-offset: 4px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 3px; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* the split: reading column 45%, stage 55% */
+.split { display: grid; grid-template-columns: 45fr 55fr; }
+.read { padding-inline: var(--pad); }
+.stage { position: sticky; top: 0; height: 100svh; background: var(--stage); overflow: hidden; }
+.stage img {
+  position: absolute; inset: 0; margin: auto; width: calc(100% - 2 * var(--pad)); height: auto; max-height: calc(100% - 2 * var(--pad));
+  object-fit: contain; opacity: 0; transform: scale(1.02); transition: opacity 1.2s ease, transform 1.6s ease;
+}
+.stage img.avatar { width: min(56%, 420px); border-radius: 50%; }
+.stage img.on { opacity: 1; transform: none; }
+.stage .caption { position: absolute; left: var(--pad); bottom: 28px; right: var(--pad); color: #c9cfd6; font-size: var(--small); }
+
+.bar { display: flex; justify-content: space-between; gap: 16px; padding-block: 28px; font-size: var(--small); }
+.bar nav { display: flex; gap: 20px; }
+
+.chapter { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: 20px; max-width: 46ch; padding-block: 96px; }
+.intro { min-height: calc(100svh - 84px); }
+.intro h1 { font-size: var(--head); }
+.intro p { font-size: var(--lead); }
+.intro .go { align-self: flex-start; margin-top: 12px; display: inline-block; padding: 14px 24px; background: var(--ink); color: var(--bg); text-decoration: none; font-size: var(--body); transition: transform .15s; }
+.intro .go:hover { transform: translateY(-2px); }
+.chapter h2 { font-size: clamp(2rem, 1.4rem + 1.6vw, 2.75rem); display: flex; align-items: center; gap: 14px; }
+.chapter h2 img { width: 44px; height: 44px; }
+.chapter .kind { font-style: italic; font-size: var(--lead); }
+.facts { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: var(--small); color: var(--muted); }
+.links { display: flex; gap: 24px; }
+.chapter .shot { display: none; }
+
+/* a rest: the other projects break the split and run full width on white */
+.others { background: var(--paper); padding: 160px var(--pad); display: grid; grid-template-columns: 45fr 55fr; }
+.others h2 { font-size: var(--head); max-width: 8ch; }
+.rows { list-style: none; margin: 0; padding: 0; }
+.rows li a { display: grid; grid-template-columns: 1fr auto; gap: 2px 24px; padding-block: 14px; text-decoration: none; }
+.rows .name { font-weight: 600; }
+.rows .kind { grid-column: 1; }
+.rows .stack { grid-row: 1; grid-column: 2; text-align: right; font-size: var(--small); color: var(--muted); font-variant-numeric: tabular-nums; }
+.rows a:hover .name { text-decoration: underline; }
+
+/* footer: a hard crop of one screenshot on the left, the menu set large on the right */
+.foot { display: grid; grid-template-columns: 1fr 1fr; min-height: 100svh; background: var(--stage); color: #f2f4f8; }
+.foot .crop { background: url(../../justwrite/shot-paper.png) 12% 30% / 220% auto no-repeat; }
+.foot .menu { padding: 80px var(--pad) 32px; display: flex; flex-direction: column; gap: 56px; }
+.foot a { color: inherit; }
+.foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; font-size: clamp(1.75rem, 1rem + 2vw, 2.75rem); }
+.foot ul a { text-decoration: none; display: inline-block; transition: transform .2s; }
+.foot ul a:hover { transform: translateX(12px); }
+.foot .small { margin-top: auto; font-size: var(--small); color: #c9cfd6; }
+
+@media (max-width: 860px) {
+  .split, .others, .foot { grid-template-columns: 1fr; }
+  .stage { display: none; }
+  .chapter { min-height: 0; padding-block: 56px; }
+  .intro { min-height: 0; }
+  .chapter .shot { display: block; width: 100%; height: auto; background: var(--stage); padding: 12px; }
+  .others { padding-block: 96px; gap: 32px; }
+  .foot .crop { min-height: 50svh; }
+}
+@media (prefers-reduced-motion: reduce) { .stage img { transition: none; transform: none; } }
+</style>
+</head>
+<body>
+<div class="split">
+  <div class="read">
+    <header class="bar">
+      <strong>Maw Cerón</strong>
+      <nav aria-label="On this page"><a href="#work">Work</a><a href="#others">Other projects</a><a href="https://github.com/MawCeron">GitHub</a></nav>
+    </header>
+    <main>
+      <section class="chapter intro" data-shot="0" aria-labelledby="name">
+        <h1 id="name">Maw Cerón,<br>software engineer</h1>
+        <p>In Aguascalientes, Mexico. I build open-source tools in Go and Rust for the terminal and the Linux desktop, and web apps for clients.</p>
+        <a class="go" href="#work">See the work</a>
+      </section>
+      <div id="work"></div>
+    </main>
+  </div>
+  <aside class="stage" aria-hidden="true">
+    <img class="avatar on" src="../../assets/avatar.jpg" alt="" width="320" height="320">
+    <p class="caption"></p>
+  </aside>
+</div>
+
+<section class="others" id="others" aria-labelledby="others-title">
+  <h2 id="others-title">Other projects</h2>
+  <ul class="rows" id="rows"></ul>
+</section>
+
+<footer class="foot">
+  <div class="crop" role="img" aria-label="A close crop of justwrite's paper theme"></div>
+  <div class="menu">
+    <strong>Maw Cerón</strong>
+    <ul>
+      <li><a href="../../lazyftp/">lazyftp</a></li>
+      <li><a href="../../justwrite/">justwrite</a></li>
+      <li><a href="../../wassup/">Wassup</a></li>
+      <li><a href="../../ais/">AIS</a></li>
+      <li><a href="https://github.com/MawCeron">GitHub</a></li>
+    </ul>
+    <p class="small">© 2026 Maw Cerón · Aguascalientes, Mexico</p>
+  </div>
+</footer>
+
+<script src="../../assets/projects.js"></script>
+<script>
+const R = (p) => (p && !/^(https?:|\.\.)/.test(p) ? "../../" + p : p);
+const el = (tag, attrs = {}, ...kids) => {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) k === "text" ? (n.textContent = v) : n.setAttribute(k, v);
+  n.append(...kids.filter((k) => k !== null));
+  return n;
+};
+const stage = document.querySelector(".stage"), caption = stage.querySelector(".caption");
+const shots = [stage.querySelector("img")];
+const work = document.getElementById("work");
+PROJECTS.featured.forEach((p, i) => {
+  const img = el("img", { src: R(p.image), alt: "", width: p.size[0], height: p.size[1], loading: "lazy" });
+  stage.insertBefore(img, caption); shots.push(img);
+  const links = [];
+  if (p.page) links.push(el("a", { href: R(p.page), text: "Visit site" }));
+  if (p.repo) links.push(el("a", { href: p.repo, text: p.page ? "Source" : "Repository" }));
+  work.append(el("section", { class: "chapter", "data-shot": i + 1, "aria-labelledby": "p" + i },
+    el("img", { class: "shot", src: R(p.image), alt: p.alt, width: p.size[0], height: p.size[1], loading: "lazy" }),
+    el("h2", { id: "p" + i }, p.icon ? el("img", { src: R(p.icon), alt: "", width: 44, height: 44 }) : null, p.name),
+    el("p", { class: "kind", text: p.kind }),
+    el("p", { text: p.blurb }),
+    el("p", { class: "facts" }, el("span", { text: p.version }), el("span", { text: p.stack }), el("span", { text: p.license })),
+    links.length ? el("p", { class: "links" }, ...links) : null));
+});
+// The stage shows the picture of the chapter crossing the middle of the screen.
+const show = (n) => {
+  shots.forEach((s, i) => s.classList.toggle("on", i === n));
+  caption.textContent = n ? PROJECTS.featured[n - 1].alt : "";
+};
+const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && show(+e.target.dataset.shot)), { rootMargin: "-50% 0px -50% 0px" });
+document.querySelectorAll(".chapter").forEach((c) => io.observe(c));
+
+document.getElementById("rows").append(...PROJECTS.others.map((p) =>
+  el("li", {}, el("a", { href: p.repo },
+    el("span", { class: "name", text: p.name }),
+    el("span", { class: "kind", text: p.kind }),
+    el("span", { class: "stack", text: p.stack })))));
+</script>
+</body>
+</html>

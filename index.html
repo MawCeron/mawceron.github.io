@@ -4,47 +4,61 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Maw Cerón</title>
-<meta name="description" content="Open-source tools for the terminal and the desktop, and client work, by Maw Cerón: lazyftp, justwrite, Wassup, AIS, Myne, SEDA Asistencia, pix2ansi and transmute.">
+<meta name="description" content="Maw Cerón, software engineer in Aguascalientes, Mexico: open-source tools in Go and Rust for the terminal and the Linux desktop, and web apps for clients. lazyftp, justwrite, Wassup, AIS, Myne and SEDA Asistencia.">
+<meta name="color-scheme" content="dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/home.css">
 </head>
 <body>
 
-<header class="site-header">
-  <a class="brand" href="./">mawceron<span>.github.io</span></a>
-  <a href="https://github.com/MawCeron">github.com/MawCeron</a>
+<header class="bar">
+  <a class="home" href="./">mawceron.github.io</a>
+  <nav aria-label="On this page">
+    <a href="#work">Work</a>
+    <a href="#others">Other projects</a>
+    <a href="https://github.com/MawCeron">GitHub</a>
+  </nav>
 </header>
 
+
 <main>
-  <section class="wrap home-hero">
-    <img class="avatar" src="assets/avatar.jpg" alt="Maw Cerón's GitHub avatar: a green dinosaur in a grey hoodie, with a Go gopher on its shirt" width="320" height="320">
+<section class="intro" aria-labelledby="name">
+    <img src="assets/avatar.jpg" width="320" height="320" alt="Maw's avatar: a green dinosaur in a grey hoodie, with a Go gopher on its shirt">
     <div>
-      <h1>Maw Cerón</h1>
-      <p>Software engineer in Aguascalientes, Mexico. I write open-source tools in Go and Rust, from terminal apps to desktop apps and games, and I build web applications.</p>
+      <h1 id="name">Maw Cerón</h1>
+      <p>Software engineer in Aguascalientes, Mexico. I build open-source tools in Go and Rust for the terminal and the Linux desktop, and web apps for clients.</p>
     </div>
   </section>
 
-  <section class="wrap section">
-    <h2 class="list-title">Selected work</h2>
-    <div class="showcase">
-      <div class="tabs" role="tablist" aria-label="Selected work" id="tabs"></div>
-      <div id="panels"></div>
+  <section class="work" id="work" aria-labelledby="work-title">
+    <div class="work-head">
+      <h2 id="work-title">Selected work</h2>
+      <div class="arrows">
+        <button type="button" class="arrow" id="prev" aria-label="Previous project">←</button>
+        <button type="button" class="arrow" id="next" aria-label="Next project">→</button>
+      </div>
     </div>
-    <noscript><p>The project list needs JavaScript. All of it is on <a href="https://github.com/MawCeron">github.com/MawCeron</a>.</p></noscript>
+    <div class="strip" id="strip" tabindex="0" aria-label="Selected work: scroll sideways or use the arrow keys"></div>
+    <noscript><p class="wrap">The project list needs JavaScript. All of it is on <a href="https://github.com/MawCeron">github.com/MawCeron</a>.</p></noscript>
   </section>
 
-  <section class="wrap section">
-    <h2 class="list-title">Other projects</h2>
-    <div class="others" id="others"></div>
-    <p class="all-repos">All repositories: <a href="https://github.com/MawCeron?tab=repositories">github.com/MawCeron</a></p>
+  <section class="others" id="others" aria-labelledby="others-title">
+    <h2 id="others-title">Other projects</h2>
+    <div class="lineup" id="lineup" role="list"></div>
   </section>
 </main>
 
-<footer class="site-footer">
+<footer class="foot">
+  <p>Everything else is on <a href="https://github.com/MawCeron?tab=repositories">github.com/MawCeron</a>.</p>
+  <nav aria-label="Project sites">
+    <a href="lazyftp/">lazyftp</a>
+    <a href="justwrite/">justwrite</a>
+    <a href="wassup/">Wassup</a>
+    <a href="ais/">AIS</a>
+  </nav>
   <span>© 2026 Maw Cerón</span>
-  <a href="https://github.com/MawCeron">github.com/MawCeron</a>
 </footer>
 
 <script src="assets/projects.js"></script>
