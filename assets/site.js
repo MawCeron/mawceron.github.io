@@ -96,6 +96,14 @@ document.querySelectorAll(".notes-toggle").forEach((btn) => {
     const drawer = btn.nextElementSibling;
     btn.setAttribute("aria-expanded", String(!expanded));
     if (drawer) drawer.classList.toggle("open", !expanded);
+    const job = btn.closest(".job-card");
+    if (job) {
+      job.classList.toggle("is-open", !expanded);
+      if (!expanded) {
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        job.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" });
+      }
+    }
   });
 });
 

@@ -621,10 +621,52 @@ a {
    EXPERIENCE TIMELINE (SECTION 02)
    ========================================================= */
 .timeline {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-flow: row dense;
   gap: 20px;
   position: relative;
+}
+
+/* Closed cards share the row height with the toggle at the bottom;
+   an open card takes the whole row so its bullets stay readable */
+.timeline .job-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.timeline .job-toggle {
+  margin-top: auto;
+}
+
+.timeline .job-card.is-open {
+  grid-column: 1 / -1;
+}
+
+.timeline .job-card.is-open .job-toggle {
+  margin-top: 0;
+}
+
+/* In the grid the cards are narrow: company, role and dates stack */
+.timeline .job-header {
+  flex-direction: column;
+  gap: 8px;
+}
+
+.timeline .job-date-loc {
+  text-align: left;
+}
+
+@media (max-width: 1040px) {
+  .timeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .timeline {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .job-card {
