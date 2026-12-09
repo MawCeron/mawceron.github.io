@@ -9,27 +9,28 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
+<script>!function(){var l=new URLSearchParams(location.search).get("lang"),s;try{l?localStorage.setItem("justwrite-lang",l):s=localStorage.getItem("justwrite-lang")}catch(e){}l=l||s||navigator.language;document.documentElement.lang=/^es/i.test(l)?"es":"en"}()</script>
 </head>
 <body>
 
 <main class="page">
-  <div class="top"><a href="../">← mawceron.dev</a></div>
+  <div class="top"><a href="../" data-href-es="../es/">← mawceron.dev</a><nav><button type="button" class="lang" id="lang">es</button></nav></div>
 
-  <h1>justwrite: A page, and nothing else.<span class="caret"></span></h1>
+  <h1 data-i18n="h1">justwrite: A page, and nothing else.<span class="caret"></span></h1>
 
-  <p>Black screen, a centered page, and one line at the foot that tells you where you are.</p>
+  <p data-i18n="intro">Black screen, a centered page, and one line at the foot that tells you where you are.</p>
 
   <figure class="shot">
-    <img class="shot-screen" src="shot-screen.png" width="880" height="500" alt="justwrite open on a draft: a centred page of text with the version, file name and F1 Help on the status line, in the screen theme">
-    <img class="shot-paper" src="shot-paper.png" width="880" height="500" alt="justwrite open on a draft, in the paper theme: dark ink on a light page">
-    <img class="shot-mono" src="shot-mono.png" width="880" height="500" alt="justwrite open on a draft, in the mono theme: grayscale on black">
-    <figcaption>justwrite v1.0.0 opening a draft. It follows the theme you pick below.</figcaption>
+    <img class="shot-screen" src="shot-screen.png" width="880" height="500" data-i18n-attr="alt:alt_screen" alt="justwrite open on a draft: a centred page of text with the version, file name and F1 Help on the status line, in the screen theme">
+    <img class="shot-paper" src="shot-paper.png" width="880" height="500" data-i18n-attr="alt:alt_paper" alt="justwrite open on a draft, in the paper theme: dark ink on a light page">
+    <img class="shot-mono" src="shot-mono.png" width="880" height="500" data-i18n-attr="alt:alt_mono" alt="justwrite open on a draft, in the mono theme: grayscale on black">
+    <figcaption data-i18n="cap">justwrite v1.0.0 opening a draft. It follows the theme you pick below.</figcaption>
   </figure>
 
-  <div class="panel" role="navigation" aria-label="Sections">
+  <div class="panel" role="navigation" data-i18n-attr="aria-label:sections" aria-label="Sections">
     <div class="frame"><span class="t">open · justwrite/</span>
-      <div class="files">
+      <div class="files" data-i18n="files">
         <a href="../">../</a>
         <a href="#about">about/</a>
         <a href="#install">install/</a>
@@ -42,17 +43,17 @@
     </div>
   </div>
 
-  <h2 id="about">What is this?</h2>
+  <h2 id="about" data-i18n="about">What is this?</h2>
 
-  <p>A text editor for writing prose, not code. There are no toolbars, no menus, no line numbers and no frame around the page. Just text, centered, never wider than 82 columns, because lines longer than that are hard to track back to.</p>
+  <p data-i18n="about1">A text editor for writing prose, not code. There are no toolbars, no menus, no line numbers and no frame around the page. Just text, centered, never wider than 82 columns, because lines longer than that are hard to track back to.</p>
 
-  <p>Everything the editor knows about itself lives in a single line at the bottom: the version, the document, and the way into the help. This page is set the same way.</p>
+  <p data-i18n="about2">Everything the editor knows about itself lives in a single line at the bottom: the version, the document, and the way into the help. This page is set the same way.</p>
 
-  <p><em>One static binary, no cgo, no display server. It runs anywhere you can open a terminal, including a headless writerdeck.</em></p>
+  <p data-i18n="about3"><em>One static binary, no cgo, no display server. It runs anywhere you can open a terminal, including a headless writerdeck.</em></p>
 
-  <h2 id="install">Install</h2>
+  <h2 id="install" data-i18n="install">Install</h2>
 
-  <p>Packages and binaries for Linux, macOS and Windows, for x86-64 and ARM, on the <a href="https://github.com/MawCeron/justwrite/releases">releases page</a>. Swap amd64 for arm64 on a Raspberry Pi or an Apple Silicon Mac.</p>
+  <p data-i18n="install_p">Packages and binaries for Linux, macOS and Windows, for x86-64 and ARM, on the <a href="https://github.com/MawCeron/justwrite/releases">releases page</a>. Swap amd64 for arm64 on a Raspberry Pi or an Apple Silicon Mac.</p>
 
   <h3>Debian, Ubuntu</h3>
   <p class="cmd">sudo dpkg -i justwrite_*_linux_amd64.deb</p>
@@ -60,38 +61,38 @@
   <h3>Fedora, RHEL, openSUSE</h3>
   <p class="cmd">sudo rpm -i justwrite_*_linux_amd64.rpm</p>
 
-  <h3>Anywhere else</h3>
+  <h3 data-i18n="anywhere">Anywhere else</h3>
   <p class="cmd">tar xzf justwrite_*_linux_amd64.tar.gz
 sudo install justwrite /usr/local/bin/</p>
 
-  <h3>With Go</h3>
+  <h3 data-i18n="withgo">With Go</h3>
   <p class="cmd">go install github.com/MawCeron/justwrite@latest</p>
 
-  <p>Then open a document: <strong>justwrite draft.md</strong></p>
+  <p data-i18n="then">Then open a document: <strong>justwrite draft.md</strong></p>
 
-  <h2 id="themes">Three themes</h2>
+  <h2 id="themes" data-i18n="themes">Three themes</h2>
 
-  <p>Cycle them with ← / → from the help panel (F1). NO_COLOR wins over all three. Try them on this page:</p>
+  <p data-i18n="themes_p">Cycle them with ← / → from the help panel (F1). NO_COLOR wins over all three. Try them on this page:</p>
 
-  <div class="themes" role="group" aria-label="Page theme">
+  <div class="themes" role="group" data-i18n-attr="aria-label:page_theme" aria-label="Page theme">
     <button type="button" data-theme="screen" aria-pressed="true">screen</button>
     <button type="button" data-theme="paper" aria-pressed="false">paper</button>
     <button type="button" data-theme="mono" aria-pressed="false">mono</button>
   </div>
 
-  <div class="rows">
+  <div class="rows" data-i18n="rows">
     <span>screen</span><span>The default. Pure ANSI, 0 to 15: it adopts the colour scheme your terminal already has.</span>
     <span>paper</span><span>Dark ink on an actual light page, not just recoloured text. For e-ink writerdecks and direct sunlight.</span>
     <span>mono</span><span>Grayscale ANSI, for terminals with no truecolor.</span>
   </div>
 
-  <h2 id="keys">Learn them once</h2>
+  <h2 id="keys" data-i18n="keys">Learn them once</h2>
 
-  <p>Every action is a keyboard shortcut; you learn them once and they disappear.</p>
+  <p data-i18n="keys_p">Every action is a keyboard shortcut; you learn them once and they disappear.</p>
 
   <div class="panel">
-    <div class="frame"><span class="t">help</span>
-      <div class="help">
+    <div class="frame"><span class="t" data-i18n="help_t">help</span>
+      <div class="help" data-i18n="help">
         <div><span>save</span><small>ctrl+s</small></div>
         <div><span>open a file</span><small>ctrl+o</small></div>
         <div><span>new document</span><small>ctrl+n</small></div>
@@ -112,29 +113,29 @@ sudo install justwrite /usr/local/bin/</p>
         <div><span>insert 4 spaces</span><small>tab</small></div>
         <div><span>help</span><small>f1</small></div>
       </div>
-      <span class="hint">←→ theme</span>
+      <span class="hint" data-i18n="hint">←→ theme</span>
     </div>
   </div>
 
-  <p class="muted">Undo works in bursts: one Ctrl+Z takes back a word, not a letter.</p>
+  <p class="muted" data-i18n="undo">Undo works in bursts: one Ctrl+Z takes back a word, not a letter.</p>
 
-  <h2>Details worth knowing</h2>
+  <h2 data-i18n="details">Details worth knowing</h2>
 
-  <p><strong>Saving is atomic.</strong> Writes go to a temporary file beside the document and are renamed into place, so a failed save leaves the previous draft intact.</p>
+  <p data-i18n="d0"><strong>Saving is atomic.</strong> Writes go to a temporary file beside the document and are renamed into place, so a failed save leaves the previous draft intact.</p>
 
-  <p><strong>Unsaved changes survive a crash.</strong> A hidden swap file is written every few seconds while there is something unsaved. If it is newer on the next open, justwrite offers to recover it.</p>
+  <p data-i18n="d1"><strong>Unsaved changes survive a crash.</strong> A hidden swap file is written every few seconds while there is something unsaved. If it is newer on the next open, justwrite offers to recover it.</p>
 
-  <p><strong>Text is measured in terminal cells.</strong> CJK text, emoji and combining marks stay inside the page, and the cursor, selection and Backspace step over whole characters, never half of one.</p>
+  <p data-i18n="d2"><strong>Text is measured in terminal cells.</strong> CJK text, emoji and combining marks stay inside the page, and the cursor, selection and Backspace step over whole characters, never half of one.</p>
 
-  <p><strong>Saving follows symlinks.</strong> A document opened through a link is written to what the link points at, and the link stays.</p>
+  <p data-i18n="d3"><strong>Saving follows symlinks.</strong> A document opened through a link is written to what the link points at, and the link stays.</p>
 
-  <p><strong>Only UTF-8 files open.</strong> Anything else, such as Latin-1 or Windows-1252, is refused with the reason instead of being rewritten with replacement characters on the next save.</p>
+  <p data-i18n="d4"><strong>Only UTF-8 files open.</strong> Anything else, such as Latin-1 or Windows-1252, is refused with the reason instead of being rewritten with replacement characters on the next save.</p>
 
-  <p><strong>The clipboard travels.</strong> Copying works over SSH and inside tmux, with no display server.</p>
+  <p data-i18n="d5"><strong>The clipboard travels.</strong> Copying works over SSH and inside tmux, with no display server.</p>
 
-  <p><strong>It notices when a file changes.</strong> If the file changed on disk, Ctrl+S stops and offers three ways out: reload, overwrite, or save as.</p>
+  <p data-i18n="d6"><strong>It notices when a file changes.</strong> If the file changed on disk, Ctrl+S stops and offers three ways out: reload, overwrite, or save as.</p>
 
-  <p class="muted">MIT © 2026 Mauricio Cerón ·
+  <p class="muted" data-i18n="foot">MIT © 2026 Mauricio Cerón ·
     <a href="https://github.com/MawCeron/justwrite">source</a> ·
     <a href="https://github.com/MawCeron/justwrite/blob/main/CHANGELOG.md">changelog</a> ·
     <a href="https://github.com/MawCeron/justwrite/issues">issues</a></p>
@@ -145,6 +146,51 @@ sudo install justwrite /usr/local/bin/</p>
   <a class="badge chip" href="#keys">F1 Help</a>
 </div>
 
+<script>
+window.JW_ES = {
+ "description": "justwrite es un editor sin distracciones para escribir prosa: una página centrada y una sola línea al pie que te dice dónde estás.",
+ "h1": "justwrite: una página y nada más.<span class=\"caret\"></span>",
+ "intro": "Pantalla negra, una página centrada y una línea al pie que te dice dónde estás.",
+ "alt_screen": "justwrite abierto en un borrador: una página de texto centrada con la versión, el nombre del archivo y F1 Help en la línea de estado, en el tema screen",
+ "alt_paper": "justwrite abierto en un borrador, en el tema paper: tinta oscura sobre una página clara",
+ "alt_mono": "justwrite abierto en un borrador, en el tema mono: escala de grises sobre negro",
+ "cap": "justwrite v1.0.0 abriendo un borrador. Sigue el tema que elijas más abajo.",
+ "sections": "Secciones",
+ "files": "<a href=\"../\">../</a><a href=\"#about\">acerca/</a><a href=\"#install\">instalar/</a><a href=\"#themes\">temas/</a><a href=\"#keys\">teclas/</a><a class=\"f\" href=\"https://github.com/MawCeron/justwrite#readme\">README.md</a><a class=\"f\" href=\"https://github.com/MawCeron/justwrite/blob/main/CHANGELOG.md\">CHANGELOG.md</a><a class=\"f\" href=\"https://github.com/MawCeron/justwrite/blob/main/LICENSE\">LICENSE</a>",
+ "about": "¿Qué es esto?",
+ "about1": "Un editor de texto para escribir prosa, no código. No hay barras de herramientas, ni menús, ni números de línea, ni marco alrededor de la página. Solo texto, centrado, nunca más ancho que 82 columnas, porque en líneas más largas cuesta encontrar el inicio de la siguiente.",
+ "about2": "Todo lo que el editor sabe de sí mismo vive en una sola línea al fondo: la versión, el documento y la entrada a la ayuda. Esta página está hecha igual.",
+ "about3": "<em>Un solo binario estático, sin cgo, sin servidor gráfico. Funciona en cualquier lugar donde puedas abrir una terminal, incluso en un writerdeck sin entorno gráfico.</em>",
+ "install": "Instalación",
+ "install_p": "Paquetes y binarios para Linux, macOS y Windows, para x86-64 y ARM, en la <a href=\"https://github.com/MawCeron/justwrite/releases\">página de versiones</a>. Cambia amd64 por arm64 en una Raspberry Pi o en una Mac con Apple Silicon.",
+ "anywhere": "En cualquier otro lado",
+ "withgo": "Con Go",
+ "then": "Después abre un documento: <strong>justwrite borrador.md</strong>",
+ "themes": "Tres temas",
+ "themes_p": "Cámbialos con ← / → desde el panel de ayuda (F1). NO_COLOR manda sobre los tres. Pruébalos en esta página:",
+ "page_theme": "Tema de la página",
+ "rows": "<span>screen</span><span>El predeterminado. ANSI puro, del 0 al 15: adopta el esquema de colores que ya tiene tu terminal.</span><span>paper</span><span>Tinta oscura sobre una página clara de verdad, no solo texto con otro color. Para writerdecks de tinta electrónica y para la luz directa del sol.</span><span>mono</span><span>ANSI en escala de grises, para terminales sin truecolor.</span>",
+ "keys": "Apréndelos una vez",
+ "keys_p": "Cada acción es un atajo de teclado; los aprendes una vez y desaparecen.",
+ "help_t": "ayuda",
+ "help": "<div><span>guardar</span><small>ctrl+s</small></div><div><span>abrir un archivo</span><small>ctrl+o</small></div><div><span>documento nuevo</span><small>ctrl+n</small></div><div><span>salir</span><small>ctrl+q</small></div><div><span>deshacer</span><small>ctrl+z</small></div><div><span>rehacer</span><small>ctrl+y</small></div><div><span>seleccionar todo</span><small>ctrl+a</small></div><div><span>copiar</span><small>ctrl+c</small></div><div><span>cortar</span><small>ctrl+x</small></div><div><span>pegar</span><small>ctrl+v</small></div><div><span>estadísticas</span><small>ctrl+t</small></div><div><span>buscar</span><small>ctrl+f</small></div><div><span>saltar una palabra</span><small>ctrl+←→</small></div><div><span>borrar una palabra</span><small>ctrl+w</small></div><div><span>extender la selección</span><small>shift+↑↓←→</small></div><div><span>avanzar una página</span><small>pgup/pgdn</small></div><div><span>ir al inicio o al final</span><small>ctrl+home/end</small></div><div><span>insertar 4 espacios</span><small>tab</small></div><div><span>ayuda</span><small>f1</small></div>",
+ "hint": "←→ tema",
+ "undo": "Deshacer funciona por ráfagas: un Ctrl+Z deshace una palabra, no una letra.",
+ "details": "Detalles que vale la pena conocer",
+ "d0": "<strong>Guardar es atómico.</strong> Lo escrito va a un archivo temporal junto al documento y luego se renombra en su lugar, así que un guardado fallido deja intacto el borrador anterior.",
+ "d1": "<strong>Los cambios sin guardar sobreviven a un fallo.</strong> Mientras haya algo sin guardar, cada pocos segundos se escribe un archivo de respaldo oculto. Si es más reciente la próxima vez que abres el documento, justwrite ofrece recuperarlo.",
+ "d2": "<strong>El texto se mide en celdas de terminal.</strong> El texto CJK, los emoji y los signos combinantes se quedan dentro de la página, y el cursor, la selección y Retroceso avanzan por caracteres completos, nunca por la mitad de uno.",
+ "d3": "<strong>Guardar sigue los enlaces simbólicos.</strong> Un documento abierto a través de un enlace se escribe en el archivo al que apunta, y el enlace se queda.",
+ "d4": "<strong>Solo se abren archivos UTF-8.</strong> Cualquier otro, como Latin-1 o Windows-1252, se rechaza explicando el motivo, en lugar de reescribirse con caracteres de reemplazo en el siguiente guardado.",
+ "d5": "<strong>El portapapeles viaja.</strong> Copiar funciona por SSH y dentro de tmux, sin servidor gráfico.",
+ "d6": "<strong>Se da cuenta cuando un archivo cambia.</strong> Si el archivo cambió en el disco, Ctrl+S se detiene y ofrece tres salidas: recargar, sobrescribir o guardar como.",
+ "foot": "MIT © 2026 Mauricio Cerón ·\n    <a href=\"https://github.com/MawCeron/justwrite\">código</a> ·\n    <a href=\"https://github.com/MawCeron/justwrite/blob/main/CHANGELOG.md\">changelog</a> ·\n    <a href=\"https://github.com/MawCeron/justwrite/issues\">issues</a>",
+ "copy": "copiar",
+ "copied": "copiado",
+ "copy_label": "Copiar comando"
+};
+</script>
+<script src="lang.js"></script>
 <script>
 // Same three themes as the app; the choice is remembered on this browser only.
 document.querySelectorAll(".themes button").forEach(function (b) {
@@ -165,16 +211,22 @@ document.addEventListener("keydown", function (e) {
   document.querySelectorAll(".themes button").forEach(function (o) { o.setAttribute("aria-pressed", o.dataset.theme === t); });
 })();
 
-// Copy buttons on the terminal commands.
+// Copy buttons on the terminal commands, relabelled when the language changes.
+function label(btn, copied) {
+  var es = window.JW_LANG() === "es";
+  btn.textContent = copied ? (es ? JW_ES.copied : "copied") : (es ? JW_ES.copy : "copy");
+  btn.setAttribute("aria-label", es ? JW_ES.copy_label : "Copy command");
+}
+document.addEventListener("jw:lang", function () { document.querySelectorAll(".copy").forEach(function (b) { label(b, false); }); });
 document.querySelectorAll(".cmd, .code-line").forEach(function (el) {
   var text = el.innerText.trim();
   var span = document.createElement("span");
   span.className = "cmd-text";
   while (el.firstChild) span.appendChild(el.firstChild);
   var btn = document.createElement("button");
-  btn.type = "button"; btn.className = "copy"; btn.textContent = "copy"; btn.setAttribute("aria-label", "Copy command");
+  btn.type = "button"; btn.className = "copy"; label(btn, false);
   btn.addEventListener("click", function () {
-    var done = function () { btn.textContent = "copied"; setTimeout(function () { btn.textContent = "copy"; }, 1600); };
+    var done = function () { label(btn, true); setTimeout(function () { label(btn, false); }, 1600); };
     if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
     function fallback() {
       var t = document.createElement("textarea"); t.value = text; t.style.position = "fixed"; t.style.opacity = "0";

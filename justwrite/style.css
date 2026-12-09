@@ -58,6 +58,9 @@ h1, h2, h3, p, pre { margin: 0; font-size: inherit; font-weight: inherit; }
 .top a { color: var(--muted); }
 .top a:hover { color: var(--accent); }
 .top nav { display: flex; flex-wrap: wrap; gap: 0 2ch; }
+.lang { font: inherit; padding: 0; border: 0; background: none; color: var(--muted); cursor: pointer; }
+.lang::before { content: "["; } .lang::after { content: "]"; }
+.lang:hover { color: var(--accent); }
 
 h1 { font-size: 26px; line-height: 1.25; font-weight: 700; color: var(--accent); }
 h2 { font-weight: 700; color: var(--accent); margin-top: 4em !important; }
