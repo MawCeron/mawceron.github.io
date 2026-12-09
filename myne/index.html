@@ -1,185 +1,1157 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Myne</title>
-<meta name="description" content="Myne is a desktop editor for groff documents written with the mom macros. Write on the left, read the PDF on the right; every save compiles it.">
-<meta name="color-scheme" content="light dark">
-<link rel="canonical" href="https://mawceron.dev/myne/">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400;1,6..72,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Myne — Editor de composición tipográfica para groff y mom</title>
+  <meta name="description" content="Un editor de escritorio rápido y nativo en Linux escrito en Rust con GTK 4, libadwaita y Poppler para documentos groff con macros mom." />
+  
+  <!-- Google Fonts: Inter, Newsreader (editorial serif) y JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
+
+  <!-- Estilos: Tailwind compilado a partir de la configuración original (sin CDN) -->
+  <link rel="stylesheet" href="myne.css">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://mawceron.dev/myne/">
+
+  <style>
+    /* Transiciones suaves entre modo Papel y modo Carbón */
+    body {
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Patrón sutil de papel pautado para detalles editoriales */
+    .ruled-paper-subtle {
+      background-image: linear-gradient(to bottom, rgba(15, 33, 51, 0.05) 1px, transparent 1px);
+      background-size: 100% 24px;
+    }
+    .dark .ruled-paper-subtle {
+      background-image: linear-gradient(to bottom, rgba(243, 244, 246, 0.04) 1px, transparent 1px);
+      background-size: 100% 24px;
+    }
+
+    /* Hoja de papel A4/Carta simulada en el visor PDF */
+    .pdf-sheet {
+      background-color: #FFFFFF;
+      color: #161616;
+      box-shadow: 0 12px 32px -4px rgba(0, 0, 0, 0.22), 0 0 0 1px rgba(0, 0, 0, 0.08);
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      transform-origin: top center;
+    }
+
+    /* Barras de desplazamiento discretas estilo GTK 4 */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(120, 120, 128, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(120, 120, 128, 0.55);
+    }
+
+    /* Estilo de teclas kbd */
+    kbd {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      padding: 0.15rem 0.45rem;
+      border-radius: 6px;
+      border-width: 1px;
+      box-shadow: 0 1px 0 rgba(0,0,0,0.08);
+    }
+  </style>
 </head>
-<body>
+<body class="bg-paper-bg text-paper-ink dark:bg-carbon-bg dark:text-carbon-ink antialiased selection:bg-shumil-gold/30">
 
-<header class="headerbar">
-  <a href="../">← mawceron.dev</a>
-  <span class="title">Myne</span>
-  <a class="end" href="https://github.com/MawCeron/myne">Source</a>
-</header>
-
-<main>
-  <div class="hero">
-    <img class="appicon" src="icon.svg" width="112" height="112" alt="">
-    <h1>Write <em>mom</em> on the left.<br>Read the PDF on the right.</h1>
-    <p>A desktop editor for groff documents written with the mom macros. Every save compiles the document, and the PDF updates beside it.</p>
-    <div class="actions">
-      <a class="pill suggested" id="get" href="#install">Build from source</a>
-      <a class="pill" href="https://github.com/MawCeron/myne"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>Source</a>
+  <!-- Toast / Notificación flotante estilo libadwaita AdwToastOverlay -->
+  <div id="adw-toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-200">
+    <div class="bg-carbon-card dark:bg-paper-card text-carbon-ink dark:text-paper-ink px-4 py-2.5 rounded-full shadow-lg border border-carbon-border dark:border-paper-border flex items-center gap-2.5 text-sm font-medium">
+      <span class="w-2 h-2 rounded-full bg-shumil-gold"></span>
+      <span id="adw-toast-text">Copiado al portapapeles</span>
     </div>
-    <p class="ver-note" id="ver-note">Early development: no releases yet. Myne builds from source on Linux, under Wayland or X11.</p>
   </div>
 
-  <figure class="shot">
-    <img src="main-window.webp" width="1520" height="967" alt="Myne with a mom document, Field Notes on Paper, in the editor on the left and its compiled PDF on the right, with zoom and page controls over the preview">
-    <figcaption>A mom document and its PDF, compiled on save.</figcaption>
-  </figure>
+  <!-- ===================================================================== -->
+  <!-- 1. BARRA DE NAVEGACIÓN SUPERIOR                                       -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-paper-bg/85 dark:bg-carbon-bg/85 border-b border-paper-border dark:border-carbon-border">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      
+      <!-- Logo SVG Shumil + Nombre -->
+      <a href="#" class="flex items-center gap-3 group focus:outline-none">
+        <div class="w-9 h-9 rounded-xl bg-paper-card dark:bg-carbon-card border border-paper-border dark:border-carbon-border flex items-center justify-center shadow-xs group-hover:border-shumil-blue transition-colors">
+          <!-- Mascota Shumil geométrica minimalista sobre hoja pautada -->
+          <img src="icon.svg" width="26" height="26" alt="">
+        </div>
+        <div class="flex items-baseline gap-2">
+          <span class="font-bold text-lg tracking-tight">Myne</span>
+          <span class="hidden sm:inline-block text-xs font-mono px-1.5 py-0.5 rounded bg-paper-border/60 dark:bg-carbon-card text-paper-muted dark:text-carbon-muted">v0.1.0</span>
+        </div>
+      </a>
 
-  <section id="why">
-    <h2>Three windows, one</h2>
-    <p class="lead">Writing with mom usually means juggling three programs. Myne puts them together, the way TeXmaker does for LaTeX.</p>
-    <div class="flow">
-      <ol>
-        <li>A text editor<span>for the .mom source</span></li>
-        <li>A terminal<span>running pdfmom after each change</span></li>
-        <li>A PDF viewer<span>reloaded by hand</span></li>
-      </ol>
-      <span class="arrow" aria-hidden="true">→</span>
-      <div class="one">
-        <b><img src="icon.svg" alt="" width="24" height="24">Myne</b>
-        <span>An editor, a PDF preview and a compilation log, with compilation on save.</span>
+      <!-- Enlaces de navegación (Desktop) -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-paper-muted dark:text-carbon-muted">
+        <a href="#demo" class="hover:text-paper-ink dark:hover:text-carbon-ink transition-colors" data-i18n="nav_demo">Vista previa</a>
+        <a href="#features" class="hover:text-paper-ink dark:hover:text-carbon-ink transition-colors" data-i18n="nav_features">Características</a>
+        <a href="#lore" class="hover:text-paper-ink dark:hover:text-carbon-ink transition-colors" data-i18n="nav_lore">Historia</a>
+        <a href="#install" class="hover:text-paper-ink dark:hover:text-carbon-ink transition-colors" data-i18n="nav_install">Instalación</a>
+        <a href="#roadmap" class="hover:text-paper-ink dark:hover:text-carbon-ink transition-colors" data-i18n="nav_roadmap">Hoja de ruta</a>
+      </nav>
+
+      <!-- Controles: Idioma (ES/EN), Tema (Papel/Carbón) y GitHub -->
+      <div class="flex items-center gap-2">
+        <!-- Switcher de Idioma -->
+        <button id="lang-toggle" type="button" aria-label="Switch language" class="h-9 px-2.5 rounded-lg border border-paper-border dark:border-carbon-border bg-paper-card dark:bg-carbon-card hover:border-shumil-blue dark:hover:border-shumil-light text-xs font-mono font-semibold flex items-center gap-1.5 transition-colors cursor-pointer">
+          <svg class="w-3.5 h-3.5 text-paper-muted dark:text-carbon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+          <span id="lang-label">ES</span>
+        </button>
+
+        <!-- Switcher de Tema: Papel (Light) / Carbón (Dark) -->
+        <button id="theme-toggle" type="button" aria-label="Cambiar tema" class="h-9 px-3 rounded-lg border border-paper-border dark:border-carbon-border bg-paper-card dark:bg-carbon-card hover:border-shumil-blue dark:hover:border-shumil-light text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer">
+          <!-- Icono Sol (Papel) -->
+          <svg id="icon-paper" class="w-3.5 h-3.5 text-paper-amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <!-- Icono Luna (Carbón) -->
+          <svg id="icon-carbon" class="w-3.5 h-3.5 text-carbon-amber hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+          <span id="theme-label" data-i18n="theme_paper">Papel</span>
+        </button>
+
+        <!-- Enlace GitHub -->
+        <a href="https://github.com/MawCeron/myne" target="_blank" rel="noopener noreferrer" class="h-9 px-3 rounded-lg bg-paper-navy dark:bg-shumil-blue text-white hover:opacity-90 text-xs font-medium flex items-center gap-2 transition-opacity">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+          </svg>
+          <span class="hidden sm:inline">GitHub</span>
+        </a>
       </div>
     </div>
-  </section>
+  </header>
 
-  <section id="features">
-    <h2>What it does</h2>
-    <p class="lead">groff itself comes from your distribution; Myne does not bundle it.</p>
-    <ul class="boxed">
-      <li><div class="t"><b>Compiles on every save</b><span>With <code>pdfmom</code>, or on demand with <kbd>F5</kbd>, without ever blocking the window. A new save cancels the run in progress and starts over with the latest text.</span></div></li>
-      <li><div class="t"><b>Keeps the last good PDF</b><span>When a compilation fails, the previous PDF stays on screen, with a banner saying so.</span></div></li>
-      <li><div class="t"><b>Keeps your place</b><span>The page, the scroll position and the zoom survive every reload. The page fits the width by default.</span></div></li>
-      <li><div class="t"><b>groff's messages, one per row</b><span>Marked as error or warning, with the program, file and line that reported them. The log opens by itself when something fails.</span></div></li>
-      <li><div class="t"><b>Fast with long documents</b><span>Only the pages near the viewport are drawn, at the zoom and screen scale in use, so they stay sharp on HiDPI screens.</span></div></li>
-      <li><div class="t"><b>Preprocessors from Preferences</b><span>Turn on tbl, eqn, pic and refer, change the command, or stop compiling on save.</span></div></li>
-      <li><div class="t"><b>A GNOME app</b><span>GTK 4 and libadwaita. The editor follows the system's light or dark style, and the interface speaks the system language, with Spanish translated.</span></div></li>
-      <li><div class="t"><b>Careful with your work</b><span>It asks before throwing away unsaved changes, and starts without groff installed, saying what is missing.</span></div></li>
-    </ul>
-  </section>
+  <main>
+    <!-- ===================================================================== -->
+    <!-- 2. HERO SECTION                                                       -->
+    <!-- ===================================================================== -->
+    <section class="pt-14 pb-12 sm:pt-20 sm:pb-16 px-4 sm:px-6 ruled-paper-subtle border-b border-paper-border dark:border-carbon-border">
+      <div class="max-w-4xl mx-auto text-center">
+        
+        <!-- Badge de versión y plataforma -->
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-paper-card dark:bg-carbon-card border border-paper-border dark:border-carbon-border text-xs font-mono text-paper-muted dark:text-carbon-muted mb-6 shadow-2xs">
+          <span class="w-2 h-2 rounded-full bg-paper-amber dark:bg-carbon-amber"></span>
+          <span data-i18n="hero_badge">v0.1.0 Desarrollo temprano • Linux (Wayland y X11)</span>
+        </div>
 
-  <section id="details">
-    <h2>Details worth knowing</h2>
-    <p class="lead">The small decisions that make compiling on every save safe.</p>
-    <ul class="boxed">
-      <li><div class="t"><b>Sources are read as UTF-8</b><span>Myne always passes <code>-k</code> to <code>pdfmom</code>. Without it, groff reads the file as Latin-1 and every accented letter comes out wrong.</span></div></li>
-      <li><div class="t"><b>A failed compilation never touches the PDF</b><span><code>pdfmom</code> writes to a hidden temporary file, renamed over the PDF only if the compilation succeeded.</span></div></li>
-      <li><div class="t"><b>Errors count, not just the exit status</b><span>groff exits with status 0 even after reporting errors, so any error or fatal error, and any error from mom, counts as a failure. Warnings do not.</span></div></li>
-      <li><div class="t"><b>Cancelling stops every process</b><span>Each compilation runs in its own process group, so a burst of saves leaves no groff, troff or gropdf running behind.</span></div></li>
-    </ul>
-  </section>
+        <!-- Titular principal -->
+        <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-[1.12] mb-6" data-i18n="hero_title">
+          Escribe <code class="font-mono text-[0.82em] px-2 py-0.5 rounded-lg bg-shumil-blue/10 dark:bg-shumil-blue/25 text-shumil-blue dark:text-blue-300 font-semibold">mom</code> a la izquierda.<br class="hidden sm:inline" /> Lee el PDF a la derecha.
+        </h1>
 
-  <section id="install">
-    <h2>Build from source</h2>
-    <p class="lead">Needs Rust 1.92 or later, GTK 4.14, libadwaita 1.5, GtkSourceView 5.12 and Poppler 0.82. Tested on Fedora 45 and Ubuntu 24.04.</p>
+        <!-- Subtítulo -->
+        <p class="max-w-2xl mx-auto text-base sm:text-lg text-paper-muted dark:text-carbon-muted leading-relaxed mb-8" data-i18n="hero_subtitle">
+          Un editor de escritorio nativo construido en Rust con GTK 4, libadwaita y Poppler. Reúne tu código fuente, la compilación automática con <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-paper-border/70 dark:bg-carbon-card">pdfmom</code> al guardar y un visor PDF instantáneo en una sola ventana.
+        </p>
 
-    <div class="step"><b>1. Install the build dependencies.</b> Fedora:</div>
-    <p class="cmd">sudo dnf install gtk4-devel libadwaita-devel gtksourceview5-devel poppler-glib-devel blueprint-compiler groff</p>
-    <div class="step">Debian, Ubuntu:</div>
-    <p class="cmd">sudo apt install libgtk-4-dev libadwaita-1-dev libgtksourceview-5-dev libpoppler-glib-dev blueprint-compiler groff</p>
+        <!-- Botones CTA -->
+        <div class="flex flex-wrap items-center justify-center gap-3.5">
+          <a href="#install" class="px-5 py-3 rounded-xl bg-shumil-blue hover:bg-shumil-light text-white font-medium text-sm shadow-sm transition-colors flex items-center gap-2">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>
+            </svg>
+            <span data-i18n="cta_build">Compilar desde el código fuente</span>
+          </a>
+          <a href="#lore" class="px-5 py-3 rounded-xl bg-paper-card dark:bg-carbon-card hover:border-shumil-blue dark:hover:border-shumil-light border border-paper-border dark:border-carbon-border font-medium text-sm transition-colors flex items-center gap-2">
+            <span data-i18n="cta_lore">Conoce la historia</span>
+            <svg class="w-4 h-4 text-paper-muted dark:text-carbon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
 
-    <div class="step"><b>2. Build and run.</b></div>
-    <p class="cmd">git clone https://github.com/MawCeron/myne.git</p>
-    <p class="cmd">cd myne &amp;&amp; cargo run --release</p>
+        <!-- Stack badges minimalistas -->
+        <div class="mt-10 flex flex-wrap items-center justify-center gap-2 text-xs font-mono text-paper-muted dark:text-carbon-muted">
+          <span class="px-2.5 py-1 rounded-md bg-paper-card dark:bg-carbon-card border border-paper-border dark:border-carbon-border">Rust 1.92+</span>
+          <span class="px-2.5 py-1 rounded-md bg-paper-card dark:bg-carbon-card border border-paper-border dark:border-carbon-border">GTK 4.14+</span>
+          <span class="px-2.5 py-1 rounded-md bg-paper-card dark:bg-carbon-card border border-paper-border dark:border-carbon-border">libadwaita 1.5</span>
+          <span class="px-2.5 py-1 rounded-md bg-paper-card dark:bg-carbon-card border border-paper-border dark:border-carbon-border">GtkSourceView 5</span>
+          <span class="px-2.5 py-1 rounded-md bg-paper-card dark:bg-carbon-card border border-paper-border dark:border-carbon-border">Poppler + Cairo</span>
+          <span class="px-2.5 py-1 rounded-md bg-paper-card dark:bg-carbon-card border border-paper-border dark:border-carbon-border">GNU groff</span>
+        </div>
+      </div>
+    </section>
 
-    <p class="after">There is no install target yet: the desktop file, the icon and the translations are not copied anywhere by the build. Run <code>po/i18n.sh install</code> once to see Myne in Spanish.</p>
-  </section>
+    <!-- ===================================================================== -->
+    <!-- 3. INTERACTIVE APP WINDOW MOCKUP (HERO SHOWCASE)                      -->
+    <!-- ===================================================================== -->
+    <section id="demo" class="py-14 sm:py-20 px-4 sm:px-6 max-w-6xl mx-auto">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-wider text-paper-amber dark:text-carbon-amber font-semibold" data-i18n="demo_eyebrow">Demostración interactiva</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1" data-i18n="demo_title">Prueba el flujo de edición y compilación</h2>
+          <p class="text-xs text-paper-muted dark:text-carbon-muted mt-1.5" data-i18n="demo_note">Una ilustración en el navegador: el PDF de aquí es una aproximación en HTML. Myne compila con groff y dibuja con Poppler.</p>
+        </div>
 
-  <section id="keys">
-    <h2>Using it</h2>
-    <p class="lead">The PDF is written next to the source, with the same name. Compilation runs from the source's folder, so <code>.so</code>, images and other relative paths resolve as they would from a terminal.</p>
-    <ul class="boxed">
-      <li><div class="t"><b>Save and compile</b></div><span class="keys"><kbd>Ctrl</kbd> <kbd>S</kbd></span></li>
-      <li><div class="t"><b>Compile without saving again</b></div><span class="keys"><kbd>F5</kbd></span></li>
-      <li><div class="t"><b>Open a document</b></div><span class="keys"><kbd>Ctrl</kbd> <kbd>O</kbd></span></li>
-      <li><div class="t"><b>Show or hide the compilation log</b></div><span class="keys"><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>L</kbd></span></li>
-      <li><div class="t"><b>Fit the page to the width</b><span>Zoom with <kbd>Ctrl</kbd> <kbd>+</kbd> and <kbd>Ctrl</kbd> <kbd>-</kbd>, or <kbd>Ctrl</kbd> and the wheel.</span></div><span class="keys"><kbd>Ctrl</kbd> <kbd>0</kbd></span></li>
-      <li><div class="t"><b>Preferences</b></div><span class="keys"><kbd>Ctrl</kbd> <kbd>,</kbd></span></li>
-      <li><div class="t"><b>All the shortcuts</b></div><span class="keys"><kbd>Ctrl</kbd> <kbd>?</kbd></span></li>
-    </ul>
-  </section>
+        <!-- Selector rápido de fragmentos .mom -->
+        <div class="flex flex-wrap items-center gap-1.5 bg-paper-card dark:bg-carbon-card p-1 rounded-xl border border-paper-border dark:border-carbon-border">
+          <button type="button" onclick="loadSnippet('title')" class="snippet-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-shumil-blue text-white transition-colors cursor-pointer" data-snippet="title" data-i18n="snip_title">Título y Metadatos</button>
+          <button type="button" onclick="loadSnippet('headings')" class="snippet-btn px-3 py-1.5 rounded-lg text-xs font-medium text-paper-muted dark:text-carbon-muted hover:text-paper-ink dark:hover:text-carbon-ink transition-colors cursor-pointer" data-snippet="headings" data-i18n="snip_headings">Capítulos y Cuerpo</button>
+          <button type="button" onclick="loadSnippet('eqn')" class="snippet-btn px-3 py-1.5 rounded-lg text-xs font-medium text-paper-muted dark:text-carbon-muted hover:text-paper-ink dark:hover:text-carbon-ink transition-colors cursor-pointer" data-snippet="eqn" data-i18n="snip_eqn">Matemáticas / eqn</button>
+        </div>
+      </div>
 
-  <section id="next">
-    <h2>What comes next</h2>
-    <p class="lead">Each version has a theme, in this order. There are no dates.</p>
-    <ul class="boxed">
-      <li><span class="tag">0.1.0</span><div class="t"><b>Editor, preview and log</b><span>Compilation on save. What <code>main</code> builds today.</span></div></li>
-      <li><span class="tag">0.2.0</span><div class="t"><b>Writing comfort</b><span>Syntax highlighting for mom, log messages that take you to their line, completion of mom macros, recent files.</span></div></li>
-      <li><span class="tag">0.3.0</span><div class="t"><b>Working from the PDF</b><span>Selecting text in the PDF, clicking to jump to the source, recompiling when the file changes on disk.</span></div></li>
-    </ul>
-    <p class="after">What each release holds is in the <a href="https://github.com/MawCeron/myne/blob/main/docs/roadmap.md">roadmap</a>; bugs and requests go to the <a href="https://github.com/MawCeron/myne/issues">issues</a>.</p>
-  </section>
+      <!-- Ventana estilo GNOME / libadwaita -->
+      <div class="rounded-2xl border border-paper-border dark:border-carbon-border bg-paper-card dark:bg-carbon-card shadow-xl overflow-hidden">
+        
+        <!-- AdwHeaderBar -->
+        <div class="h-12 px-3 sm:px-4 bg-[#F3F1ED] dark:bg-carbon-header border-b border-paper-border dark:border-carbon-border flex items-center justify-between gap-2 select-none">
+          
+          <!-- Izquierda: Abrir + Guardar y Compilar -->
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="compileMom(false)" class="h-8 px-3 rounded-lg bg-shumil-blue hover:bg-shumil-light text-white text-xs font-medium flex items-center gap-1.5 shadow-2xs transition-colors cursor-pointer" title="Ctrl+S">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/>
+              </svg>
+              <span data-i18n="win_save_compile">Guardar y compilar</span>
+              <span class="hidden md:inline opacity-75 font-mono text-[10px] ml-1">Ctrl+S</span>
+            </button>
 
-  <section id="name">
-    <h2>The name and the icon</h2>
-    <p class="lead">Making books from the paper up.</p>
-    <div class="sheet">
-      <img src="icon.svg" width="96" height="96" alt="The Myne icon: a blue shumil sitting on a sheet of ruled paper">
-      <div>
-        <p>Myne is named after the protagonist of <i>Ascendance of a Bookworm</i>, Miya Kazuki's light novels: a girl reborn in a world where books are a luxury few can afford, who sets out to make them herself, from the paper up.</p>
-        <p>The icon is a shumil, a small rabbit-like feybeast from the same novels, dark blue with golden eyes, like Myne. Here it sits on a sheet of ruled paper.</p>
-        <p class="small">The icon is an original drawing, not art from the series. <i>Ascendance of a Bookworm</i> and its characters belong to their authors.</p>
+            <button type="button" onclick="compileMom(true)" class="h-8 px-2.5 rounded-lg bg-paper-card dark:bg-carbon-card border border-paper-border dark:border-carbon-border hover:border-paper-amber dark:hover:border-carbon-amber text-xs font-medium text-paper-muted dark:text-carbon-muted hover:text-paper-ink dark:hover:text-carbon-ink transition-colors cursor-pointer" data-i18n="win_sim_error">
+              Simular error
+            </button>
+          </div>
+
+          <!-- Centro: AdwWindowTitle -->
+          <div class="text-center truncate">
+            <div class="text-xs font-semibold flex items-center justify-center gap-1.5">
+              <span>tratado-imprenta.mom</span>
+              <span id="unsaved-dot" class="hidden w-2 h-2 rounded-full bg-paper-amber dark:bg-carbon-amber" title="Cambios sin guardar"></span>
+            </div>
+            <div class="text-[10px] font-mono text-paper-muted dark:text-carbon-muted hidden sm:block">~/Documentos/ehrenfest</div>
+          </div>
+
+          <!-- Derecha: Toggle Log + Botones de ventana libadwaita -->
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="toggleLogPanel()" class="h-8 px-2.5 rounded-lg border border-paper-border dark:border-carbon-border bg-paper-card dark:bg-carbon-card text-xs font-mono flex items-center gap-1.5 hover:border-shumil-blue transition-colors cursor-pointer" title="Ctrl+Shift+L">
+              <span id="log-status-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              <span class="hidden sm:inline" data-i18n="win_log">Registro</span>
+            </button>
+
+            <!-- Controles decorativos GNOME -->
+            <div class="hidden sm:flex items-center gap-1.5 pl-2 border-l border-paper-border dark:border-carbon-border">
+              <span class="w-3 h-3 rounded-full bg-paper-border dark:bg-carbon-border"></span>
+              <span class="w-3 h-3 rounded-full bg-paper-border dark:bg-carbon-border"></span>
+              <span class="w-3 h-3 rounded-full bg-paper-border dark:bg-carbon-border"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Banner de error (AdwBanner) - Oculto por defecto -->
+        <div id="error-banner" class="hidden bg-amber-500/15 border-b border-amber-500/30 px-4 py-2 text-xs flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2 text-amber-900 dark:text-amber-200 font-medium">
+            <svg class="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+            <span data-i18n="banner_error">La compilación falló. Se mantiene en pantalla el último PDF válido.</span>
+          </div>
+          <button type="button" onclick="document.getElementById('error-banner').classList.add('hidden')" class="text-[11px] font-semibold underline opacity-80 hover:opacity-100 cursor-pointer" data-i18n="banner_dismiss">Cerrar</button>
+        </div>
+
+        <!-- Paned Split: Editor GtkSourceView (Izquierda) | Visor Poppler (Derecha) -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 min-h-[450px] divide-y lg:divide-y-0 lg:divide-x divide-paper-border dark:divide-carbon-border">
+          
+          <!-- Panel Izquierdo: Editor de código mom -->
+          <div class="flex flex-col bg-paper-card dark:bg-[#191E24]">
+            <div class="px-3 py-1.5 border-b border-paper-border/60 dark:border-carbon-border/60 flex items-center justify-between text-[11px] font-mono text-paper-muted dark:text-carbon-muted">
+              <span>GtkSourceView 5 • UTF-8 (-k)</span>
+              <span data-i18n="editor_hint">Edita el texto y pulsa Ctrl+S</span>
+            </div>
+            
+            <div class="relative flex flex-1 font-mono text-xs sm:text-[13px] leading-6 overflow-hidden">
+              <!-- Números de línea -->
+              <div id="line-numbers" class="w-10 py-4 pr-2.5 text-right select-none text-paper-muted/50 dark:text-carbon-muted/40 bg-paper-bg/50 dark:bg-carbon-bg/30 border-r border-paper-border/50 dark:border-carbon-border/50">
+                1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>10<br>11<br>12<br>13<br>14<br>15<br>16
+              </div>
+              
+              <!-- Área editable -->
+              <textarea id="mom-editor" spellcheck="false" aria-label="Editor de macros mom" class="flex-1 p-4 bg-transparent resize-none focus:outline-none text-paper-ink dark:text-carbon-ink leading-6 whitespace-pre overflow-x-auto"></textarea>
+            </div>
+          </div>
+
+          <!-- Panel Derecho: Visor PDF Poppler -->
+          <div class="flex flex-col bg-[#E8E5DF] dark:bg-[#121519]">
+            <!-- Barra de controles del visor PDF -->
+            <div class="px-3 py-1.5 bg-paper-card/80 dark:bg-carbon-card/80 border-b border-paper-border/60 dark:border-carbon-border/60 flex items-center justify-between text-xs">
+              <div class="flex items-center gap-1 font-mono text-[11px] text-paper-muted dark:text-carbon-muted">
+                <span data-i18n="pdf_page">Página</span> <strong class="text-paper-ink dark:text-carbon-ink">1</strong> / 1
+              </div>
+
+              <!-- Controles de Zoom -->
+              <div class="flex items-center gap-1">
+                <button type="button" onclick="adjustZoom(-0.1)" class="w-6 h-6 rounded hover:bg-paper-border/60 dark:hover:bg-carbon-border flex items-center justify-center font-mono cursor-pointer" title="Ctrl+-">−</button>
+                <button type="button" onclick="resetZoom()" id="zoom-label" class="px-2 h-6 rounded hover:bg-paper-border/60 dark:hover:bg-carbon-border font-mono text-[11px] cursor-pointer" title="Ctrl+0">100%</button>
+                <button type="button" onclick="adjustZoom(0.1)" class="w-6 h-6 rounded hover:bg-paper-border/60 dark:hover:bg-carbon-border flex items-center justify-center font-mono cursor-pointer" title="Ctrl++">+</button>
+              </div>
+            </div>
+
+            <!-- Viewport del PDF -->
+            <div class="flex-1 p-5 sm:p-8 overflow-auto flex justify-center items-start max-h-[460px]">
+              <div id="pdf-canvas" class="pdf-sheet w-full max-w-[420px] min-h-[380px] p-8 sm:p-10 rounded-xs font-serif">
+                <!-- Contenido renderizado dinámicamente desde el editor -->
+                <div id="pdf-rendered-content"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel inferior colapsable: Registro de compilación (Log Panel) -->
+        <div id="log-panel" class="border-t border-paper-border dark:border-carbon-border bg-paper-bg dark:bg-[#121519] text-xs font-mono">
+          <div class="px-4 py-1.5 border-b border-paper-border/60 dark:border-carbon-border/60 flex items-center justify-between text-[11px] text-paper-muted dark:text-carbon-muted">
+            <span data-i18n="log_header">Salida de pdfmom (grupo de procesos aislado)</span>
+            <span id="compile-time">14 ms</span>
+          </div>
+          <div id="log-entries" class="p-3 space-y-1.5 max-h-28 overflow-y-auto">
+            <div class="flex items-center gap-2 text-emerald-700 dark:text-emerald-400">
+              <span class="px-1.5 py-0.2 rounded bg-emerald-500/15 text-[10px] font-semibold">OK</span>
+              <span>pdfmom -k tratado-imprenta.mom → tratado-imprenta.pdf</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. CORE ARCHITECTURE & FEATURES GRID (6 CARDS)                        -->
+    <!-- ===================================================================== -->
+    <section id="features" class="py-16 px-4 sm:px-6 border-t border-paper-border dark:border-carbon-border">
+      <div class="max-w-6xl mx-auto">
+        <div class="max-w-2xl mb-12">
+          <span class="text-xs font-mono uppercase tracking-wider text-shumil-blue dark:text-blue-400 font-semibold" data-i18n="feat_eyebrow">Ingeniería nativa</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1" data-i18n="feat_title">Diseñado para escribir sin fricciones</h2>
+          <p class="text-paper-muted dark:text-carbon-muted mt-2 text-sm sm:text-base" data-i18n="feat_subtitle">
+            Olvídate de alternar entre tu editor, una terminal ejecutando pdfmom y un visor externo que recarga manualmente.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          
+          <!-- Card 1 -->
+          <div class="p-6 rounded-2xl bg-paper-card dark:bg-carbon-card border border-paper-border dark:border-carbon-border">
+            <div class="w-10 h-10 rounded-xl bg-shumil-blue/10 dark:bg-shumil-blue/20 text-shumil-blue dark:text-blue-400 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              </svg>
+            </div>
+            <h3 class="font-semibold text-base mb-2" data-i18n="f1_title">Compilación instantánea al guardar</h3>
+            <p class="text-sm text-paper-muted dark:text-carbon-muted leading-relaxed" data-i18n="f1_desc">
+              Ejecuta <code class="font-mono text-xs">pdfmom -k</code> forzando UTF-8 en cada guardado o con <kbd class="border-paper-border dark:border-carbon-border">F5</kbd>. Cada compilación corre en su propio grupo de procesos y cancela cualquier ejecución previa sin dejar procesos huérfanos.
+            </p>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="p-6 rounded-2xl bg-paper-card dark:bg-carbon-card border border-paper-border dark:border-carbon-border">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-paper-amber dark:text-carbon-amber flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </div>
+            <h3 class="font-semibold text-base mb-2" data-i18n="f2_title">Actualizaciones atómicas del PDF</h3>
+            <p class="text-sm text-paper-muted dark:text-carbon-muted leading-relaxed" data-i18n="f2_desc">
+              Escribe primero en un archivo temporal oculto y solo reemplaza el PDF si no hubo errores. Si algo falla, el visor conserva intacto el último documento válido y despliega un aviso discreto.
+            </p>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="p-6 rounded-2xl bg-paper-card dark:bg-carbon-card border border-paper-border dark:border-carbon-border">
+            <div class="w-10 h-10 rounded-xl bg-shumil-blue/10 dark:bg-shumil-blue/20 text-shumil-blue dark:text-blue-400 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+              </svg>
+            </div>
+            <h3 class="font-semibold text-base mb-2" data-i18n="f3_title">Renderizado HiDPI bajo demanda</h3>
+            <p class="text-sm text-paper-muted dark:text-carbon-muted leading-relaxed" data-i18n="f3_desc">
+              Dibuja páginas mediante Poppler y Cairo en tiempo inactivo únicamente para las páginas cercanas al área visible, conservando la página actual, el desplazamiento y el nivel de zoom al recargar.
+            </p>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="p-6 rounded-2xl bg-paper-card dark:bg-carbon-card border border-paper-border dark:border-carbon-border">
+            <div class="w-10 h-10 rounded-xl bg-shumil-blue/10 dark:bg-shumil-blue/20 text-shumil-blue dark:text-blue-400 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+              </svg>
+            </div>
+            <h3 class="font-semibold text-base mb-2" data-i18n="f4_title">Pila nativa de Linux y Rust</h3>
+            <p class="text-sm text-paper-muted dark:text-carbon-muted leading-relaxed" data-i18n="f4_desc">
+              Un único proceso en Rust 1.92+ con interfaz declarativa Blueprint compilada en <code class="font-mono text-xs">GResource</code>. Sin hilos secundarios innecesarios ni dependencias pesadas de navegador.
+            </p>
+          </div>
+
+          <!-- Card 5 -->
+          <div class="p-6 rounded-2xl bg-paper-card dark:bg-carbon-card border border-paper-border dark:border-carbon-border">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-paper-amber dark:text-carbon-amber flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+              </svg>
+            </div>
+            <h3 class="font-semibold text-base mb-2" data-i18n="f5_title">Preprocesadores configurables</h3>
+            <p class="text-sm text-paper-muted dark:text-carbon-muted leading-relaxed" data-i18n="f5_desc">
+              Activa <code class="font-mono text-xs">tbl</code>, <code class="font-mono text-xs">eqn</code>, <code class="font-mono text-xs">pic</code> y <code class="font-mono text-xs">refer</code> directamente desde Preferencias (<code class="font-mono text-xs">~/.config/myne/config.toml</code>) o personaliza el comando de compilación.
+            </p>
+          </div>
+
+          <!-- Card 6 -->
+          <div class="p-6 rounded-2xl bg-paper-card dark:bg-carbon-card border border-paper-border dark:border-carbon-border">
+            <div class="w-10 h-10 rounded-xl bg-shumil-blue/10 dark:bg-shumil-blue/20 text-shumil-blue dark:text-blue-400 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>
+              </svg>
+            </div>
+            <h3 class="font-semibold text-base mb-2" data-i18n="f6_title">Bilingüe y respetuoso del entorno</h3>
+            <p class="text-sm text-paper-muted dark:text-carbon-muted leading-relaxed" data-i18n="f6_desc">
+              Sigue automáticamente el estilo claro u oscuro del escritorio GNOME/Linux y habla el idioma del sistema: la interfaz está en inglés y traducida al español.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. THE STORY BEHIND THE NAME & MASCOT (LORE CALLOUT)                  -->
+    <!-- ===================================================================== -->
+    <section id="lore" class="py-16 px-4 sm:px-6 border-t border-paper-border dark:border-carbon-border bg-paper-card/50 dark:bg-carbon-deep/35">
+      <div class="max-w-5xl mx-auto">
+        <div class="rounded-3xl bg-paper-card dark:bg-carbon-card border border-paper-border dark:border-carbon-border p-8 sm:p-12 grid grid-cols-1 md:grid-cols-12 gap-8 items-center shadow-xs">
+          
+          <!-- Ilustración SVG ampliada del Shumil -->
+          <div class="md:col-span-4 flex flex-col items-center justify-center">
+            <div class="w-44 h-44 rounded-3xl bg-paper-bg dark:bg-carbon-deep border border-paper-border dark:border-carbon-border flex items-center justify-center p-6 shadow-inner">
+              <img src="icon.svg" class="w-full h-full" width="128" height="128" alt="Ícono de Myne: un shumil azul sobre una hoja de papel pautado">
+            </div>
+            <span class="mt-3 text-[11px] font-mono text-paper-muted dark:text-carbon-muted">icon.svg</span>
+          </div>
+
+          <!-- Texto editorial -->
+          <div class="md:col-span-8 space-y-4">
+            <span class="text-xs font-mono uppercase tracking-wider text-paper-amber dark:text-carbon-amber font-semibold" data-i18n="lore_eyebrow">El nombre y el emblema</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold tracking-tight" data-i18n="lore_title">
+              Hacer libros desde el papel hacia arriba
+            </h2>
+            <p class="text-sm sm:text-base text-paper-muted dark:text-carbon-muted leading-relaxed" data-i18n="lore_p1">
+              <strong>Myne</strong> toma su nombre de la protagonista de <em>Ascendance of a Bookworm</em>, la serie de novelas ligeras de Miya Kazuki: una joven renacida en un mundo donde los libros son un lujo al alcance de muy pocos, que decide fabricarlos ella misma desde cero. Un editor dedicado a la composición tipográfica parecía el hogar natural para su nombre.
+            </p>
+            <p class="text-sm sm:text-base text-paper-muted dark:text-carbon-muted leading-relaxed" data-i18n="lore_p2">
+              El ícono representa un <strong>shumil</strong>, una pequeña bestia feérica similar a un conejo de los bosques de Ehrenfest. Suelen tener pelaje azul oscuro y ojos dorados —los mismos colores de Myne—, y en el emblema descansa sobre una hoja de papel pautado lista para la imprenta.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. QUICK INSTALLATION & KEYBOARD SHORTCUTS                            -->
+    <!-- ===================================================================== -->
+    <section id="install" class="py-16 px-4 sm:px-6 border-t border-paper-border dark:border-carbon-border">
+      <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10">
+        
+        <!-- Columna Izquierda: Instalación desde el código fuente -->
+        <div class="lg:col-span-7 space-y-5">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-wider text-shumil-blue dark:text-blue-400 font-semibold" data-i18n="inst_eyebrow">Primeros pasos</span>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1" data-i18n="inst_title">Compilar desde el código fuente</h2>
+            <p class="text-sm text-paper-muted dark:text-carbon-muted mt-2" data-i18n="inst_desc">
+              Requiere Rust 1.92+, GTK 4.14, libadwaita 1.5, GtkSourceView 5.12 y Poppler 0.82. <code class="font-mono text-xs">groff</code> proviene de tu distribución.
+            </p>
+          </div>
+
+          <!-- Tabs de Distribución -->
+          <div class="rounded-2xl bg-paper-card dark:bg-carbon-card border border-paper-border dark:border-carbon-border overflow-hidden">
+            <div class="px-4 py-2.5 bg-paper-bg/70 dark:bg-carbon-header border-b border-paper-border dark:border-carbon-border flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <button type="button" id="tab-fedora" onclick="selectDistro('fedora')" class="px-3 py-1 rounded-lg text-xs font-semibold bg-shumil-blue text-white transition-colors cursor-pointer">
+                  Fedora 45+
+                </button>
+                <button type="button" id="tab-ubuntu" onclick="selectDistro('ubuntu')" class="px-3 py-1 rounded-lg text-xs font-semibold text-paper-muted dark:text-carbon-muted hover:text-paper-ink dark:hover:text-carbon-ink transition-colors cursor-pointer">
+                  Ubuntu 24.04 / Debian
+                </button>
+              </div>
+              <button type="button" onclick="copyInstallCommands()" class="text-xs font-mono text-shumil-blue dark:text-blue-400 hover:underline flex items-center gap-1 cursor-pointer">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                <span data-i18n="copy_btn">Copiar</span>
+              </button>
+            </div>
+
+            <div class="p-4 sm:p-5 font-mono text-xs leading-relaxed space-y-4 overflow-x-auto">
+              <div>
+                <div class="text-paper-muted dark:text-carbon-muted mb-1" data-i18n="inst_step1"># 1. Instalar dependencias del sistema</div>
+                <pre id="distro-cmd" class="text-paper-ink dark:text-carbon-ink">sudo dnf install gtk4-devel libadwaita-devel gtksourceview5-devel poppler-glib-devel blueprint-compiler groff</pre>
+              </div>
+              <div>
+                <div class="text-paper-muted dark:text-carbon-muted mb-1" data-i18n="inst_step2"># 2. Clonar y compilar en modo release</div>
+                <pre id="build-cmd" class="text-paper-ink dark:text-carbon-ink">git clone https://github.com/MawCeron/myne.git
+cd myne
+cargo run --release</pre>
+              </div>
+            </div>
+          </div>
+
+          <p class="text-xs text-paper-muted dark:text-carbon-muted" data-i18n="inst_note">
+            Consejo: Ejecuta <code class="font-mono">po/i18n.sh install</code> una vez para instalar las traducciones y ver la interfaz de Myne en español.
+          </p>
+        </div>
+
+        <!-- Columna Derecha: Tabla de Atajos de Teclado -->
+        <div class="lg:col-span-5 space-y-5">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-wider text-paper-amber dark:text-carbon-amber font-semibold" data-i18n="keys_eyebrow">Productividad</span>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1" data-i18n="keys_title">Atajos de teclado</h2>
+            <p class="text-sm text-paper-muted dark:text-carbon-muted mt-2" data-i18n="keys_desc">
+              Pulsa <kbd class="border-paper-border dark:border-carbon-border">Ctrl+?</kbd> dentro de la aplicación para consultar la ventana de ayuda completa.
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-paper-card dark:bg-carbon-card border border-paper-border dark:border-carbon-border divide-y divide-paper-border dark:divide-carbon-border text-sm">
+            <div class="px-4 py-2.5 flex items-center justify-between">
+              <span data-i18n="k_open">Abrir documento</span>
+              <kbd class="border-paper-border dark:border-carbon-border">Ctrl+O</kbd>
+            </div>
+            <div class="px-4 py-2.5 flex items-center justify-between">
+              <span data-i18n="k_save">Guardar y compilar</span>
+              <kbd class="border-paper-border dark:border-carbon-border">Ctrl+S</kbd>
+            </div>
+            <div class="px-4 py-2.5 flex items-center justify-between">
+              <span data-i18n="k_compile">Compilar sin volver a guardar</span>
+              <kbd class="border-paper-border dark:border-carbon-border">F5</kbd>
+            </div>
+            <div class="px-4 py-2.5 flex items-center justify-between">
+              <span data-i18n="k_log">Mostrar / ocultar registro</span>
+              <kbd class="border-paper-border dark:border-carbon-border">Ctrl+Shift+L</kbd>
+            </div>
+            <div class="px-4 py-2.5 flex items-center justify-between">
+              <span data-i18n="k_fit">Ajustar página al ancho</span>
+              <kbd class="border-paper-border dark:border-carbon-border">Ctrl+0</kbd>
+            </div>
+            <div class="px-4 py-2.5 flex items-center justify-between">
+              <span data-i18n="k_prefs">Preferencias</span>
+              <kbd class="border-paper-border dark:border-carbon-border">Ctrl+,</kbd>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 7. ROADMAP TIMELINE                                                   -->
+    <!-- ===================================================================== -->
+    <section id="roadmap" class="py-16 px-4 sm:px-6 border-t border-paper-border dark:border-carbon-border bg-paper-card/40 dark:bg-carbon-deep/25">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center max-w-xl mx-auto mb-12">
+          <span class="text-xs font-mono uppercase tracking-wider text-shumil-blue dark:text-blue-400 font-semibold" data-i18n="road_eyebrow">Evolución</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1" data-i18n="road_title">Hoja de ruta</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          
+          <!-- v0.1.0 Actual -->
+          <div class="p-6 rounded-2xl bg-paper-card dark:bg-carbon-card border-2 border-shumil-blue relative">
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-mono font-bold text-base text-shumil-blue dark:text-blue-400">v0.1.0</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-shumil-blue/15 text-shumil-blue dark:text-blue-300" data-i18n="r1_badge">Actual</span>
+            </div>
+            <h3 class="font-semibold text-base mb-2" data-i18n="r1_title">Núcleo de edición y vista previa</h3>
+            <p class="text-sm text-paper-muted dark:text-carbon-muted leading-relaxed" data-i18n="r1_desc">
+              Editor de texto, visor PDF con Poppler, registro estructurado de mensajes de groff y compilación asíncrona al guardar.
+            </p>
+          </div>
+
+          <!-- v0.2.0 Siguiente -->
+          <div class="p-6 rounded-2xl bg-paper-card dark:bg-carbon-card border border-paper-border dark:border-carbon-border">
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-mono font-bold text-base">v0.2.0</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/15 text-paper-amber dark:text-carbon-amber" data-i18n="r2_badge">Siguiente</span>
+            </div>
+            <h3 class="font-semibold text-base mb-2" data-i18n="r2_title">Comodidad de escritura</h3>
+            <p class="text-sm text-paper-muted dark:text-carbon-muted leading-relaxed" data-i18n="r2_desc">
+              Resaltado de sintaxis específico para macros <code class="font-mono text-xs">mom</code>, errores clicables que saltan a la línea, autocompletado de macros y archivos recientes.
+            </p>
+          </div>
+
+          <!-- v0.3.0 Futuro -->
+          <div class="p-6 rounded-2xl bg-paper-card dark:bg-carbon-card border border-paper-border dark:border-carbon-border">
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-mono font-bold text-base">v0.3.0</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-paper-border/70 dark:bg-carbon-border text-paper-muted dark:text-carbon-muted" data-i18n="r3_badge">Planificado</span>
+            </div>
+            <h3 class="font-semibold text-base mb-2" data-i18n="r3_title">Sincronización desde el PDF</h3>
+            <p class="text-sm text-paper-muted dark:text-carbon-muted leading-relaxed" data-i18n="r3_desc">
+              Selección de texto en el visor, salto inverso desde el PDF hacia el código fuente y recarga automática ante cambios externos en disco.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 8. FOOTER                                                             -->
+  <!-- ===================================================================== -->
+  <footer class="border-t border-paper-border dark:border-carbon-border py-10 px-4 sm:px-6 text-xs text-paper-muted dark:text-carbon-muted">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5">
+        <span class="font-semibold text-paper-ink dark:text-carbon-ink">Myne</span>
+        <span>•</span>
+        <span data-i18n="footer_license">Licencia GPL-3.0-or-later</span>
+      </div>
+
+      <div class="text-center sm:text-right space-y-1">
+        <p data-i18n="footer_credits">
+          Construido sobre GNU groff y las macros <span class="font-mono">mom</span> de Peter Schaffter.
+        </p>
+        <div class="flex items-center justify-center sm:justify-end gap-4 font-mono">
+          <a href="https://github.com/MawCeron/myne" target="_blank" rel="noopener noreferrer" class="hover:text-shumil-blue dark:hover:text-blue-400 transition-colors">GitHub</a>
+          <a href="https://github.com/MawCeron/myne/blob/main/docs/roadmap.md" target="_blank" rel="noopener noreferrer" class="hover:text-shumil-blue dark:hover:text-blue-400 transition-colors">roadmap.md</a>
+          <a href="https://github.com/MawCeron/myne/blob/main/docs/translating.md" target="_blank" rel="noopener noreferrer" class="hover:text-shumil-blue dark:hover:text-blue-400 transition-colors">translating.md</a>
+        </div>
       </div>
     </div>
-  </section>
-</main>
+  </footer>
 
-<footer>
-  <span class="legal">GPL-3.0-or-later © 2026 Mauricio Cerón</span>
-  <nav class="foot-links">
-    <a href="https://github.com/MawCeron/myne">Source</a>
-    <a href="https://github.com/MawCeron/myne/blob/main/CHANGELOG.md">Changelog</a>
-    <a href="https://github.com/MawCeron/myne/issues">Issues</a>
-  </nav>
-  <span>Built on GNU groff and Peter Schaffter's mom macros.</span>
-</footer>
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: TEMA, IDIOMA, EDITOR INTERACTIVO Y PORTAPAPELES           -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. Diccionario de Traducciones (ES / EN)
+    // -----------------------------------------------------------------------
+    const i18n = {
+      es: {
+        nav_demo: "Vista previa",
+        nav_features: "Características",
+        nav_lore: "Historia",
+        nav_install: "Instalación",
+        nav_roadmap: "Hoja de ruta",
+        theme_paper: "Papel",
+        theme_carbon: "Carbón",
+        hero_badge: "v0.1.0 Desarrollo temprano • Linux (Wayland y X11)",
+        hero_title: 'Escribe <code class="font-mono text-[0.82em] px-2 py-0.5 rounded-lg bg-shumil-blue/10 dark:bg-shumil-blue/25 text-shumil-blue dark:text-blue-300 font-semibold">mom</code> a la izquierda.<br class="hidden sm:inline" /> Lee el PDF a la derecha.',
+        hero_subtitle: 'Un editor de escritorio nativo construido en Rust con GTK 4, libadwaita y Poppler. Reúne tu código fuente, la compilación automática con <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-paper-border/70 dark:bg-carbon-card">pdfmom</code> al guardar y un visor PDF instantáneo en una sola ventana.',
+        cta_build: "Compilar desde el código fuente",
+        cta_lore: "Conoce la historia",
+        demo_eyebrow: "Demostración interactiva",
+        demo_title: "Prueba el flujo de edición y compilación",
+        demo_note: "Una ilustración en el navegador: el PDF de aquí es una aproximación en HTML. Myne compila con groff y dibuja con Poppler.",
+        snip_title: "Título y Metadatos",
+        snip_headings: "Capítulos y Cuerpo",
+        snip_eqn: "Matemáticas / eqn",
+        win_save_compile: "Guardar y compilar",
+        win_sim_error: "Simular error",
+        win_log: "Registro",
+        banner_error: "La compilación falló. Se mantiene en pantalla el último PDF válido.",
+        banner_dismiss: "Cerrar",
+        editor_hint: "Edita el texto y pulsa Ctrl+S",
+        pdf_page: "Página",
+        log_header: "Salida de pdfmom (grupo de procesos aislado)",
+        feat_eyebrow: "Ingeniería nativa",
+        feat_title: "Diseñado para escribir sin fricciones",
+        feat_subtitle: "Olvídate de alternar entre tu editor, una terminal ejecutando pdfmom y un visor externo que recarga manualmente.",
+        f1_title: "Compilación instantánea al guardar",
+        f1_desc: 'Ejecuta <code class="font-mono text-xs">pdfmom -k</code> forzando UTF-8 en cada guardado o con <kbd class="border-paper-border dark:border-carbon-border">F5</kbd>. Cada compilación corre en su propio grupo de procesos y cancela cualquier ejecución previa sin dejar procesos huérfanos.',
+        f2_title: "Actualizaciones atómicas del PDF",
+        f2_desc: "Escribe primero en un archivo temporal oculto y solo reemplaza el PDF si no hubo errores. Si algo falla, el visor conserva intacto el último documento válido y despliega un aviso discreto.",
+        f3_title: "Renderizado HiDPI bajo demanda",
+        f3_desc: "Dibuja páginas mediante Poppler y Cairo en tiempo inactivo únicamente para las páginas cercanas al área visible, conservando la página actual, el desplazamiento y el nivel de zoom al recargar.",
+        f4_title: "Pila nativa de Linux y Rust",
+        f4_desc: 'Un único proceso en Rust 1.92+ con interfaz declarativa Blueprint compilada en <code class="font-mono text-xs">GResource</code>. Sin hilos secundarios innecesarios ni dependencias pesadas de navegador.',
+        f5_title: "Preprocesadores configurables",
+        f5_desc: 'Activa <code class="font-mono text-xs">tbl</code>, <code class="font-mono text-xs">eqn</code>, <code class="font-mono text-xs">pic</code> y <code class="font-mono text-xs">refer</code> directamente desde Preferencias (<code class="font-mono text-xs">~/.config/myne/config.toml</code>) o personaliza el comando de compilación.',
+        f6_title: "Bilingüe y respetuoso del entorno",
+        f6_desc: "Sigue automáticamente el estilo claro u oscuro del escritorio GNOME/Linux y habla el idioma del sistema: la interfaz está en inglés y traducida al español.",
+        lore_eyebrow: "El nombre y el emblema",
+        lore_title: "Hacer libros desde el papel hacia arriba",
+        lore_p1: "<strong>Myne</strong> toma su nombre de la protagonista de <em>Ascendance of a Bookworm</em>, la serie de novelas ligeras de Miya Kazuki: una joven renacida en un mundo donde los libros son un lujo al alcance de muy pocos, que decide fabricarlos ella misma desde cero. Un editor dedicado a la composición tipográfica parecía el hogar natural para su nombre.",
+        lore_p2: "El ícono representa un <strong>shumil</strong>, una pequeña bestia feérica similar a un conejo de los bosques de Ehrenfest. Suelen tener pelaje azul oscuro y ojos dorados —los mismos colores de Myne—, y en el emblema descansa sobre una hoja de papel pautado lista para la imprenta.",
+        inst_eyebrow: "Primeros pasos",
+        inst_title: "Compilar desde el código fuente",
+        inst_desc: 'Requiere Rust 1.92+, GTK 4.14, libadwaita 1.5, GtkSourceView 5.12 y Poppler 0.82. <code class="font-mono text-xs">groff</code> proviene de tu distribución.',
+        copy_btn: "Copiar",
+        inst_step1: "# 1. Instalar dependencias del sistema",
+        inst_step2: "# 2. Clonar y compilar en modo release",
+        inst_note: 'Consejo: Ejecuta <code class="font-mono">po/i18n.sh install</code> una vez para instalar las traducciones y ver la interfaz de Myne en español.',
+        keys_eyebrow: "Productividad",
+        keys_title: "Atajos de teclado",
+        keys_desc: 'Pulsa <kbd class="border-paper-border dark:border-carbon-border">Ctrl+?</kbd> dentro de la aplicación para consultar la ventana de ayuda completa.',
+        k_open: "Abrir documento",
+        k_save: "Guardar y compilar",
+        k_compile: "Compilar sin volver a guardar",
+        k_log: "Mostrar / ocultar registro",
+        k_fit: "Ajustar página al ancho",
+        k_prefs: "Preferencias",
+        road_eyebrow: "Evolución",
+        road_title: "Hoja de ruta",
+        r1_badge: "Actual",
+        r1_title: "Núcleo de edición y vista previa",
+        r1_desc: "Editor de texto, visor PDF con Poppler, registro estructurado de mensajes de groff y compilación asíncrona al guardar.",
+        r2_badge: "Siguiente",
+        r2_title: "Comodidad de escritura",
+        r2_desc: 'Resaltado de sintaxis específico para macros <code class="font-mono text-xs">mom</code>, errores clicables que saltan a la línea, autocompletado de macros y archivos recientes.',
+        r3_badge: "Planificado",
+        r3_title: "Sincronización desde el PDF",
+        r3_desc: "Selección de texto en el visor, salto inverso desde el PDF hacia el código fuente y recarga automática ante cambios externos en disco.",
+        footer_license: "Licencia GPL-3.0-or-later",
+        footer_credits: 'Construido sobre GNU groff y las macros <span class="font-mono">mom</span> de Peter Schaffter.',
+        toast_copied: "Comandos copiados al portapapeles",
+        toast_compiled: "Compilado con pdfmom (0 errores)",
+        log_kept: "PDF anterior conservado sin modificaciones."
+      },
+      en: {
+        nav_demo: "Live Demo",
+        nav_features: "Features",
+        nav_lore: "The Lore",
+        nav_install: "Install",
+        nav_roadmap: "Roadmap",
+        theme_paper: "Paper",
+        theme_carbon: "Carbon",
+        hero_badge: "v0.1.0 Early Development • Linux (Wayland & X11)",
+        hero_title: 'Write <code class="font-mono text-[0.82em] px-2 py-0.5 rounded-lg bg-shumil-blue/10 dark:bg-shumil-blue/25 text-shumil-blue dark:text-blue-300 font-semibold">mom</code> on the left.<br class="hidden sm:inline" /> Read the PDF on the right.',
+        hero_subtitle: 'A native desktop editor written in Rust with GTK 4, libadwaita, and Poppler. Unifies your source markup, automatic <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-paper-border/70 dark:bg-carbon-card">pdfmom</code> compilation on save, and an instant PDF preview in one window.',
+        cta_build: "Build from Source",
+        cta_lore: "Explore the Lore",
+        demo_eyebrow: "Interactive Showcase",
+        demo_title: "Try the edit-and-compile workflow",
+        demo_note: "An in-browser illustration: the PDF here is an HTML approximation. Myne compiles with groff and draws with Poppler.",
+        snip_title: "Title & Metadata",
+        snip_headings: "Headings & Body",
+        snip_eqn: "Math / eqn",
+        win_save_compile: "Save & Compile",
+        win_sim_error: "Simulate Error",
+        win_log: "Log",
+        banner_error: "Compilation failed. Keeping the previous valid PDF on screen.",
+        banner_dismiss: "Dismiss",
+        editor_hint: "Edit markup & press Ctrl+S",
+        pdf_page: "Page",
+        log_header: "pdfmom output (isolated process group)",
+        feat_eyebrow: "Native Engineering",
+        feat_title: "Built for frictionless typesetting",
+        feat_subtitle: "Stop juggling an editor in one window, a terminal running pdfmom in another, and a PDF viewer reloaded by hand.",
+        f1_title: "Instant Compilation on Save",
+        f1_desc: 'Runs <code class="font-mono text-xs">pdfmom -k</code> enforcing UTF-8 on every save or with <kbd class="border-paper-border dark:border-carbon-border">F5</kbd>. Each build runs in its own process group, cancelling stale runs cleanly.',
+        f2_title: "Atomic PDF Updates",
+        f2_desc: "Writes to a hidden temporary file beside the source and renames over the PDF only on success. If compilation fails, the viewer keeps the previous PDF intact with a non-intrusive banner.",
+        f3_title: "Viewport-Only HiDPI Rendering",
+        f3_desc: "Draws pages via Poppler and Cairo during idle time strictly for pages near the viewport, preserving page number, scroll position, and zoom level across reloads.",
+        f4_title: "Native Rust & Linux Stack",
+        f4_desc: 'A single Rust 1.92+ process with declarative Blueprint UI compiled into a <code class="font-mono text-xs">GResource</code>. No background threads or heavy web runtimes.',
+        f5_title: "Preprocessor Toggles",
+        f5_desc: 'Toggle <code class="font-mono text-xs">tbl</code>, <code class="font-mono text-xs">eqn</code>, <code class="font-mono text-xs">pic</code>, and <code class="font-mono text-xs">refer</code> right from Preferences (<code class="font-mono text-xs">~/.config/myne/config.toml</code>) or customize the build command.',
+        f6_title: "Bilingual & System-Aware",
+        f6_desc: "Automatically follows your GNOME/Linux light or dark color scheme and speaks your system language: the interface is in English, translated into Spanish.",
+        lore_eyebrow: "The Name & The Mascot",
+        lore_title: "Making books from the paper up",
+        lore_p1: "<strong>Myne</strong> is named after the protagonist of <em>Ascendance of a Bookworm</em>, Miya Kazuki's light novel series: a girl reborn in a world where books are a luxury few can afford, who sets out to make them herself from scratch. An editor for typesetting documents seemed a fitting home for her name.",
+        lore_p2: "The icon depicts a <strong>shumil</strong>, a small, rabbit-like feybeast from the forests of Ehrenfest. They are most often dark blue with golden eyes—matching Myne's own colors—resting here on a sheet of ruled paper.",
+        inst_eyebrow: "Getting Started",
+        inst_title: "Build from source",
+        inst_desc: 'Requires Rust 1.92+, GTK 4.14, libadwaita 1.5, GtkSourceView 5.12, and Poppler 0.82. <code class="font-mono text-xs">groff</code> comes from your distribution.',
+        copy_btn: "Copy",
+        inst_step1: "# 1. Install build dependencies",
+        inst_step2: "# 2. Clone and build release binary",
+        inst_note: 'Tip: Run <code class="font-mono">po/i18n.sh install</code> once to install localization files for Spanish.',
+        keys_eyebrow: "Productivity",
+        keys_title: "Keyboard shortcuts",
+        keys_desc: 'Press <kbd class="border-paper-border dark:border-carbon-border">Ctrl+?</kbd> inside the app to view the full shortcuts dialog.',
+        k_open: "Open a document",
+        k_save: "Save and compile",
+        k_compile: "Compile without saving again",
+        k_log: "Show or hide compilation log",
+        k_fit: "Fit page to width",
+        k_prefs: "Preferences",
+        road_eyebrow: "Evolution",
+        road_title: "Roadmap",
+        r1_badge: "Current",
+        r1_title: "Core Editor, Preview & Log",
+        r1_desc: "Source editor, Poppler PDF preview, structured groff message log, and asynchronous compilation on save.",
+        r2_badge: "Next",
+        r2_title: "Writing Comfort",
+        r2_desc: 'Dedicated <code class="font-mono text-xs">mom</code> macro syntax highlighting, clickable errors jumping to line, macro completion, and recent files.',
+        r3_badge: "Planned",
+        r3_title: "Working from the PDF",
+        r3_desc: "PDF text selection, reverse sync jumping from the PDF back to the source line, and auto-reload on external disk changes.",
+        footer_license: "Distributed under GPL-3.0-or-later",
+        footer_credits: 'Powered by GNU groff and Peter Schaffter\'s <span class="font-mono">mom</span> macros.',
+        toast_copied: "Commands copied to clipboard",
+        toast_compiled: "Compiled with pdfmom (0 errors)",
+        log_kept: "Previous PDF kept unchanged."
+      }
+    };
 
-<script>
-// Once there is a release, point the main button and the note at it; the static text stays otherwise.
-fetch("https://api.github.com/repos/MawCeron/myne/releases/latest")
-  .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
-  .then(function (rel) {
-    if (!rel.tag_name) return;
-    var get = document.getElementById("get");
-    get.textContent = "Get " + rel.tag_name;
-    get.href = rel.html_url;
-    document.getElementById("ver-note").textContent =
-      rel.tag_name + " is the latest release. Myne is in early development and runs on Linux, under Wayland or X11.";
-  })
-  .catch(function () {});
+    let currentLang = 'es';
+    let isDark = false;
 
-// Copy buttons on the commands.
-document.querySelectorAll(".cmd").forEach(function (el) {
-  var text = el.innerText.trim();
-  var span = document.createElement("span");
-  span.className = "cmd-text";
-  while (el.firstChild) span.appendChild(el.firstChild);
-  var btn = document.createElement("button");
-  btn.type = "button"; btn.className = "copy"; btn.textContent = "copy"; btn.setAttribute("aria-label", "Copy command");
-  btn.addEventListener("click", function () {
-    var done = function () { btn.textContent = "copied"; setTimeout(function () { btn.textContent = "copy"; }, 1600); };
-    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
-    function fallback() {
-      var t = document.createElement("textarea"); t.value = text; t.style.position = "fixed"; t.style.opacity = "0";
-      document.body.appendChild(t); t.select();
-      try { if (document.execCommand("copy")) done(); } catch (e) {}
-      t.remove();
+    // -----------------------------------------------------------------------
+    // 2. Cambio de Tema (Papel / Carbón)
+    // -----------------------------------------------------------------------
+    const themeToggle = document.getElementById('theme-toggle');
+    const htmlEl = document.documentElement;
+    const iconPaper = document.getElementById('icon-paper');
+    const iconCarbon = document.getElementById('icon-carbon');
+    const themeLabel = document.getElementById('theme-label');
+
+    function applyTheme(dark) {
+      isDark = dark;
+      if (dark) {
+        htmlEl.classList.add('dark');
+        iconPaper.classList.add('hidden');
+        iconCarbon.classList.remove('hidden');
+        themeLabel.textContent = i18n[currentLang].theme_carbon;
+      } else {
+        htmlEl.classList.remove('dark');
+        iconPaper.classList.remove('hidden');
+        iconCarbon.classList.add('hidden');
+        themeLabel.textContent = i18n[currentLang].theme_paper;
+      }
     }
-  });
-  el.append(span, btn);
-});
-</script>
+
+    // Detectar preferencia inicial del sistema
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      applyTheme(true);
+    }
+
+    themeToggle.addEventListener('click', () => {
+      applyTheme(!isDark);
+    });
+
+    // -----------------------------------------------------------------------
+    // 3. Cambio de Idioma (ES / EN)
+    // -----------------------------------------------------------------------
+    const langToggle = document.getElementById('lang-toggle');
+    const langLabel = document.getElementById('lang-label');
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      htmlEl.lang = lang;
+      langLabel.textContent = lang.toUpperCase();
+      
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[lang][key]) {
+          el.innerHTML = i18n[lang][key];
+        }
+      });
+
+      // Actualizar etiqueta del botón de tema según el estado actual
+      themeLabel.textContent = isDark ? i18n[lang].theme_carbon : i18n[lang].theme_paper;
+    }
+
+    langToggle.addEventListener('click', () => {
+      applyLanguage(currentLang === 'es' ? 'en' : 'es');
+    });
+
+    // -----------------------------------------------------------------------
+    // 4. Editor Interactivo .mom y Renderizador PDF Simulado
+    // -----------------------------------------------------------------------
+    const snippets = {
+      title: `.TITLE "Sobre la fabricación de papel en Ehrenfest"
+.SUBTITLE "Notas tipográficas con macros mom"
+.AUTHOR "Myne"
+.DOCTYPE DEFAULT
+.PRINTSTYLE TYPESET
+.PAPER A4
+.START
+
+.HEADING 1 "Introducción"
+.PP
+Escribir documentos estructurados con \\fIgroff\\fP y las macros
+\\fBmom\\fP ofrece una calidad tipográfica clásica con tiempos de
+compilación de apenas unos milisegundos.
+.PP
+Al guardar con Ctrl+S, Myne invoca \\fCpdfmom -k\\fP y actualiza
+esta vista previa sin perder tu posición de lectura.`,
+
+      headings: `.TITLE "Manual de Imprenta de Tipos Móviles"
+.AUTHOR "Taller Gutenberg"
+.PRINTSTYLE TYPESET
+.START
+
+.HEADING 1 "Preparación de la tinta"
+.PP
+Una buena impresión exige densidad uniforme y un secado limpio
+sobre fibras vegetales prensadas.
+
+.HEADING 2 "Calibración de la prensa"
+.PP
+Cada pliego debe asentarse con precisión antes de aplicar
+presión vertical sobre los tipos metálicos.`,
+
+      eqn: `.TITLE "Proporciones Geométricas de Página"
+.AUTHOR "Cánones Clásicos"
+.PRINTSTYLE TYPESET
+.START
+
+.HEADING 1 "La sección áurea en márgenes"
+.PP
+Para construir una caja tipográfica armónica, la relación
+entre el ancho y el alto de la página sigue:
+.EQ
+phi = { 1 + sqrt 5 } over 2 approx 1.618
+.EN
+.PP
+El preprocesador \\fCeqn\\fP puede activarse directamente desde
+la ventana de Preferencias de Myne.`
+    };
+
+    const editorEl = document.getElementById('mom-editor');
+    const lineNumbersEl = document.getElementById('line-numbers');
+    const pdfContentEl = document.getElementById('pdf-rendered-content');
+    const unsavedDot = document.getElementById('unsaved-dot');
+    const logEntriesEl = document.getElementById('log-entries');
+    const logStatusDot = document.getElementById('log-status-dot');
+    const errorBanner = document.getElementById('error-banner');
+    const compileTimeEl = document.getElementById('compile-time');
+
+    let currentZoom = 1.0;
+
+    function updateLineNumbers() {
+      const lines = editorEl.value.split('\n').length;
+      lineNumbersEl.innerHTML = Array.from({ length: Math.max(lines, 16) }, (_, i) => i + 1).join('<br>');
+    }
+
+    // Intérprete ligero de macros .mom para la demostración visual
+    function renderMomToPdf(source) {
+      const lines = source.split('\n');
+      let title = '';
+      let subtitle = '';
+      let author = '';
+      let bodyHtml = '';
+      let inEqn = false;
+      let eqnBuffer = [];
+
+      const formatInline = (text) => {
+        return text
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/\\fI(.*?)\\f[PR]/g, '<em>$1</em>')
+          .replace(/\\fB(.*?)\\f[PR]/g, '<strong>$1</strong>')
+          .replace(/\\fC(.*?)\\f[PR]/g, '<code class="font-mono text-[11px] bg-stone-100 px-1 rounded">$1</code>');
+      };
+
+      lines.forEach(rawLine => {
+        const line = rawLine.trim();
+
+        if (line.startsWith('.EQ')) {
+          inEqn = true;
+          eqnBuffer = [];
+          return;
+        }
+        if (line.startsWith('.EN')) {
+          inEqn = false;
+          const expr = eqnBuffer.join(' ')
+            .replace('phi', 'φ')
+            .replace('sqrt 5', '√5')
+            .replace('over', '⁄')
+            .replace('approx', '≈');
+          bodyHtml += `<div class="my-4 py-2.5 px-4 bg-stone-50 border-y border-stone-200 text-center font-serif italic text-base text-stone-800">${expr || 'φ = (1 + √5) / 2 ≈ 1.618'}</div>`;
+          return;
+        }
+        if (inEqn) {
+          eqnBuffer.push(line);
+          return;
+        }
+
+        if (line.startsWith('.TITLE')) {
+          const m = line.match(/\.TITLE\s+"([^"]+)"/);
+          if (m) title = m[1];
+        } else if (line.startsWith('.SUBTITLE')) {
+          const m = line.match(/\.SUBTITLE\s+"([^"]+)"/);
+          if (m) subtitle = m[1];
+        } else if (line.startsWith('.AUTHOR')) {
+          const m = line.match(/\.AUTHOR\s+"([^"]+)"/);
+          if (m) author = m[1];
+        } else if (line.startsWith('.HEADING 1')) {
+          const m = line.match(/\.HEADING\s+1\s+"([^"]+)"/);
+          if (m) bodyHtml += `<h3 class="font-bold text-sm uppercase tracking-wider text-stone-900 mt-5 mb-2 border-b border-stone-200 pb-1">${m[1]}</h3>`;
+        } else if (line.startsWith('.HEADING 2')) {
+          const m = line.match(/\.HEADING\s+2\s+"([^"]+)"/);
+          if (m) bodyHtml += `<h4 class="font-semibold italic text-sm text-stone-800 mt-4 mb-1.5">${m[1]}</h4>`;
+        } else if (line.startsWith('.PP')) {
+          bodyHtml += `<p class="text-[12.5px] leading-[1.65] text-justify indent-5 mb-2.5 text-stone-800">`;
+        } else if (!line.startsWith('.') && line.length > 0) {
+          bodyHtml += formatInline(line) + ' ';
+        }
+      });
+
+      let headerHtml = '';
+      if (title || author) {
+        headerHtml = `
+          <div class="text-center mb-6 pb-4 border-b border-stone-300">
+            ${title ? `<div class="font-bold text-lg leading-snug text-stone-950">${title}</div>` : ''}
+            ${subtitle ? `<div class="italic text-xs text-stone-600 mt-1">${subtitle}</div>` : ''}
+            ${author ? `<div class="text-[11px] uppercase tracking-widest text-stone-500 mt-2.5">${author}</div>` : ''}
+          </div>
+        `;
+      }
+
+      pdfContentEl.innerHTML = headerHtml + bodyHtml;
+    }
+
+    function compileMom(simulateError = false) {
+      const elapsed = Math.floor(Math.random() * 11) + 9;
+      compileTimeEl.textContent = `${elapsed} ms`;
+
+      if (simulateError) {
+        errorBanner.classList.remove('hidden');
+        logStatusDot.classList.remove('bg-emerald-500');
+        logStatusDot.classList.add('bg-amber-500');
+        document.getElementById('log-panel').classList.remove('hidden');
+
+        logEntriesEl.innerHTML = `
+          <div class="flex items-start gap-2 text-amber-700 dark:text-amber-400">
+            <span class="px-1.5 py-0.2 rounded bg-amber-500/20 text-[10px] font-semibold shrink-0">ERROR</span>
+            <span>eqn:tratado-imprenta.mom:14: error: syntax error</span>
+          </div>
+          <div class="flex items-start gap-2 text-paper-muted dark:text-carbon-muted">
+            <span class="px-1.5 py-0.2 rounded bg-paper-border dark:bg-carbon-border text-[10px] shrink-0">INFO</span>
+            <span>${i18n[currentLang].log_kept}</span>
+          </div>
+        `;
+        return;
+      }
+
+      // Compilación exitosa
+      errorBanner.classList.add('hidden');
+      unsavedDot.classList.add('hidden');
+      logStatusDot.classList.remove('bg-amber-500');
+      logStatusDot.classList.add('bg-emerald-500');
+
+      renderMomToPdf(editorEl.value);
+
+      logEntriesEl.innerHTML = `
+        <div class="flex items-center gap-2 text-emerald-700 dark:text-emerald-400">
+          <span class="px-1.5 py-0.2 rounded bg-emerald-500/15 text-[10px] font-semibold">OK</span>
+          <span>pdfmom -k tratado-imprenta.mom → tratado-imprenta.pdf</span>
+        </div>
+      `;
+
+      showToast(i18n[currentLang].toast_compiled);
+    }
+
+    function loadSnippet(key) {
+      editorEl.value = snippets[key];
+      updateLineNumbers();
+      compileMom(false);
+
+      document.querySelectorAll('.snippet-btn').forEach(btn => {
+        if (btn.getAttribute('data-snippet') === key) {
+          btn.classList.add('bg-shumil-blue', 'text-white');
+          btn.classList.remove('text-paper-muted', 'dark:text-carbon-muted');
+        } else {
+          btn.classList.remove('bg-shumil-blue', 'text-white');
+          btn.classList.add('text-paper-muted', 'dark:text-carbon-muted');
+        }
+      });
+    }
+
+    editorEl.addEventListener('input', () => {
+      updateLineNumbers();
+      unsavedDot.classList.remove('hidden');
+    });
+
+    // Atajo Ctrl+S dentro del editor
+    editorEl.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+        e.preventDefault();
+        compileMom(false);
+      }
+    });
+
+    // Controles de Zoom del visor PDF
+    const pdfCanvas = document.getElementById('pdf-canvas');
+    const zoomLabel = document.getElementById('zoom-label');
+
+    function adjustZoom(delta) {
+      currentZoom = Math.min(1.4, Math.max(0.7, +(currentZoom + delta).toFixed(2)));
+      pdfCanvas.style.transform = `scale(${currentZoom})`;
+      zoomLabel.textContent = `${Math.round(currentZoom * 100)}%`;
+    }
+
+    function resetZoom() {
+      currentZoom = 1.0;
+      pdfCanvas.style.transform = 'scale(1)';
+      zoomLabel.textContent = '100%';
+    }
+
+    function toggleLogPanel() {
+      document.getElementById('log-panel').classList.toggle('hidden');
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. Selector de Distribución e Instalación + Copiar al Portapapeles
+    // -----------------------------------------------------------------------
+    const distroCommands = {
+      fedora: "sudo dnf install gtk4-devel libadwaita-devel gtksourceview5-devel poppler-glib-devel blueprint-compiler groff",
+      ubuntu: "sudo apt install libgtk-4-dev libadwaita-1-dev libgtksourceview-5-dev libpoppler-glib-dev blueprint-compiler groff"
+    };
+
+    function selectDistro(distro) {
+      document.getElementById('distro-cmd').textContent = distroCommands[distro];
+      const fedBtn = document.getElementById('tab-fedora');
+      const ubuBtn = document.getElementById('tab-ubuntu');
+
+      if (distro === 'fedora') {
+        fedBtn.classList.add('bg-shumil-blue', 'text-white');
+        fedBtn.classList.remove('text-paper-muted', 'dark:text-carbon-muted');
+        ubuBtn.classList.remove('bg-shumil-blue', 'text-white');
+        ubuBtn.classList.add('text-paper-muted', 'dark:text-carbon-muted');
+      } else {
+        ubuBtn.classList.add('bg-shumil-blue', 'text-white');
+        ubuBtn.classList.remove('text-paper-muted', 'dark:text-carbon-muted');
+        fedBtn.classList.remove('bg-shumil-blue', 'text-white');
+        fedBtn.classList.add('text-paper-muted', 'dark:text-carbon-muted');
+      }
+    }
+
+    function copyInstallCommands() {
+      const text = `${document.getElementById('distro-cmd').textContent}\n\n${document.getElementById('build-cmd').textContent}`;
+      const tempArea = document.createElement('textarea');
+      tempArea.value = text;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempArea);
+      showToast(i18n[currentLang].toast_copied);
+    }
+
+    // Toast notification helper
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('adw-toast');
+      document.getElementById('adw-toast-text').textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3');
+      }, 2400);
+    }
+
+    // Inicializar estado por defecto al cargar
+    window.addEventListener('DOMContentLoaded', () => {
+      editorEl.value = snippets.title;
+      updateLineNumbers();
+      renderMomToPdf(snippets.title);
+    });
+  </script>
 </body>
 </html>
