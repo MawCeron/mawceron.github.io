@@ -885,6 +885,20 @@ a {
   font-size: 0.8rem;
 }
 
+/* The pixel-art kaiju stands on the footer's top border, at the right */
+.site-footer:has(.footer-kaiju) {
+  position: relative;
+}
+.footer-kaiju {
+  position: absolute;
+  bottom: 100%;
+  right: max(18px, calc((100% - 1040px) / 2 + 24px));
+  width: 50px;
+  height: auto;
+  margin-bottom: 2px; /* clears the 2px border: feet on the line */
+  pointer-events: none;
+}
+
 .footer-inner {
   max-width: 1040px;
   margin: 0 auto;
