@@ -128,3 +128,24 @@ if (avatar) {
     if (e.detail === 0) flip();
   });
 }
+
+// 5. CONTACT: copy the email address to the clipboard
+document.querySelectorAll(".copy-btn").forEach((btn) => {
+  const status = btn.parentElement.querySelector(".copy-status");
+  let timer;
+  btn.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(btn.dataset.copy);
+    } catch {
+      window.prompt("", btn.dataset.copy);
+      return;
+    }
+    btn.textContent = btn.dataset.done;
+    if (status) status.textContent = btn.dataset.done;
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      btn.textContent = btn.dataset.label;
+      if (status) status.textContent = "";
+    }, 2000);
+  });
+});
