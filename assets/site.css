@@ -157,6 +157,14 @@ a {
   align-items: center;
 }
 
+.nav-num {
+  margin-right: 1ch;
+}
+
+.nav-arrow {
+  margin-left: 0.4ch;
+}
+
 .nav-links a:hover,
 .nav-links a:focus-visible {
   border-bottom-color: var(--accent);
@@ -946,6 +954,13 @@ a {
   .project-card,
   .job-card {
     padding: 16px;
+  }
+}
+
+/* Narrow phones: four menu items only fit without their numbers */
+@media (max-width: 440px) {
+  .nav-num {
+    display: none;
   }
 }
 
