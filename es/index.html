@@ -104,303 +104,322 @@
   <section class="section" id="projects">
     <div class="section-head">
       <h2>01. Proyectos</h2>
-      <span>9 repositorios open source · Diagramas de arquitectura y notas de campo</span>
+      <span>5 destacados · 5 repositorios open source más</span>
     </div>
 
-    <div class="filter-bar" role="tablist" aria-label="Filtrar proyectos open source">
-      <button type="button" class="filter-tab active" data-filter="all" role="tab" aria-selected="true">Todos (9)</button>
-      <button type="button" class="filter-tab" data-filter="featured" role="tab" aria-selected="false">Destacados con diagrama (4)</button>
-      <button type="button" class="filter-tab" data-filter="cli-desktop" role="tab" aria-selected="false">CLI y escritorio</button>
-      <button type="button" class="filter-tab" data-filter="systems-games" role="tab" aria-selected="false">Sistemas y juegos</button>
+    <div class="carousel" data-of="de">
+      <div class="carousel-strip" id="strip" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Proyectos destacados: usa las flechas, los puntos o las teclas de flecha">
+        <article class="slide" id="p-lazyftp" data-p="lazyftp" aria-roledescription="slide" aria-label="lazyftp, 1 de 5">
+          <div class="slide-shot">
+            <img src="../assets/shots/lazyftp.webp" alt="lazyftp en la terminal: archivos locales a la izquierda y el servidor remoto a la derecha" width="1280" height="773" loading="eager" decoding="async">
+          </div>
+          <div class="slide-body">
+            <div class="card-top">
+              <h3 class="proj-title"><span>lazy<span class="p-tint">ftp</span></span></h3>
+              <span class="version-tag" data-repo="MawCeron/lazyftp">v0.4.4</span>
+            </div>
+            <p class="slide-kind">Cliente FTP / SFTP de terminal</p>
+            <p class="proj-desc">Cliente de terminal para FTP, FTPS y SFTP controlado con el teclado, inspirado en lazygit. Paneles local y remoto, transferencias recursivas por lotes y progreso en tiempo real.</p>
+
+            <div class="diagram-box">
+              <span class="diagram-label">FLUJO DE ARQUITECTURA</span>
+              <svg viewBox="0 0 320 74" width="100%" style="font-family: 'JetBrains Mono', monospace; font-size: 9.5px;">
+                          <rect x="4" y="16" width="84" height="42" rx="4" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+                          <text x="46" y="34" text-anchor="middle" fill="var(--ink)" font-weight="600">FS local</text>
+                          <text x="46" y="48" text-anchor="middle" fill="var(--muted)">Panel izq.</text>
+                          <line x1="92" y1="37" x2="116" y2="37" stroke="var(--accent)" stroke-width="1.8"/>
+                          <polygon points="94,33 88,37 94,41" fill="var(--accent)"/>
+                          <polygon points="114,33 120,37 114,41" fill="var(--accent)"/>
+                          <rect x="120" y="12" width="80" height="50" rx="4" fill="var(--surface)" stroke="var(--teal)" stroke-width="1.5"/>
+                          <text x="160" y="34" text-anchor="middle" fill="var(--teal)" font-weight="700">Bubble Tea</text>
+                          <text x="160" y="48" text-anchor="middle" fill="var(--muted)">Estado TUI</text>
+                          <line x1="204" y1="37" x2="228" y2="37" stroke="var(--accent)" stroke-width="1.8"/>
+                          <polygon points="206,33 200,37 206,41" fill="var(--accent)"/>
+                          <polygon points="226,33 232,37 226,41" fill="var(--accent)"/>
+                          <rect x="232" y="16" width="84" height="42" rx="4" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+                          <text x="274" y="34" text-anchor="middle" fill="var(--ink)" font-weight="600">SFTP / FTP</text>
+                          <text x="274" y="48" text-anchor="middle" fill="var(--muted)">Cola de lotes</text>
+                        </svg>
+            </div>
+
+            <div>
+              <button type="button" class="notes-toggle" aria-expanded="false">
+                <span>Notas de arquitectura y enseñanza</span>
+                <span class="chevron">▼</span>
+              </button>
+              <div class="notes-drawer">
+                <ul>
+                              <li>SFTP con <code>ssh-agent</code>, llaves privadas, verificación de host keys y reconexión automática.</li>
+                              <li>Contraseñas en el llavero del sistema; lee conexiones guardadas y hosts de <code>~/.ssh/config</code>.</li>
+                              <li>Empaquetado y compilado para varias plataformas con GoReleaser y CI en GitHub Actions.</li>
+                            </ul>
+              </div>
+            </div>
+
+            <div class="card-foot">
+              <span>Go · Bubble Tea · MIT</span>
+              <span class="slide-links"><a class="repo-link" href="../lazyftp/">Página del proyecto →</a> <a class="repo-link" href="https://github.com/MawCeron/lazyftp" target="_blank" rel="noreferrer">GitHub ↗</a></span>
+            </div>
+          </div>
+        </article>
+        <article class="slide" id="p-justwrite" data-p="justwrite" aria-roledescription="slide" aria-label="justwrite, 2 de 5">
+          <div class="slide-shot">
+            <img class="shot-whiteboard" src="../assets/shots/justwrite-light.webp" alt="justwrite: una página de prosa centrada y una sola línea de estado" width="1280" height="727" loading="lazy" decoding="async">
+            <img class="shot-dark" src="../assets/shots/justwrite-dark.webp" alt="" width="1280" height="727" loading="lazy" decoding="async">
+          </div>
+          <div class="slide-body">
+            <div class="card-top">
+              <h3 class="proj-title">justwrite</h3>
+              <span class="version-tag" data-repo="MawCeron/justwrite">v1.0.2</span>
+            </div>
+            <p class="slide-kind">Editor de terminal sin distracciones</p>
+            <p class="proj-desc">Editor de terminal sin distracciones para prosa: una página centrada de hasta 82 columnas y una sola línea de estado, con cada acción en un atajo de teclado.</p>
+
+            <div class="diagram-box">
+              <span class="diagram-label">INTERFAZ POR SUSTRACCIÓN</span>
+              <svg viewBox="0 0 320 74" width="100%" style="font-family: 'JetBrains Mono', monospace; font-size: 9.5px;">
+                          <rect x="4" y="18" width="82" height="38" rx="4" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+                          <text x="45" y="41" text-anchor="middle" fill="var(--ink)" font-weight="600">Teclado</text>
+                          <line x1="86" y1="37" x2="112" y2="37" stroke="var(--accent)" stroke-width="1.8"/>
+                          <polygon points="112,33 118,37 112,41" fill="var(--accent)"/>
+                          <rect x="118" y="12" width="96" height="50" rx="4" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+                          <text x="166" y="34" text-anchor="middle" fill="var(--ink)" font-weight="600">Búfer 82 col.</text>
+                          <text x="166" y="48" text-anchor="middle" fill="var(--muted)">Página centrada</text>
+                          <line x1="214" y1="37" x2="236" y2="37" stroke="var(--accent)" stroke-width="1.8"/>
+                          <polygon points="236,33 242,37 236,41" fill="var(--accent)"/>
+                          <rect x="242" y="18" width="74" height="38" rx="4" fill="var(--surface)" stroke="var(--teal)" stroke-width="1.5"/>
+                          <text x="279" y="35" text-anchor="middle" fill="var(--teal)" font-weight="700">1 línea</text>
+                          <text x="279" y="48" text-anchor="middle" fill="var(--teal)">de estado</text>
+                        </svg>
+            </div>
+
+            <div>
+              <button type="button" class="notes-toggle" aria-expanded="false">
+                <span>Notas de arquitectura y enseñanza</span>
+                <span class="chevron">▼</span>
+              </button>
+              <div class="notes-drawer">
+                <ul>
+                              <li>Un binario estático sin <code>cgo</code> ni servidor gráfico.</li>
+                              <li>Corre en entornos mínimos, incluso en un writerdeck Linux sin pantalla gráfica.</li>
+                              <li>Paquetes deb/rpm y binarios para Linux, macOS y Windows (x86-64 y ARM).</li>
+                            </ul>
+              </div>
+            </div>
+
+            <div class="card-foot">
+              <span>Go · Bubble Tea · MIT</span>
+              <span class="slide-links"><a class="repo-link" href="../justwrite/">Página del proyecto →</a> <a class="repo-link" href="https://github.com/MawCeron/justwrite" target="_blank" rel="noreferrer">GitHub ↗</a></span>
+            </div>
+          </div>
+        </article>
+        <article class="slide" id="p-wassup" data-p="wassup" aria-roledescription="slide" aria-label="Wassup, 3 de 5">
+          <div class="slide-shot">
+            <img class="shot-whiteboard" src="../assets/shots/wassup-light.webp" alt="Wassup: un chat de WhatsApp en una ventana nativa de GNOME" width="1280" height="1000" loading="lazy" decoding="async">
+            <img class="shot-dark" src="../assets/shots/wassup-dark.webp" alt="" width="1280" height="1000" loading="lazy" decoding="async">
+          </div>
+          <div class="slide-body">
+            <div class="card-top">
+              <h3 class="proj-title"><img class="p-icon" src="../wassup/icon.svg" alt="" width="28" height="28">Wassup</h3>
+              <span class="version-tag" data-repo="MawCeron/Wassup">v0.2.0</span>
+            </div>
+            <p class="slide-kind">Cliente nativo de WhatsApp para GNOME</p>
+            <p class="proj-desc">Cliente nativo no oficial de WhatsApp para GNOME: interfaz GTK 4/libadwaita en Rust y un demonio en Go que habla el protocolo directamente. Usa unos 73 MB de RAM, sin web view.</p>
+
+            <div class="diagram-box">
+              <span class="diagram-label">COMPARACIÓN DE MEMORIA</span>
+              <svg viewBox="0 0 320 74" width="100%" style="font-family: 'JetBrains Mono', monospace; font-size: 9.5px;">
+                          <text x="6" y="21" fill="var(--muted)">Clientes web:</text>
+                          <text x="118" y="21" fill="var(--strike)" text-decoration="line-through">~384 MB – 1.3 GB RAM</text>
+                          <rect x="6" y="33" width="134" height="30" rx="4" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+                          <text x="73" y="52" text-anchor="middle" fill="var(--ink)" font-weight="600">Demonio en Go</text>
+                          <text x="152" y="52" text-anchor="middle" fill="var(--accent)" font-weight="700">+</text>
+                          <rect x="164" y="33" width="150" height="30" rx="4" fill="var(--surface)" stroke="var(--teal)" stroke-width="1.5"/>
+                          <text x="239" y="52" text-anchor="middle" fill="var(--teal)" font-weight="700">Rust/GTK4 (~73 MB)</text>
+                        </svg>
+            </div>
+
+            <div>
+              <button type="button" class="notes-toggle" aria-expanded="false">
+                <span>Notas de arquitectura y enseñanza</span>
+                <span class="chevron">▼</span>
+              </button>
+              <div class="notes-drawer">
+                <ul>
+                              <li>Se vincula como otro dispositivo por QR; notas de voz con forma de onda, reacciones, respuestas, mensajes editados y canales.</li>
+                              <li>Editor de imágenes integrado (recorte, dibujo, texto) para fotos y stickers.</li>
+                              <li>Recibe mensajes y notifica con la ventana cerrada; sigue las guías de GNOME, con soporte de teclado y lectores de pantalla.</li>
+                            </ul>
+              </div>
+            </div>
+
+            <div class="card-foot">
+              <span>Rust · Go · GTK 4 · GPL-3.0</span>
+              <span class="slide-links"><a class="repo-link" href="../wassup/">Página del proyecto →</a> <a class="repo-link" href="https://github.com/MawCeron/Wassup" target="_blank" rel="noreferrer">GitHub ↗</a></span>
+            </div>
+          </div>
+        </article>
+        <article class="slide" id="p-ais" data-p="ais" aria-roledescription="slide" aria-label="AIS, 4 de 5">
+          <div class="slide-shot">
+            <img src="../assets/shots/ais.webp" alt="Pantalla de interrupción de AIS: «Lunch time. Step away.» sobre negro, con un botón Dismiss" width="1280" height="720" loading="lazy" decoding="async">
+          </div>
+          <div class="slide-body">
+            <div class="card-top">
+              <h3 class="proj-title"><img class="p-icon" src="../ais/icon.svg" alt="" width="28" height="28">AIS</h3>
+              <span class="version-tag" data-repo="MawCeron/ais">v0.1.0</span>
+            </div>
+            <p class="slide-kind">Attention Interrupt System · Linux (Wayland)</p>
+            <p class="proj-desc">Interrumpe el hiperfoco a las horas que elijas. Una pantalla negra cubre todos los monitores durante ocho segundos sin salida posible; luego aparece un botón para cerrarla en un lugar al azar.</p>
+
+            <div class="diagram-box">
+              <span class="diagram-label">CICLO DE INTERRUPCIÓN</span>
+              <svg viewBox="0 0 320 74" width="100%" style="font-family: 'JetBrains Mono', monospace; font-size: 9.5px;">
+                            <rect x="4" y="16" width="88" height="42" rx="4" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+                            <text x="48" y="34" text-anchor="middle" fill="var(--ink)" font-weight="700">Horario</text>
+                            <text x="48" y="48" text-anchor="middle" fill="var(--muted)">en TOML</text>
+                            <rect x="120" y="16" width="84" height="42" rx="4" fill="var(--surface)" stroke="var(--teal)" stroke-width="1.5"/>
+                            <text x="162" y="34" text-anchor="middle" fill="var(--teal)" font-weight="700">Demonio</text>
+                            <text x="162" y="48" text-anchor="middle" fill="var(--muted)">con reloj</text>
+                            <rect x="236" y="16" width="80" height="42" rx="4" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
+                            <text x="276" y="34" text-anchor="middle" fill="var(--accent)" font-weight="700">Overlay</text>
+                            <text x="276" y="48" text-anchor="middle" fill="var(--muted)">bloqueado 8 s</text>
+                            <line x1="92" y1="37" x2="114" y2="37" stroke="var(--accent)" stroke-width="1.8"/>
+                            <polygon points="114,33 120,37 114,41" fill="var(--accent)"/>
+                            <line x1="204" y1="37" x2="230" y2="37" stroke="var(--accent)" stroke-width="1.8"/>
+                            <polygon points="230,33 236,37 230,41" fill="var(--accent)"/>
+                            </svg>
+            </div>
+
+            <div>
+              <button type="button" class="notes-toggle" aria-expanded="false">
+                <span>Notas de arquitectura y enseñanza</span>
+                <span class="chevron">▼</span>
+              </button>
+              <div class="notes-drawer">
+                <ul>
+                  <li>Dos modos en un solo binario: un demonio que arranca con la sesión lee la configuración TOML, vigila el reloj y lanza un proceso <code>ais overlay</code> aparte para cada hora programada, que termina al cerrarse.</li>
+                  <li>Cada plataforma va detrás de una interfaz pequeña: superficies wlr-layer-shell en wlroots, KDE y Umbriel; en GNOME, que no tiene layer-shell, una extensión de Shell fija las ventanas por el D-Bus de la sesión con un contrato versionado.</li>
+                  <li>Privado por diseño: sin acceso a red ni telemetría; la única comunicación es el bus de sesión del propio usuario. Rust con iced y tiny-skia; bandeja con ksni (StatusNotifierItem).</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="card-foot">
+              <span>Rust · iced · Wayland layer-shell · D-Bus · MIT</span>
+              <span class="slide-links"><a class="repo-link" href="../ais/">Página del proyecto →</a> <a class="repo-link" href="https://github.com/MawCeron/ais" target="_blank" rel="noreferrer">GitHub ↗</a></span>
+            </div>
+          </div>
+        </article>
+        <article class="slide" id="p-myne" data-p="myne" aria-roledescription="slide" aria-label="Myne, 5 de 5">
+          <div class="slide-shot">
+            <img src="../assets/shots/myne.webp" alt="Myne: código groff/mom a la izquierda y vista previa del PDF a la derecha" width="1280" height="815" loading="lazy" decoding="async">
+          </div>
+          <div class="slide-body">
+            <div class="card-top">
+              <h3 class="proj-title"><img class="p-icon" src="../assets/myne.svg" alt="" width="28" height="28">Myne</h3>
+              <span class="version-tag" data-repo="calmecac-dev/myne">v0.1.0</span>
+            </div>
+            <p class="slide-kind">Editor de composición groff/mom</p>
+            <p class="proj-desc">Editor de escritorio para groff y las macros mom: código a la izquierda, vista previa del PDF a la derecha, recompilado en cada guardado y con la bitácora de compilación al lado.</p>
+
+            <div class="diagram-box">
+              <span class="diagram-label">CICLO DE COMPOSICIÓN</span>
+              <svg viewBox="0 0 320 74" width="100%" style="font-family: 'JetBrains Mono', monospace; font-size: 9.5px;">
+                          <rect x="4" y="16" width="90" height="42" rx="4" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+                          <text x="49" y="34" text-anchor="middle" fill="var(--ink)" font-weight="600">groff / mom</text>
+                          <text x="49" y="48" text-anchor="middle" fill="var(--muted)">GtkSourceView</text>
+                          <line x1="94" y1="37" x2="118" y2="37" stroke="var(--accent)" stroke-width="1.8"/>
+                          <polygon points="118,33 124,37 118,41" fill="var(--accent)"/>
+                          <rect x="124" y="16" width="84" height="42" rx="4" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
+                          <text x="166" y="34" text-anchor="middle" fill="var(--accent)" font-weight="700">Compila</text>
+                          <text x="166" y="48" text-anchor="middle" fill="var(--muted)">al guardar</text>
+                          <line x1="208" y1="37" x2="230" y2="37" stroke="var(--accent)" stroke-width="1.8"/>
+                          <polygon points="230,33 236,37 230,41" fill="var(--accent)"/>
+                          <rect x="236" y="16" width="80" height="42" rx="4" fill="var(--surface)" stroke="var(--teal)" stroke-width="1.5"/>
+                          <text x="276" y="34" text-anchor="middle" fill="var(--teal)" font-weight="700">PDF en vivo</text>
+                          <text x="276" y="48" text-anchor="middle" fill="var(--muted)">Poppler + log</text>
+                        </svg>
+            </div>
+
+            <div>
+              <button type="button" class="notes-toggle" aria-expanded="false">
+                <span>Notas de arquitectura y enseñanza</span>
+                <span class="chevron">▼</span>
+              </button>
+              <div class="notes-drawer">
+                <ul>
+                              <li>Rust con GTK 4, libadwaita, GtkSourceView y Poppler para un renderizado vectorial nítido del PDF.</li>
+                              <li>Funciona en Wayland y X11, con interfaz traducida al español.</li>
+                              <li>Hecho para escribir documentos técnicos y CVs en <code>groff/mom</code> de forma eficiente.</li>
+                            </ul>
+              </div>
+            </div>
+
+            <div class="card-foot">
+              <span>Rust · GTK 4 · libadwaita · Poppler · GPL-3.0</span>
+              <span class="slide-links"><a class="repo-link" href="https://github.com/calmecac-dev/myne" target="_blank" rel="noreferrer">GitHub ↗</a></span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="carousel-nav">
+        <button type="button" class="carousel-btn" id="prev" aria-label="Proyecto anterior">←</button>
+        <div class="carousel-dots">
+          <button type="button" class="dot" data-p="lazyftp" aria-label="Ir a lazyftp"></button>
+          <button type="button" class="dot" data-p="justwrite" aria-label="Ir a justwrite"></button>
+          <button type="button" class="dot" data-p="wassup" aria-label="Ir a Wassup"></button>
+          <button type="button" class="dot" data-p="ais" aria-label="Ir a AIS"></button>
+          <button type="button" class="dot" data-p="myne" aria-label="Ir a Myne"></button>
+        </div>
+        <span class="carousel-count" id="carouselCount" aria-live="polite">1 / 5</span>
+        <button type="button" class="carousel-btn" id="next" aria-label="Proyecto siguiente">→</button>
+      </div>
     </div>
 
-    <div class="featured-grid" id="featuredContainer">
-      <!-- a) lazyftp -->
-      <article class="project-card" data-categories="featured cli-desktop">
-        <div>
-          <div class="card-top">
-            <h3 class="proj-title">lazy<span style="color: var(--teal);">ftp</span></h3>
-            <span class="version-tag">v0.4.4</span>
-          </div>
-          <p class="proj-desc">
-            Cliente de terminal para FTP, FTPS y SFTP controlado con el teclado, inspirado en lazygit. Paneles local y remoto, transferencias recursivas por lotes y progreso en tiempo real.
-          </p>
-        </div>
-
-        <div class="diagram-box">
-          <span class="diagram-label">FLUJO DE ARQUITECTURA</span>
-          <svg viewBox="0 0 320 74" width="100%" height="74" style="font-family: 'JetBrains Mono', monospace; font-size: 9.5px;">
-            <rect x="4" y="16" width="84" height="42" rx="4" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
-            <text x="46" y="34" text-anchor="middle" fill="var(--ink)" font-weight="600">FS local</text>
-            <text x="46" y="48" text-anchor="middle" fill="var(--muted)">Panel izq.</text>
-            <line x1="92" y1="37" x2="116" y2="37" stroke="var(--accent)" stroke-width="1.8"/>
-            <polygon points="94,33 88,37 94,41" fill="var(--accent)"/>
-            <polygon points="114,33 120,37 114,41" fill="var(--accent)"/>
-            <rect x="120" y="12" width="80" height="50" rx="4" fill="var(--surface)" stroke="var(--teal)" stroke-width="1.5"/>
-            <text x="160" y="34" text-anchor="middle" fill="var(--teal)" font-weight="700">Bubble Tea</text>
-            <text x="160" y="48" text-anchor="middle" fill="var(--muted)">Estado TUI</text>
-            <line x1="204" y1="37" x2="228" y2="37" stroke="var(--accent)" stroke-width="1.8"/>
-            <polygon points="206,33 200,37 206,41" fill="var(--accent)"/>
-            <polygon points="226,33 232,37 226,41" fill="var(--accent)"/>
-            <rect x="232" y="16" width="84" height="42" rx="4" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
-            <text x="274" y="34" text-anchor="middle" fill="var(--ink)" font-weight="600">SFTP / FTP</text>
-            <text x="274" y="48" text-anchor="middle" fill="var(--muted)">Cola de lotes</text>
-          </svg>
-        </div>
-
-        <div>
-          <button type="button" class="notes-toggle" aria-expanded="false">
-            <span>Notas de arquitectura y enseñanza</span>
-            <span class="chevron">▼</span>
-          </button>
-          <div class="notes-drawer">
-            <ul>
-              <li>SFTP con <code>ssh-agent</code>, llaves privadas, verificación de host keys y reconexión automática.</li>
-              <li>Contraseñas en el llavero del sistema; lee conexiones guardadas y hosts de <code>~/.ssh/config</code>.</li>
-              <li>Empaquetado y compilado para varias plataformas con GoReleaser y CI en GitHub Actions.</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="card-foot">
-          <span>Go · Bubble Tea · MIT</span>
-          <a class="repo-link" href="https://github.com/MawCeron/lazyftp" target="_blank" rel="noreferrer">GitHub ↗</a>
-        </div>
-      </article>
-
-      <!-- b) justwrite -->
-      <article class="project-card" data-categories="featured cli-desktop">
-        <div>
-          <div class="card-top">
-            <h3 class="proj-title">justwrite</h3>
-            <span class="version-tag">v1.0.2</span>
-          </div>
-          <p class="proj-desc">
-            Editor de terminal sin distracciones para prosa: una página centrada de hasta 82 columnas y una sola línea de estado, con cada acción en un atajo de teclado.
-          </p>
-        </div>
-
-        <div class="diagram-box">
-          <span class="diagram-label">INTERFAZ POR SUSTRACCIÓN</span>
-          <svg viewBox="0 0 320 74" width="100%" height="74" style="font-family: 'JetBrains Mono', monospace; font-size: 9.5px;">
-            <rect x="4" y="18" width="82" height="38" rx="4" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
-            <text x="45" y="41" text-anchor="middle" fill="var(--ink)" font-weight="600">Teclado</text>
-            <line x1="86" y1="37" x2="112" y2="37" stroke="var(--accent)" stroke-width="1.8"/>
-            <polygon points="112,33 118,37 112,41" fill="var(--accent)"/>
-            <rect x="118" y="12" width="96" height="50" rx="4" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
-            <text x="166" y="34" text-anchor="middle" fill="var(--ink)" font-weight="600">Búfer 82 col.</text>
-            <text x="166" y="48" text-anchor="middle" fill="var(--muted)">Página centrada</text>
-            <line x1="214" y1="37" x2="236" y2="37" stroke="var(--accent)" stroke-width="1.8"/>
-            <polygon points="236,33 242,37 236,41" fill="var(--accent)"/>
-            <rect x="242" y="18" width="74" height="38" rx="4" fill="var(--surface)" stroke="var(--teal)" stroke-width="1.5"/>
-            <text x="279" y="35" text-anchor="middle" fill="var(--teal)" font-weight="700">1 línea</text>
-            <text x="279" y="48" text-anchor="middle" fill="var(--teal)">de estado</text>
-          </svg>
-        </div>
-
-        <div>
-          <button type="button" class="notes-toggle" aria-expanded="false">
-            <span>Notas de arquitectura y enseñanza</span>
-            <span class="chevron">▼</span>
-          </button>
-          <div class="notes-drawer">
-            <ul>
-              <li>Un binario estático sin <code>cgo</code> ni servidor gráfico.</li>
-              <li>Corre en entornos mínimos, incluso en un writerdeck Linux sin pantalla gráfica.</li>
-              <li>Paquetes deb/rpm y binarios para Linux, macOS y Windows (x86-64 y ARM).</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="card-foot">
-          <span>Go · Bubble Tea · MIT</span>
-          <a class="repo-link" href="https://github.com/MawCeron/justwrite" target="_blank" rel="noreferrer">GitHub ↗</a>
-        </div>
-      </article>
-
-      <!-- c) Wassup -->
-      <article class="project-card" data-categories="featured cli-desktop">
-        <div>
-          <div class="card-top">
-            <h3 class="proj-title" style="color: var(--teal);">Wassup</h3>
-            <span class="version-tag">v0.2.0</span>
-          </div>
-          <p class="proj-desc">
-            Cliente nativo no oficial de WhatsApp para GNOME: interfaz GTK 4/libadwaita en Rust y un demonio en Go que habla el protocolo directamente. Usa unos 73 MB de RAM, sin web view.
-          </p>
-        </div>
-
-        <div class="diagram-box">
-          <span class="diagram-label">COMPARACIÓN DE MEMORIA</span>
-          <svg viewBox="0 0 320 74" width="100%" height="74" style="font-family: 'JetBrains Mono', monospace; font-size: 9.5px;">
-            <text x="6" y="21" fill="var(--muted)">Clientes web:</text>
-            <text x="118" y="21" fill="var(--strike)" text-decoration="line-through">~384 MB – 1.3 GB RAM</text>
-            <rect x="6" y="33" width="134" height="30" rx="4" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
-            <text x="73" y="52" text-anchor="middle" fill="var(--ink)" font-weight="600">Demonio en Go</text>
-            <text x="152" y="52" text-anchor="middle" fill="var(--accent)" font-weight="700">+</text>
-            <rect x="164" y="33" width="150" height="30" rx="4" fill="var(--surface)" stroke="var(--teal)" stroke-width="1.5"/>
-            <text x="239" y="52" text-anchor="middle" fill="var(--teal)" font-weight="700">Rust/GTK4 (~73 MB)</text>
-          </svg>
-        </div>
-
-        <div>
-          <button type="button" class="notes-toggle" aria-expanded="false">
-            <span>Notas de arquitectura y enseñanza</span>
-            <span class="chevron">▼</span>
-          </button>
-          <div class="notes-drawer">
-            <ul>
-              <li>Se vincula como otro dispositivo por QR; notas de voz con forma de onda, reacciones, respuestas, mensajes editados y canales.</li>
-              <li>Editor de imágenes integrado (recorte, dibujo, texto) para fotos y stickers.</li>
-              <li>Recibe mensajes y notifica con la ventana cerrada; sigue las guías de GNOME, con soporte de teclado y lectores de pantalla.</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="card-foot">
-          <span>Rust · Go · GTK 4 · GPL-3.0</span>
-          <a class="repo-link" href="https://github.com/MawCeron/Wassup" target="_blank" rel="noreferrer">GitHub ↗</a>
-        </div>
-      </article>
-
-      <!-- d) Myne -->
-      <article class="project-card" data-categories="featured cli-desktop">
-        <div>
-          <div class="card-top">
-            <h3 class="proj-title">Myne</h3>
-            <span class="version-tag">v0.1.0</span>
-          </div>
-          <p class="proj-desc">
-            Editor de escritorio para documentos <code>groff/mom</code>: editor, vista previa del PDF y bitácora de compilación en una ventana (como TeXmaker para LaTeX).
-          </p>
-        </div>
-
-        <div class="diagram-box">
-          <span class="diagram-label">CICLO DE COMPOSICIÓN</span>
-          <svg viewBox="0 0 320 74" width="100%" height="74" style="font-family: 'JetBrains Mono', monospace; font-size: 9.5px;">
-            <rect x="4" y="16" width="90" height="42" rx="4" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
-            <text x="49" y="34" text-anchor="middle" fill="var(--ink)" font-weight="600">groff / mom</text>
-            <text x="49" y="48" text-anchor="middle" fill="var(--muted)">GtkSourceView</text>
-            <line x1="94" y1="37" x2="118" y2="37" stroke="var(--accent)" stroke-width="1.8"/>
-            <polygon points="118,33 124,37 118,41" fill="var(--accent)"/>
-            <rect x="124" y="16" width="84" height="42" rx="4" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
-            <text x="166" y="34" text-anchor="middle" fill="var(--accent)" font-weight="700">Compila</text>
-            <text x="166" y="48" text-anchor="middle" fill="var(--muted)">al guardar</text>
-            <line x1="208" y1="37" x2="230" y2="37" stroke="var(--accent)" stroke-width="1.8"/>
-            <polygon points="230,33 236,37 230,41" fill="var(--accent)"/>
-            <rect x="236" y="16" width="80" height="42" rx="4" fill="var(--surface)" stroke="var(--teal)" stroke-width="1.5"/>
-            <text x="276" y="34" text-anchor="middle" fill="var(--teal)" font-weight="700">PDF en vivo</text>
-            <text x="276" y="48" text-anchor="middle" fill="var(--muted)">Poppler + log</text>
-          </svg>
-        </div>
-
-        <div>
-          <button type="button" class="notes-toggle" aria-expanded="false">
-            <span>Notas de arquitectura y enseñanza</span>
-            <span class="chevron">▼</span>
-          </button>
-          <div class="notes-drawer">
-            <ul>
-              <li>Rust con GTK 4, libadwaita, GtkSourceView y Poppler para un renderizado vectorial nítido del PDF.</li>
-              <li>Funciona en Wayland y X11, con interfaz traducida al español.</li>
-              <li>Hecho para escribir documentos técnicos y CVs en <code>groff/mom</code> de forma eficiente.</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="card-foot">
-          <span>Rust · GTK 4 · Poppler · GPL-3.0</span>
-          <a class="repo-link" href="https://github.com/calmecac-dev/myne" target="_blank" rel="noreferrer">GitHub ↗</a>
-        </div>
-      </article>
-    </div>
-
-    <div class="others-grid" id="othersContainer">
-      <!-- e) pix2ansi -->
-      <article class="project-card compact" data-categories="cli-desktop">
-        <div>
-          <div class="card-top">
-            <h3 class="proj-title">pix2ansi</h3>
-            <span class="version-tag">CLI</span>
-          </div>
-          <p class="proj-desc">
-            Convierte imágenes PNG, JPEG y WebP en arte con códigos de escape ANSI en color verdadero de 24 bits para la terminal. Se distribuye como un solo binario estático.
-          </p>
-        </div>
-        <div class="card-foot">
-          <span>Go · MIT</span>
-          <a class="repo-link" href="https://github.com/MawCeron/pix2ansi" target="_blank" rel="noreferrer">GitHub ↗</a>
-        </div>
-      </article>
-
-      <!-- f) transmute -->
-      <article class="project-card compact" data-categories="cli-desktop">
-        <div>
-          <div class="card-top">
-            <h3 class="proj-title">transmute</h3>
-            <span class="version-tag">CLI</span>
-          </div>
-          <p class="proj-desc">
-            Conversor de unidades en línea de comandos: distancia, peso, volumen, temperatura, velocidad, área, presión, energía, datos y tiempo, en escalas métricas, imperiales, históricas y astronómicas.
-          </p>
-        </div>
-        <div class="card-foot">
-          <span>Go · MIT</span>
-          <a class="repo-link" href="https://github.com/MawCeron/transmute" target="_blank" rel="noreferrer">GitHub ↗</a>
-        </div>
-      </article>
-
-      <!-- g) csRenamer -->
-      <article class="project-card compact" data-categories="cli-desktop">
-        <div>
-          <div class="card-top">
-            <h3 class="proj-title">csRenamer</h3>
-            <span class="version-tag">Escritorio</span>
-          </div>
-          <p class="proj-desc">
-            App de escritorio para Windows que renombra archivos por lotes, con vista previa de cada cambio antes de tocar el sistema de archivos. Un clon de pyRenamer en C# / .NET 8.
-          </p>
-        </div>
-        <div class="card-foot">
-          <span>C# · .NET 8 · MIT</span>
-          <a class="repo-link" href="https://github.com/MawCeron/csRenamer" target="_blank" rel="noreferrer">GitHub ↗</a>
-        </div>
-      </article>
-
-      <!-- h) dnrf -->
-      <article class="project-card compact" data-categories="systems-games">
-        <div>
-          <div class="card-top">
-            <h3 class="proj-title">dnrf</h3>
-            <span class="version-tag">Juego 2D</span>
-          </div>
-          <p class="proj-desc">
-            <em>Definitely Not Road Fighter</em>: juego arcade de manejo con vista cenital, al estilo del clásico Road Fighter, hecho en Go con Ebitengine.
-          </p>
-        </div>
-        <div class="card-foot">
-          <span>Go · Ebitengine</span>
-          <a class="repo-link" href="https://github.com/MawCeron/dnrf" target="_blank" rel="noreferrer">GitHub ↗</a>
-        </div>
-      </article>
-
-      <!-- i) Michi Linux -->
-      <article class="project-card compact" data-categories="systems-games">
-        <div>
-          <div class="card-top">
-            <h3 class="proj-title">Michi Linux</h3>
-            <span class="version-tag">SO / LFS</span>
-          </div>
-          <p class="proj-desc">
-            Distribución GNU/Linux independiente y minimalista construida desde Linux From Scratch, con systemd, paquetes XBPS, escritorio Wayland con labwc y utilerías propias como <code>sysnyan</code>.
-          </p>
-        </div>
-        <div class="card-foot">
-          <span>Linux From Scratch · Wayland</span>
-          <a class="repo-link" href="https://github.com/michi-linux" target="_blank" rel="noreferrer">GitHub ↗</a>
-        </div>
-      </article>
-    </div>
+    <h3 class="lineup-head">Más open source</h3>
+    <ul class="lineup">
+      <li>
+        <a class="lineup-row" href="https://github.com/MawCeron/pix2ansi" target="_blank" rel="noreferrer">
+          <span class="lineup-name">pix2ansi</span>
+          <span class="lineup-kind">Imágenes a arte ANSI de 24 bits en la terminal</span>
+          <span class="lineup-stack">Go</span>
+          <span class="lineup-go" aria-hidden="true">↗</span>
+        </a>
+      </li>
+      <li>
+        <a class="lineup-row" href="https://github.com/MawCeron/transmute" target="_blank" rel="noreferrer">
+          <span class="lineup-name">transmute</span>
+          <span class="lineup-kind">Conversor de unidades: métricas, imperiales, históricas, astronómicas</span>
+          <span class="lineup-stack">Go</span>
+          <span class="lineup-go" aria-hidden="true">↗</span>
+        </a>
+      </li>
+      <li>
+        <a class="lineup-row" href="https://github.com/MawCeron/csRenamer" target="_blank" rel="noreferrer">
+          <span class="lineup-name">csRenamer</span>
+          <span class="lineup-kind">Renombrador de archivos por lotes para Windows con vista previa</span>
+          <span class="lineup-stack">C# · .NET 8</span>
+          <span class="lineup-go" aria-hidden="true">↗</span>
+        </a>
+      </li>
+      <li>
+        <a class="lineup-row" href="https://github.com/MawCeron/dnrf" target="_blank" rel="noreferrer">
+          <span class="lineup-name">dnrf</span>
+          <span class="lineup-kind">Juego arcade de manejo con vista cenital</span>
+          <span class="lineup-stack">Go · Ebitengine</span>
+          <span class="lineup-go" aria-hidden="true">↗</span>
+        </a>
+      </li>
+      <li>
+        <a class="lineup-row" href="https://github.com/michi-linux" target="_blank" rel="noreferrer">
+          <span class="lineup-name">Michi Linux</span>
+          <span class="lineup-kind">Distro minimalista construida desde Linux From Scratch</span>
+          <span class="lineup-stack">LFS · Wayland</span>
+          <span class="lineup-go" aria-hidden="true">↗</span>
+        </a>
+      </li>
+    </ul>
   </section>
 
   <!-- =========================================================
@@ -436,6 +455,10 @@
           <li>PWA en SvelteKit/TypeScript sobre PocketBase (un solo proceso, SQLite) con reglas de negocio en el servidor y control de acceso estricto por roles.</li>
           <li>Despliegue en Rocky Linux tras Cloudflare Tunnel sin puertos de entrada abiertos, con documentación técnica completa y registro de decisiones de arquitectura (ADRs).</li>
         </ul>
+
+        <figure class="job-shot">
+          <img src="../assets/shots/seda.webp" alt="SEDA Asistencia: planificador de turnos para administración y la vista móvil de enfermería con el botón para escanear QR" width="1280" height="720" loading="lazy">
+        </figure>
       </article>
 
       <article class="job-card">

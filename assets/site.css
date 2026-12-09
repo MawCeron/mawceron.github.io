@@ -17,6 +17,11 @@
   --teal: #0F766E;
   --teal-bg: rgba(15, 118, 110, 0.10);
   --strike: #DC2626;
+  --p-lazyftp: #0F766E;
+  --p-justwrite: #0369A1;
+  --p-wassup: #15803D;
+  --p-ais: #B45309;
+  --p-myne: #3B6BB5;
   --avatar-bg: #D4D4D4;
   --avatar-line: rgba(27, 27, 27, 0.10);
 }
@@ -37,6 +42,11 @@
   --teal: #2A9D8F;
   --teal-bg: rgba(42, 157, 143, 0.14);
   --strike: #F87171;
+  --p-lazyftp: #2A9D8F;
+  --p-justwrite: #38BDF8;
+  --p-wassup: #2EC27E;
+  --p-ais: #F5A524;
+  --p-myne: #7FA6E0;
   --avatar-bg: #262626;
   --avatar-line: rgba(255, 255, 255, 0.07);
 }
@@ -680,6 +690,20 @@ a {
   margin-bottom: 14px;
 }
 
+.job-shot {
+  margin: 16px 0 0;
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.job-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .sticky-badge {
   font-family: "JetBrains Mono", monospace;
   font-size: 0.74rem;
@@ -1014,4 +1038,316 @@ a {
 
 :root[data-theme="dark"] .avatar-photo {
   filter: brightness(0.8) contrast(1.06) saturate(0.95);
+}
+
+/* =========================================================
+   FEATURED PROJECTS CAROUSEL
+   One whiteboard card per project, the neighbours peeking at the edges.
+   ========================================================= */
+.slide[data-p="lazyftp"], .dot[data-p="lazyftp"] { --p: var(--p-lazyftp); }
+.slide[data-p="justwrite"], .dot[data-p="justwrite"] { --p: var(--p-justwrite); }
+.slide[data-p="wassup"], .dot[data-p="wassup"] { --p: var(--p-wassup); }
+.slide[data-p="ais"], .dot[data-p="ais"] { --p: var(--p-ais); }
+.slide[data-p="myne"], .dot[data-p="myne"] { --p: var(--p-myne); }
+
+.carousel {
+  --slide: 88%;
+  margin: 0 -18px;
+}
+
+.carousel-strip {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 4px calc((100% - var(--slide)) / 2) 14px;
+  outline-offset: -2px;
+}
+
+.carousel-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.slide {
+  flex: 0 0 var(--slide);
+  scroll-snap-align: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-top: 6px solid var(--p);
+  box-shadow: var(--shadow);
+  border-radius: 8px;
+  overflow: hidden;
+  opacity: 0.4;
+  transition: opacity 0.3s ease;
+}
+
+.slide.is-current {
+  opacity: 1;
+}
+
+.slide:not(.is-current) {
+  cursor: pointer;
+}
+
+.slide-shot {
+  background: var(--surface-alt);
+  border-right: 2px solid var(--border);
+  min-height: 100%;
+}
+
+.slide-shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+}
+
+/* The AIS overlay shot is cropped around the message and the button */
+.slide[data-p="ais"] .slide-shot {
+  background: #000;
+}
+
+.slide[data-p="ais"] .slide-shot img {
+  object-position: center;
+}
+
+.slide .diagram-box {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* Projects with a light and a dark screenshot show the one that matches the theme */
+.shot-dark,
+:root[data-theme="dark"] .shot-whiteboard {
+  display: none !important;
+}
+
+:root[data-theme="dark"] .shot-dark {
+  display: block !important;
+}
+
+.slide-body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.slide .proj-title {
+  color: var(--p);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.slide .proj-title .p-tint {
+  color: var(--ink);
+}
+
+.p-icon {
+  width: 28px;
+  height: 28px;
+  flex: none;
+}
+
+/* Myne's paper-white tile needs an edge on the whiteboard */
+:root[data-theme="whiteboard"] .slide[data-p="myne"] .p-icon {
+  background: #F2F2F2;
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px #00000014;
+}
+
+.slide-kind {
+  margin: -6px 0 0;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.slide .proj-desc {
+  margin: 0;
+}
+
+.slide .diagram-box svg {
+  display: block;
+  height: auto;
+}
+
+.slide .card-foot {
+  margin-top: auto;
+  flex-wrap: wrap;
+}
+
+.slide-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.carousel-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 4px;
+}
+
+.carousel-btn {
+  width: 40px;
+  height: 40px;
+  font: 700 1rem "JetBrains Mono", monospace;
+  color: var(--ink);
+  background: var(--surface-alt);
+  border: 1.5px solid var(--border);
+  border-radius: 6px;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.carousel-btn:hover {
+  color: var(--accent);
+}
+
+.carousel-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.carousel-dots {
+  display: flex;
+  gap: 8px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border: 1.5px solid var(--border);
+  border-radius: 3px;
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.dot.is-current {
+  background: var(--p);
+  border-color: var(--p);
+  transform: scale(1.15);
+}
+
+.carousel-count {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  color: var(--muted);
+  min-width: 3.5ch;
+  text-align: center;
+}
+
+/* =========================================================
+   MORE OPEN SOURCE: compact list
+   ========================================================= */
+.lineup-head {
+  margin: 30px 0 12px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--teal);
+}
+
+.lineup {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.lineup li + li {
+  border-top: 1px dashed var(--border-soft);
+}
+
+.lineup-row {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr) auto 18px;
+  align-items: baseline;
+  gap: 14px;
+  padding: 12px 16px;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.lineup-row:hover,
+.lineup-row:focus-visible {
+  background: var(--surface-alt);
+}
+
+.lineup-row:hover .lineup-go,
+.lineup-row:hover .lineup-name {
+  color: var(--accent);
+}
+
+.lineup-name {
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 700;
+}
+
+.lineup-kind {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.lineup-stack {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.74rem;
+  color: var(--teal);
+  white-space: nowrap;
+}
+
+.lineup-go {
+  color: var(--muted);
+}
+
+@media (max-width: 760px) {
+  .carousel {
+    --slide: 90%;
+  }
+
+  .slide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .slide-shot {
+    border-right: 0;
+    border-bottom: 2px solid var(--border);
+    aspect-ratio: 16 / 10;
+  }
+
+  .lineup-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 2px;
+  }
+
+  .lineup-kind {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .lineup-go {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide,
+  .carousel-btn {
+    transition: none;
+  }
 }

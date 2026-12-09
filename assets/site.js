@@ -19,35 +19,75 @@ themeToggle.addEventListener("click", () => {
 
 syncThemeLabel();
 
-// 2. PROJECT FILTER TABS
-const filterTabs = document.querySelectorAll(".filter-tab");
-const projectCards = document.querySelectorAll(".project-card");
-const featuredContainer = document.getElementById("featuredContainer");
+// 2. FEATURED PROJECTS CAROUSEL
+// Native horizontal scroll with snap does the swiping; this script only tracks the
+// centred slide, wires the arrows, dots and keys, and keeps hidden slides out of the tab order.
+const strip = document.getElementById("strip");
 
-filterTabs.forEach((tab) => {
-  tab.addEventListener("click", () => {
-    filterTabs.forEach((t) => {
-      t.classList.remove("active");
-      t.setAttribute("aria-selected", "false");
+if (strip) {
+  const slides = [...strip.querySelectorAll(".slide")];
+  const dots = [...document.querySelectorAll(".carousel-dots .dot")];
+  const count = document.getElementById("carouselCount");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  let current = -1;
+
+  const mark = () => {
+    const mid = strip.scrollLeft + strip.clientWidth / 2;
+    let best = 0, dist = Infinity;
+    slides.forEach((s, i) => {
+      const d = Math.abs(s.offsetLeft + s.offsetWidth / 2 - mid);
+      if (d < dist) { dist = d; best = i; }
     });
-    tab.classList.add("active");
-    tab.setAttribute("aria-selected", "true");
-
-    const filter = tab.dataset.filter;
-    let visibleFeaturedCount = 0;
-
-    projectCards.forEach((card) => {
-      const categories = (card.dataset.categories || "").split(" ");
-      const shouldShow = filter === "all" || categories.includes(filter);
-      card.classList.toggle("hidden", !shouldShow);
-      if (shouldShow && card.parentElement === featuredContainer) {
-        visibleFeaturedCount++;
-      }
+    if (best === current) return;
+    current = best;
+    slides.forEach((s, i) => {
+      s.classList.toggle("is-current", i === best);
+      s.querySelector(".slide-body").inert = i !== best; // neighbours: visible, clickable, but not in the tab order
     });
+    dots.forEach((d, i) => {
+      d.classList.toggle("is-current", i === best);
+      d.setAttribute("aria-current", i === best ? "true" : "false");
+    });
+    count.textContent = `${best + 1} / ${slides.length}`;
+  };
 
-    featuredContainer.style.display = visibleFeaturedCount === 0 ? "none" : "grid";
+  const go = (i) => {
+    const s = slides[(i + slides.length) % slides.length];
+    strip.scrollTo({
+      left: s.offsetLeft - (strip.clientWidth - s.offsetWidth) / 2,
+      behavior: reduce.matches ? "auto" : "smooth",
+    });
+  };
+
+  let ticking = false;
+  strip.addEventListener("scroll", () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { mark(); ticking = false; });
+  }, { passive: true });
+  addEventListener("resize", () => { current = -1; mark(); });
+
+  document.getElementById("prev").addEventListener("click", () => go(current - 1));
+  document.getElementById("next").addEventListener("click", () => go(current + 1));
+  dots.forEach((d, i) => d.addEventListener("click", () => go(i)));
+  strip.addEventListener("keydown", (e) => {
+    if (e.target !== strip) return;
+    if (e.key === "ArrowRight") { e.preventDefault(); go(current + 1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); go(current - 1); }
   });
-});
+  // A click on a peeking neighbour brings it to the centre
+  slides.forEach((s, i) => s.addEventListener("click", () => { if (i !== current) go(i); }));
+
+  mark();
+
+  // The version printed in the page is the fallback; the latest GitHub release replaces it when it can be read
+  document.querySelectorAll(".version-tag[data-repo]").forEach((tag) => {
+    fetch(`https://api.github.com/repos/${tag.dataset.repo}/releases/latest`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((rel) => { if (rel && rel.tag_name) tag.textContent = rel.tag_name; })
+      .catch(() => {});
+  });
+}
 
 // 3. EXPANDABLE ARCHITECTURE & TEACHING NOTES ACCORDION
 document.querySelectorAll(".notes-toggle").forEach((btn) => {
