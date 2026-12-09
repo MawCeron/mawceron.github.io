@@ -120,12 +120,12 @@
       --selection-fg: var(--background);
     }
 
-    /* Brand wordmark: "lazy" in white, "ftp" in teal. On light
-       backgrounds white would vanish, so "lazy" takes the text color there
-       and "ftp" a deeper teal. */
-    :root, [data-theme] { --brand-lazy: #FFFFFF; --brand-ftp: #5DCAA5; }
-    @media (prefers-color-scheme: light) { :root, [data-theme="default"] { --brand-lazy: var(--emphasis); --brand-ftp: #0F6E56; } }
-    [data-theme="catppuccin-latte"] { --brand-lazy: var(--emphasis); --brand-ftp: #0F6E56; }
+    /* Brand wordmark: "lazy" in white and "ftp" in the theme's accent (teal
+       in the default theme). On light backgrounds white would vanish, so
+       "lazy" takes the theme's strongest text color there. */
+    :root, [data-theme] { --brand-lazy: #FFFFFF; --brand-ftp: var(--accent); }
+    @media (prefers-color-scheme: light) { :root, [data-theme="default"] { --brand-lazy: var(--emphasis); } }
+    [data-theme="catppuccin-latte"] { --brand-lazy: var(--emphasis); }
     .wordmark { font-weight: 800; white-space: nowrap; }
     .wm-lazy { color: var(--brand-lazy); }
     .wm-ftp { color: var(--brand-ftp); }
