@@ -885,17 +885,22 @@ a {
   font-size: 0.8rem;
 }
 
-/* The pixel-art kaiju stands on the footer's top border, at the right */
+/* The pixel-art kaiju stands in the footer, at the right, its head over the top border */
 .site-footer:has(.footer-kaiju) {
   position: relative;
 }
+/* Wide screens: the kaiju fits in the margin beside the content. Narrower: make room for it. */
+@media (max-width: 1239px) {
+  .site-footer:has(.footer-kaiju) .footer-inner {
+    padding-right: 92px;
+  }
+}
 .footer-kaiju {
   position: absolute;
-  bottom: 100%;
-  right: max(18px, calc((100% - 1040px) / 2 + 24px));
-  width: 50px;
+  top: -26px;
+  right: max(18px, calc((100% - 1040px) / 2 - 100px));
+  width: 80px;
   height: auto;
-  margin-bottom: 2px; /* clears the 2px border: feet on the line */
   pointer-events: none;
 }
 
