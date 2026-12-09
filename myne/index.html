@@ -13,6 +13,8 @@
 
   <!-- Estilos: Tailwind compilado a partir de la configuración original (sin CDN) -->
   <link rel="stylesheet" href="myne.css">
+  <!-- Papel por defecto; Carbón solo si se eligió antes en este navegador -->
+  <script>try{if(localStorage.getItem("myne-theme")==="carbon")document.documentElement.classList.add("dark")}catch(e){}</script>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://mawceron.dev/myne/">
 
@@ -72,6 +74,10 @@
   <!-- ===================================================================== -->
   <!-- 1. BARRA DE NAVEGACIÓN SUPERIOR                                       -->
   <!-- ===================================================================== -->
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-3 pb-1 text-xs font-mono">
+    <a href="../es/" class="back-home text-paper-muted dark:text-carbon-muted hover:text-paper-ink dark:hover:text-carbon-ink transition-colors">← mawceron.dev</a>
+  </div>
+
   <header class="sticky top-0 z-40 backdrop-blur-md bg-paper-bg/85 dark:bg-carbon-bg/85 border-b border-paper-border dark:border-carbon-border">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
       
@@ -491,6 +497,7 @@ cargo run --release</pre>
           Construido sobre GNU groff y las macros <span class="font-mono">mom</span> de Peter Schaffter.
         </p>
         <div class="flex items-center justify-center sm:justify-end gap-4 font-mono">
+          <a href="../es/" class="back-home hover:text-shumil-blue dark:hover:text-blue-400 transition-colors">mawceron.dev</a>
           <a href="https://github.com/MawCeron/myne" target="_blank" rel="noopener noreferrer" class="hover:text-shumil-blue dark:hover:text-blue-400 transition-colors">GitHub</a>
           <a href="https://github.com/MawCeron/myne/blob/main/docs/roadmap.md" target="_blank" rel="noopener noreferrer" class="hover:text-shumil-blue dark:hover:text-blue-400 transition-colors">roadmap.md</a>
           <a href="https://github.com/MawCeron/myne/blob/main/docs/translating.md" target="_blank" rel="noopener noreferrer" class="hover:text-shumil-blue dark:hover:text-blue-400 transition-colors">translating.md</a>
@@ -644,7 +651,7 @@ cargo run --release</pre>
     };
 
     let currentLang = 'es';
-    let isDark = false;
+    let isDark = document.documentElement.classList.contains('dark');
 
     // -----------------------------------------------------------------------
     // 2. Cambio de Tema (Papel / Carbón)
@@ -670,13 +677,12 @@ cargo run --release</pre>
       }
     }
 
-    // Detectar preferencia inicial del sistema
-    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      applyTheme(true);
-    }
+    // Papel por defecto; la elección se recuerda en este navegador.
+    applyTheme(isDark);
 
     themeToggle.addEventListener('click', () => {
       applyTheme(!isDark);
+      try { localStorage.setItem('myne-theme', isDark ? 'carbon' : 'paper'); } catch (e) {}
     });
 
     // -----------------------------------------------------------------------
@@ -689,6 +695,7 @@ cargo run --release</pre>
       currentLang = lang;
       htmlEl.lang = lang;
       langLabel.textContent = lang.toUpperCase();
+      document.querySelectorAll('.back-home').forEach(a => { a.href = lang === 'es' ? '../es/' : '../'; });
       
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
