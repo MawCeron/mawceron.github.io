@@ -11,16 +11,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script>!function(){var l=new URLSearchParams(location.search).get("lang"),s;try{l?localStorage.setItem("ais-lang",l):s=localStorage.getItem("ais-lang")}catch(e){}l=l||s||navigator.language;document.documentElement.lang=/^es/i.test(l)?"es":"en"}()</script>
 </head>
 <body>
 
 <header class="top">
   <a href="./">← AIS</a>
-  <a href="https://github.com/MawCeron/ais">Source</a>
+  <span class="top-end"><a href="https://github.com/MawCeron/ais" data-i18n="source">Source</a><button type="button" class="lang-btn" id="lang">ES</button></span>
 </header>
 
 <main>
-  <article class="article">
+  <article class="article" lang="en">
     <h1>About hyperfocus</h1>
     <p class="intro">Hyperfocus is a real and widely described experience, but it has been studied little and has no shared definition. This page gathers what research says about it, and marks where the evidence ends.</p>
 
@@ -89,13 +90,94 @@
       </ul>
     </section>
   </article>
+
+  <article class="article" lang="es">
+    <h1>Sobre el hiperfoco</h1>
+    <p class="intro">El hiperfoco (también llamado hiperconcentración) es una experiencia real y muy descrita, pero se ha estudiado poco y no tiene una definición compartida. Esta página reúne lo que dice la investigación y marca dónde termina la evidencia.</p>
+
+    <section>
+      <h2>Qué es</h2>
+      <p>Una revisión de 2021 de Ashinoff y Abu-Akel lo describe como una absorción intensa en una tarea, hasta el punto de ignorar todo lo demás. Su ejemplo es un niño tan metido en un videojuego que no oye que alguien lo llama.</p>
+      <p>Cuatro rasgos aparecen una y otra vez en la literatura, y los autores proponen convertirlos en una definición de trabajo:</p>
+      <ul>
+        <li>concentración intensa;</li>
+        <li>menos conciencia de lo que está fuera de la tarea;</li>
+        <li>la tarea se siente divertida o interesante;</li>
+        <li>el desempeño en la tarea mejora.</li>
+      </ul>
+      <p>Todavía no hay consenso. Muchos artículos usan la palabra sin definirla, y una <a href="https://www.neurodiversion.org/research/notes/hyperfocus-still-needs-a-working-definition">nota crítica de Neurodiversion</a> encuentra tres usos que chocan entre sí: absorción en algo atractivo, atención estrechada (como en la investigación sobre esquizofrenia, donde la tarea no tiene por qué ser interesante) y conducta repetitiva o intereses fijos.</p>
+      <p>Además, es un campo pequeño. Cuando los autores de la revisión buscaron, encontraron 6 resultados con «hyperfocus» en el título en Google Scholar y 19 en PubMed, de los cuales solo 7 eran estudios empíricos sobre su lado cognitivo o neural.</p>
+    </section>
+
+    <section>
+      <h2>Hiperfoco y flow</h2>
+      <p>La misma revisión compara el hiperfoco con el flow (o flujo) de Csikszentmihalyi: un reto a la medida de tu habilidad, metas claras, retroalimentación inmediata, concentración, perder la conciencia de uno mismo, un sentido del tiempo distorsionado, una recompensa en la actividad misma. Los autores concluyen que probablemente son el mismo fenómeno, llamado hiperfoco en psiquiatría y flow en psicología positiva.</p>
+      <p>Se quedan en «probablemente» porque nadie ha medido los procesos cognitivos o neurales <em>durante</em> el flow; la evidencia de que la gente nota menos lo que la rodea viene de cuestionarios contestados después. Y el mejor desempeño es solo una correlación: un estudio (Jin, 2012) sugiere que hacerlo bien puede llevar al flow, y no al revés.</p>
+    </section>
+
+    <section>
+      <h2>TDAH y autismo</h2>
+      <p>El hiperfoco no es un criterio diagnóstico: el DSM-5 no lo incluye para el TDAH, y el <a href="https://childmind.org/es/articulo/es-la-hiperconcentracion-el-otro-lado-del-tdah/">Child Mind Institute</a> dice claramente que no es, por sí mismo, un síntoma del TDAH. Los expertos que cita describen el TDAH como una dificultad para <em>regular</em> la atención más que como una falta de ella. También señalan que el hiperfoco no se extiende a tareas aburridas pero importantes.</p>
+      <p>El estudio individual más sólido es el de Hupfeld, Abagis y Shah (2019), <a href="https://pubmed.ncbi.nlm.nih.gov/30267329/">«Living in the zone»</a>. Crearon un cuestionario de hiperfoco para adultos y se lo aplicaron a 251 personas, y luego a 372 más para replicar el resultado. Más síntomas de TDAH iban con más hiperfoco, en la escuela, en los pasatiempos, en el tiempo frente a pantallas y en situaciones cotidianas. Es un cuestionario que la gente contesta sobre sí misma, después de los hechos, así que no mide el estado mientras ocurre.</p>
+      <p>En el autismo, el hiperfoco suele relacionarse con intereses restringidos o fijos, pero sobre todo por anécdotas: ningún estudio ha medido la cognición o la conducta durante el hiperfoco en personas autistas. La revisión recomienda no confundirlo con la conducta estereotipada o el stimming, que pueden ocurrir al mismo tiempo pero son otra cosa.</p>
+      <p>El hiperfoco (una experiencia), el TDAH (un diagnóstico) y los intereses especiales (un concepto del autismo) no son sinónimos, y nada de lo que hay aquí diagnostica a nadie.</p>
+    </section>
+
+    <section>
+      <h2>Lo que cuesta</h2>
+      <p>La divulgación suele llamar al hiperfoco un superpoder. Ninguna de las fuentes de esta página lo respalda, y la divulgación casi siempre deja fuera los costos.</p>
+      <p>Un <a href="https://arxiv.org/pdf/2411.13950">estudio con personas que desarrollan software</a> entrevistó a 25 desarrolladores neurodivergentes (autistas, con TDAH o ambos) y a 5 neurotípicos. Algunos veían el hiperfoco como una ventaja real en problemas difíciles e interesantes. Otros contaron comidas saltadas, menos sueño, higiene descuidada y tareas que crecen mucho más allá de lo planeado. También describieron perder el foco en lo que no les interesaba, como las juntas largas. Es un preprint y no dice cuántas personas reportaron cada costo.</p>
+      <p>En niños, el Child Mind Institute describe la resistencia a dejar una actividad preferida, con quejas o berrinches.</p>
+      <p>A la investigación todavía le faltan medidas del costo de cada episodio: el tiempo perdido, las necesidades desatendidas, el esfuerzo de cambiar de tarea.</p>
+    </section>
+
+    <section>
+      <h2>Lo que no se sabe</h2>
+      <ul>
+        <li>Si el hiperfoco y el flow funcionan igual por dentro.</li>
+        <li>Si la atención intensa es lo que hace que la gente note menos lo que la rodea.</li>
+        <li>Si el desempeño de verdad mejora, y en qué dirección va la causa.</li>
+        <li>Si los videojuegos u otras tareas lo provocan de forma confiable.</li>
+        <li>De dónde viene en el cerebro. Las propuestas van desde una atención tan volcada en una tarea que se pierde el resto, hasta una menor actividad prefrontal o un acoplamiento entre las redes de atención y de recompensa, y ninguna está resuelta.</li>
+        <li>Qué tan propio es del TDAH o del autismo. La propia literatura recomienda comparar con personas que no son neurodivergentes.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Dónde encaja AIS</h2>
+      <p>Si el hiperfoco significa notar menos lo que está fuera de la tarea, la señal para parar tiene que venir de fuera, y ser difícil de ignorar. AIS hace solo eso: a una hora que elegiste cuando no estabas absorto, cubre las pantallas y te pide ocho segundos.</p>
+      <p class="aside">AIS es una herramienta personal, no un tratamiento. Esta página resume investigación; no es consejo médico ni describe la experiencia de ninguna persona en particular.</p>
+    </section>
+
+    <section class="sources">
+      <h2>Fuentes</h2>
+      <p>Todas están en inglés, salvo la del Child Mind Institute.</p>
+      <ul>
+        <li>Ashinoff, B. K. y Abu-Akel, A. (2021). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7851038/">Hyperfocus: the forgotten frontier of attention</a>. <i>Psychological Research</i>.</li>
+        <li>Hupfeld, K. E., Abagis, T. R. y Shah, P. (2019). <a href="https://pubmed.ncbi.nlm.nih.gov/30267329/">Living "in the zone": hyperfocus in adult ADHD</a>.</li>
+        <li>Neurodiversion. <a href="https://www.neurodiversion.org/research/notes/hyperfocus-still-needs-a-working-definition">Hyperfocus still needs a working definition</a>. Una nota crítica, sin revisión por pares.</li>
+        <li>Child Mind Institute. <a href="https://childmind.org/es/articulo/es-la-hiperconcentracion-el-otro-lado-del-tdah/">¿Es la hiperconcentración el otro lado del TDAH?</a> Basado en entrevistas con expertos.</li>
+        <li><a href="https://arxiv.org/pdf/2411.13950">Entrevistas con desarrolladores de software neurodivergentes</a>, arXiv 2411.13950. Un preprint, que puede no tener revisión por pares.</li>
+      </ul>
+    </section>
+  </article>
 </main>
 
 <footer>
-  <span>MIT license © 2026 Mauricio Cerón</span>
+  <span data-i18n="license">MIT license © 2026 Mauricio Cerón</span>
   <a href="./">AIS</a>
-  <a href="https://github.com/MawCeron/ais">Source</a>
+  <a href="https://github.com/MawCeron/ais" data-i18n="source">Source</a>
 </footer>
+
+<script>
+window.AIS_ES = {
+  title: "Sobre el hiperfoco · AIS",
+  description: "Lo que dice la investigación sobre el hiperfoco, cómo se relaciona con el flow y el TDAH, lo que cuesta y cuánto falta por saber. Contexto para AIS, el Attention Interrupt System.",
+  source: "Código",
+  license: "Licencia MIT © 2026 Mauricio Cerón"
+};
+</script>
+<script src="lang.js"></script>
 
 </body>
 </html>

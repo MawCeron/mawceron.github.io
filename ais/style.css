@@ -27,9 +27,17 @@ code { font-family: var(--code); font-size: .85em; }
 :focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; border-radius: 4px; }
 
 .top, main, footer { max-width: 1080px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
-.top { display: flex; justify-content: space-between; padding-top: 20px; font-size: 16px; }
+.top { display: flex; align-items: center; justify-content: space-between; padding-top: 20px; font-size: 16px; }
 .top a { color: var(--haze); text-decoration: none; }
 .top a:hover { color: var(--paper); }
+.top-end { display: flex; align-items: center; gap: 20px; }
+.lang-btn {
+  min-height: 32px; padding: 0 12px; border: 1px solid var(--rule); border-radius: 8px; cursor: pointer;
+  font: 700 14px var(--body); letter-spacing: .04em; color: var(--haze); background: none;
+}
+.lang-btn:hover { color: var(--paper); border-color: var(--haze); }
+/* the article ships in both languages; <head> sets <html lang> before first paint */
+html[lang="es"] .article[lang="en"], html:not([lang="es"]) .article[lang="es"] { display: none; }
 
 /* hero: text on the left, the icon's ring on the right */
 .hero {
