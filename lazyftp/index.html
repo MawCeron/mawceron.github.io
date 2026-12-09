@@ -1,338 +1,1204 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>lazyftp</title>
-<meta name="description" content="lazyftp is a simple, keyboard-driven TUI client for FTP, FTPS and SFTP, inspired by lazygit.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<script>document.documentElement.classList.add("js")</script>
-<link rel="stylesheet" href="style.css">
-</head>
-<body class="lazyftp-page">
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="tick" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>lazyftp — Cliente TUI para FTP, FTPS y SFTP</title>
+  <meta name="description" content="Un cliente TUI simple e impulsado por teclado para FTP, FTPS y SFTP inspirado en lazygit y construido en Go con Bubble Tea y Lip Gloss." />
 
-<header class="site-header">
-  <a class="brand" href="./">lazy<span>ftp</span></a>
-  <nav class="site-nav">
-    <a href="#connect">connect</a>
-    <a href="#flow">how it works</a>
-    <a href="#keys">keys</a>
-    <a href="#roadmap">roadmap</a>
-    <a href="#install">install</a>
-    <a href="https://github.com/MawCeron/lazyftp">github</a>
-  </nav>
-</header>
+  <!-- Tipografías: JetBrains Mono (núcleo TUI) e Inter (lectura densa) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 
-<main>
-  <section class="wrap lf-hero">
-    <h1>File transfers, without leaving the keyboard.</h1>
-    <p class="lede">A simple, keyboard-driven TUI client for FTP, FTPS and SFTP, inspired by lazygit. If you live in the terminal and keep switching to a GUI just to move files, this is for you.</p>
-    <div class="dl" id="download">
-      <div class="os" role="radiogroup" aria-label="Operating system">
-        <label><input type="radio" name="os" value="linux" checked><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.504 0c-.155 0-.315.008-.48.021-4.226.333-3.105 4.807-3.17 6.298-.076 1.092-.3 1.953-1.05 3.02-.885 1.051-2.127 2.75-2.716 4.521-.278.832-.41 1.684-.287 2.489a.424.424 0 00-.11.135c-.26.268-.45.6-.663.839-.199.199-.485.267-.797.4-.313.136-.658.269-.864.68-.09.189-.136.394-.132.602 0 .199.027.4.055.536.058.399.116.728.04.97-.249.68-.28 1.145-.106 1.484.174.334.535.47.94.601.81.2 1.91.135 2.774.6.926.466 1.866.67 2.616.47.526-.116.97-.464 1.208-.946.587-.003 1.23-.269 2.26-.334.699-.058 1.574.267 2.577.2.025.134.063.198.114.333l.003.003c.391.778 1.113 1.132 1.884 1.071.771-.06 1.592-.536 2.257-1.306.631-.765 1.683-1.084 2.378-1.503.348-.199.629-.469.649-.853.023-.4-.2-.811-.714-1.376v-.097l-.003-.003c-.17-.2-.25-.535-.338-.926-.085-.401-.182-.786-.492-1.046h-.003c-.059-.054-.123-.067-.188-.135a.357.357 0 00-.19-.064c.431-1.278.264-2.55-.173-3.694-.533-1.41-1.465-2.638-2.175-3.483-.796-1.005-1.576-1.957-1.56-3.368.026-2.152.236-6.133-3.544-6.139zm.529 3.405h.013c.213 0 .396.062.584.198.19.135.33.332.438.533.105.259.158.459.166.724 0-.02.006-.04.006-.06v.105a.086.086 0 01-.004-.021l-.004-.024a1.807 1.807 0 01-.15.706.953.953 0 01-.213.335.71.71 0 00-.088-.042c-.104-.045-.198-.064-.284-.133a1.312 1.312 0 00-.22-.066c.05-.06.146-.133.183-.198.053-.128.082-.264.088-.402v-.02a1.21 1.21 0 00-.061-.4c-.045-.134-.101-.2-.183-.333-.084-.066-.167-.132-.267-.132h-.016c-.093 0-.176.03-.262.132a.8.8 0 00-.205.334 1.18 1.18 0 00-.09.4v.019c.002.089.008.179.02.267-.193-.067-.438-.135-.607-.202a1.635 1.635 0 01-.018-.2v-.02a1.772 1.772 0 01.15-.768c.082-.22.232-.406.43-.533a.985.985 0 01.594-.2zm-2.962.059h.036c.142 0 .27.048.399.135.146.129.264.288.344.465.09.199.14.4.153.667v.004c.007.134.006.2-.002.266v.08c-.03.007-.056.018-.083.024-.152.055-.274.135-.393.2.012-.09.013-.18.003-.267v-.015c-.012-.133-.04-.2-.082-.333a.613.613 0 00-.166-.267.248.248 0 00-.183-.064h-.021c-.071.006-.13.04-.186.132a.552.552 0 00-.12.27.944.944 0 00-.023.33v.015c.012.135.037.2.08.334.046.134.098.2.166.268.01.009.02.018.034.024-.07.057-.117.07-.176.136a.304.304 0 01-.131.068 2.62 2.62 0 01-.275-.402 1.772 1.772 0 01-.155-.667 1.759 1.759 0 01.08-.668 1.43 1.43 0 01.283-.535c.128-.133.26-.2.418-.2zm1.37 1.706c.332 0 .733.065 1.216.399.293.2.523.269 1.052.468h.003c.255.136.405.266.478.399v-.131a.571.571 0 01.016.47c-.123.31-.516.643-1.063.842v.002c-.268.135-.501.333-.775.465-.276.135-.588.292-1.012.267a1.139 1.139 0 01-.448-.067 3.566 3.566 0 01-.322-.198c-.195-.135-.363-.332-.612-.465v-.005h-.005c-.4-.246-.616-.512-.686-.71-.07-.268-.005-.47.193-.6.224-.135.38-.271.483-.336.104-.074.143-.102.176-.131h.002v-.003c.169-.202.436-.47.839-.601.139-.036.294-.065.466-.065zm2.8 2.142c.358 1.417 1.196 3.475 1.735 4.473.286.534.855 1.659 1.102 3.024.156-.005.33.018.513.064.646-1.671-.546-3.467-1.089-3.966-.22-.2-.232-.335-.123-.335.59.534 1.365 1.572 1.646 2.757.13.535.16 1.104.021 1.67.067.028.135.06.205.067 1.032.534 1.413.938 1.23 1.537v-.043c-.06-.003-.12 0-.18 0h-.016c.151-.467-.182-.825-1.065-1.224-.915-.4-1.646-.336-1.77.465-.008.043-.013.066-.018.135-.068.023-.139.053-.209.064-.43.268-.662.669-.793 1.187-.13.533-.17 1.156-.205 1.869v.003c-.02.334-.17.838-.319 1.35-1.5 1.072-3.58 1.538-5.348.334a2.645 2.645 0 00-.402-.533 1.45 1.45 0 00-.275-.333c.182 0 .338-.03.465-.067a.615.615 0 00.314-.334c.108-.267 0-.697-.345-1.163-.345-.467-.931-.995-1.788-1.521-.63-.4-.986-.87-1.15-1.396-.165-.534-.143-1.085-.015-1.645.245-1.07.873-2.11 1.274-2.763.107-.065.037.135-.408.974-.396.751-1.14 2.497-.122 3.854a8.123 8.123 0 01.647-2.876c.564-1.278 1.743-3.504 1.836-5.268.048.036.217.135.289.202.218.133.38.333.59.465.21.201.477.335.876.335.039.003.075.006.11.006.412 0 .73-.134.997-.268.29-.134.52-.334.74-.4h.005c.467-.135.835-.402 1.044-.7zm2.185 8.958c.037.6.343 1.245.882 1.377.588.134 1.434-.333 1.791-.765l.211-.01c.315-.007.577.01.847.268l.003.003c.208.199.305.53.391.876.085.4.154.78.409 1.066.486.527.645.906.636 1.14l.003-.007v.018l-.003-.012c-.015.262-.185.396-.498.595-.63.401-1.746.712-2.457 1.57-.618.737-1.37 1.14-2.036 1.191-.664.053-1.237-.2-1.574-.898l-.005-.003c-.21-.4-.12-1.025.056-1.69.176-.668.428-1.344.463-1.897.037-.714.076-1.335.195-1.814.12-.465.308-.797.641-.984l.045-.022zm-10.814.049h.01c.053 0 .105.005.157.014.376.055.706.333 1.023.752l.91 1.664.003.003c.243.533.754 1.064 1.189 1.637.434.598.77 1.131.729 1.57v.006c-.057.744-.48 1.148-1.125 1.294-.645.135-1.52.002-2.395-.464-.968-.536-2.118-.469-2.857-.602-.369-.066-.61-.2-.723-.4-.11-.2-.113-.602.123-1.23v-.004l.002-.003c.117-.334.03-.752-.027-1.118-.055-.401-.083-.71.043-.94.16-.334.396-.4.69-.533.294-.135.64-.202.915-.47h.002v-.002c.256-.268.445-.601.668-.838.19-.201.38-.336.663-.336zm7.159-9.074c-.435.201-.945.535-1.488.535-.542 0-.97-.267-1.28-.466-.154-.134-.28-.268-.373-.335-.164-.134-.144-.333-.074-.333.109.016.129.134.199.2.096.066.215.2.36.333.292.2.68.467 1.167.467.485 0 1.053-.267 1.398-.466.195-.135.445-.334.648-.467.156-.136.149-.267.279-.267.128.016.034.134-.147.332a8.097 8.097 0 01-.69.468zm-1.082-1.583V5.64c-.006-.02.013-.042.029-.05.074-.043.18-.027.26.004.063 0 .16.067.15.135-.006.049-.085.066-.135.066-.055 0-.092-.043-.141-.068-.052-.018-.146-.008-.163-.065zm-.551 0c-.02.058-.113.049-.166.066-.047.025-.086.068-.14.068-.05 0-.13-.02-.136-.068-.01-.066.088-.133.15-.133.08-.031.184-.047.259-.005.019.009.036.03.03.05v.02h.003z"/></svg>Linux</span></label>
-        <label><input type="radio" name="os" value="darwin"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>macOS</span></label>
-        <label><input type="radio" name="os" value="windows"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M0 0h11.4v11.4H0zM12.6 0H24v11.4H12.6zM0 12.6h11.4V24H0zM12.6 12.6H24V24H12.6z"/></svg>Windows</span></label>
-        <a class="os-other" href="https://github.com/MawCeron/lazyftp/releases/latest"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/></svg>Other</span></a>
-      </div>
-      <div class="dl-row">
-        <label>Architecture<select id="dl-arch"></select></label>
-        <label>Format<select id="dl-fmt"></select></label>
-        <a class="btn btn-primary" id="dl-go" href="https://github.com/MawCeron/lazyftp/releases/latest">Download</a>
-      </div>
-      <p class="dl-note" id="dl-note">Binaries for Linux, macOS and Windows, x86-64 and arm64. No Go toolchain needed. For an archive, put <b>lazyftp</b> on your PATH. Anything else is on the <a href="https://github.com/MawCeron/lazyftp/releases/latest">releases page</a>.</p>
-    </div>
-  </section>
+  <link rel="stylesheet" href="lazyftp.css">
+  <link rel="canonical" href="https://mawceron.dev/lazyftp/">
+  <meta name="theme-color" content="#1E1E1E">
 
-  <section class="wrap demo">
-    <img src="../assets/lazyftp-demo.gif" alt="From the shell: lazyftp opens its connection dialog, SFTP, host, port, user and key are filled in, it connects, two local files are marked and uploaded, and a remote file is downloaded" width="1600" height="949">
-    <p>From the shell to a transfer: filling in the connection dialog for SFTP, marking two local files to upload, then downloading one from the server.</p>
-  </section>
-
-  <section class="wrap section">
-    <h2>One client, three protocols.</h2>
-    <div class="protocols">
-      <div class="panel"><b style="color:var(--directory)">FTP</b><span>Default port 21.</span></div>
-      <div class="panel"><b style="color:var(--success)">FTPS</b><span>Default port 21. Certificates are verified; a self-signed one is refused.</span></div>
-      <div class="panel"><b style="color:var(--accent)">SFTP</b><span>Default port 22.</span></div>
-    </div>
-    <div class="lf-install" style="margin-top:20px">
-      <div class="panel flags">
-        <p class="panel-title">Flags</p>
-        <div class="row"><code>--verbose</code><span>Show the FTP control dialogue in the Log panel</span></div>
-        <div class="row"><code>--log-file &lt;path&gt;</code><span>Write the log to a file as well</span></div>
-        <div class="row"><code>--no-nerd-fonts</code><span>Plain Unicode symbols instead of Nerd Font icons</span></div>
-        <div class="row"><code>--highlight-diff</code><span>Mark files that differ between Local and Remote</span></div>
-        <div class="row"><code>-i, --identity &lt;path&gt;</code><span>SFTP private key to try first</span></div>
-        <div class="row"><code>--protocol &lt;ftp|ftps|sftp&gt;</code><span>Protocol, when the destination has no scheme</span></div>
-        <div class="row"><code>--version</code><span>Print the version and exit</span></div>
-      </div>
-      <div class="panel warn-panel">
-        <p class="panel-title">Connection failing?</p>
-        <p>Put the whole exchange in a file you can attach to an issue. Passwords are masked.</p>
-        <p class="code-line"><code>lazyftp --verbose --log-file lazyftp.log</code></p>
-        <p>Verbose lines are marked DEBUG. For FTP and FTPS they are the raw control dialogue; SFTP has no equivalent, so you get one line per request instead.</p>
-        <p style="margin-bottom:0"><b>FTPS refused and the credentials are right?</b> The server most likely does not offer TLS. Connect over FTP instead.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="wrap section" id="connect">
-    <h2>Connect your way.</h2>
-    <div class="panel">
-      <p class="panel-title">From the command line</p>
-      <div class="usage">
-        <div class="row"><code>lazyftp</code><span>Opens the connection dialog</span></div>
-        <div class="row"><code>lazyftp nas</code><span>A favorite, or a Host from ~/.ssh/config</span></div>
-        <div class="row"><code>lazyftp ana@nas.lan</code><span>user@host: FTP unless the port or scheme says otherwise</span></div>
-        <div class="row"><code>lazyftp ana@nas.lan:22</code><span>Port 22 means SFTP, 990 means FTPS</span></div>
-        <div class="row"><code>lazyftp sftp://ana@nas.lan:2222</code><span>The scheme is explicit: ftp, ftps or sftp</span></div>
-        <div class="row"><code>lazyftp -i ~/.ssh/work sftp://nas</code><span>A private key for this connection</span></div>
-      </div>
-      <p class="dl-note">A destination connects at once when nothing more is needed: a stored password, or SFTP with an agent or key. Otherwise the connection dialog opens filled in. The password is never accepted on the command line, so it stays out of your shell history: <b>user:pass@host</b> is refused. A saved name wins over a host of the same name. Flags go before the destination.</p>
-    </div>
-    <div class="lf-install" style="margin-top:20px">
-      <div class="panel">
-        <p class="panel-title">In the connection dialog (Ctrl+L)</p>
-        <div class="usage">
-          <div class="row"><code>Proto</code><span>FTP, FTPS or SFTP. Cycle with ← / →</span></div>
-          <div class="row"><code>Host, User, Pass</code><span>Server, username and password</span></div>
-          <div class="row"><code>Port</code><span>Leave empty for the default: 21 for FTP and FTPS, 22 for SFTP</span></div>
-          <div class="row"><code>Key</code><span>Optional, SFTP only: path to a private key (~ works). Tried before the agent and the default keys. If it is encrypted, type its passphrase in Pass</span></div>
-        </div>
-        <p class="dl-note"><b>Enter</b> connects. <b>Esc</b> closes the dialog, or gives up on an attempt that is taking too long. SFTP uses the ssh-agent, key files and verified host keys, and reopens the session if the server drops it. FTPS certificates are verified, so a self-signed one is refused.</p>
-      </div>
-      <div class="panel">
-        <p class="panel-title">Saved connections</p>
-        <div class="usage">
-          <div class="row"><code>Favorites</code><span><b>Ctrl+S</b> saves host, user, port and protocol under a name. <b>Ctrl+O</b> lists them: Enter connects, e edits, d deletes</span></div>
-          <div class="row"><code>Recent</code><span><b>Ctrl+R</b> lists the last ten, most recent first. Passwords are never remembered</span></div>
-          <div class="row"><code>~/.ssh/config</code><span>Every concrete Host shows up in the Ctrl+O list, tagged ssh, with its HostName, User, Port and IdentityFile. Read only. ProxyJump, ProxyCommand and Match are not supported</span></div>
-        </div>
-        <p class="dl-note">Passwords are never written to the config file. While saving, <b>Tab</b> toggles “remember password”, which stores it in the system keyring (Secret Service, Keychain or Credential Manager).</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="wrap section" id="flow">
-    <h2>Three keystrokes to move a file.</h2>
-    <ol class="flow">
-      <li style="--c:var(--directory)"><h3>Navigate</h3><p>Move with <b>j</b> / <b>k</b> or the arrows. <b>Enter</b> opens a directory, <b>-</b> goes up.</p></li>
-      <li style="--c:var(--marked)"><h3>Mark</h3><p>Press <b>Space</b> on as many files or directories as you like for a batch transfer.</p></li>
-      <li style="--c:var(--accent)"><h3>Transfer</h3><p>Press <b>t</b>. In the local panel it uploads; in the remote panel it downloads.</p></li>
-    </ol>
-  </section>
-
-  <section class="wrap section" id="keys">
-    <h2>Keybindings</h2>
-    <div class="key-groups">
-      <div class="key-group" style="--c:var(--accent)">
-        <h3>Global</h3>
-        <div class="row"><span>Open the connection dialog</span><b>Ctrl+L</b></div>
-        <div class="row"><span>Switch panel within the current group</span><b>Tab</b></div>
-        <div class="row"><span>Switch between Local/Remote and Log/Processes</span><b>Shift+Tab</b></div>
-        <div class="row"><span>Upload / download marked files</span><b>U / D</b></div>
-        <div class="row"><span>Disconnect</span><b>Ctrl+X</b></div>
-        <div class="row"><span>Help screen</span><b>?</b></div>
-        <div class="row"><span>Quit</span><b>q / Q</b></div>
-      </div>
-      <div class="key-group" style="--c:var(--directory)">
-        <h3>Panels</h3>
-        <div class="row"><span>Move down</span><b>j / ↓</b></div>
-        <div class="row"><span>Move up</span><b>k / ↑</b></div>
-        <div class="row"><span>Open directory, or show file size and time</span><b>l / Enter</b></div>
-        <div class="row"><span>Go up one level</span><b>h / - / Backspace</b></div>
-        <div class="row"><span>Mark / unmark</span><b>Space</b></div>
-        <div class="row"><span>Transfer</span><b>t</b></div>
-        <div class="row"><span>Refresh listing</span><b>r</b></div>
-        <div class="row"><span>Cycle sort column / reverse</span><b>s / S</b></div>
-        <div class="row"><span>Rename</span><b>F2</b></div>
-        <div class="row"><span>Delete (asks first)</span><b>d</b></div>
-        <div class="row"><span>New directory</span><b>Ctrl+N</b></div>
-        <div class="row"><span>Show hidden files</span><b>Ctrl+H</b></div>
-        <div class="row"><span>Fuzzy filter</span><b>/</b></div>
-        <div class="row"><span>Jump to path</span><b>:</b></div>
-      </div>
-      <div class="key-group" style="--c:var(--marked)">
-        <h3>Connection dialog</h3>
-        <div class="row"><span>Next field</span><b>Tab</b></div>
-        <div class="row"><span>Previous field</span><b>Shift+Tab</b></div>
-        <div class="row"><span>Change protocol</span><b>← / →</b></div>
-        <div class="row"><span>Connect</span><b>Enter</b></div>
-        <div class="row"><span>Save / open favorites</span><b>Ctrl+S / Ctrl+O</b></div>
-        <div class="row"><span>Recent connections</span><b>Ctrl+R</b></div>
-        <div class="row"><span>Close or abandon</span><b>Esc</b></div>
-      </div>
-      <div class="key-group" style="--c:var(--success)">
-        <h3>Log &amp; Processes</h3>
-        <div class="row"><span>Scroll down</span><b>j / ↓</b></div>
-        <div class="row"><span>Scroll up</span><b>k / ↑</b></div>
-        <div class="row"><span>Page up</span><b>b / PgUp</b></div>
-        <div class="row"><span>Page down</span><b>f / PgDn</b></div>
-        <div class="row"><span>Switch between Log and Processes</span><b>Tab</b></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="wrap section">
-    <h2>What you get</h2>
-    <div class="features">
-      <div><svg class="tick" aria-hidden="true"><use href="#tick"/></svg><span>FTP, FTPS and SFTP support</span></div>
-      <div><svg class="tick" aria-hidden="true"><use href="#tick"/></svg><span>SFTP with the ssh-agent, key files and verified host keys; a dropped session reopens itself</span></div>
-      <div><svg class="tick" aria-hidden="true"><use href="#tick"/></svg><span>Favorites, recent connections and the servers in ~/.ssh/config; passwords only in the system keyring</span></div>
-      <div><svg class="tick" aria-hidden="true"><use href="#tick"/></svg><span>Connect from the command line: lazyftp user@host, or a saved name</span></div>
-      <div><svg class="tick" aria-hidden="true"><use href="#tick"/></svg><span>Dual-pane layout, local and remote side by side, responsive down to an 80x24 terminal</span></div>
-      <div><svg class="tick" aria-hidden="true"><use href="#tick"/></svg><span>File size and modification date, sortable by name, size or date, with the exact byte count and full timestamp a keystroke away</span></div>
-      <div><svg class="tick" aria-hidden="true"><use href="#tick"/></svg><span>Fuzzy filtering and jump-to-path</span></div>
-      <div><svg class="tick" aria-hidden="true"><use href="#tick"/></svg><span>Create, rename and delete files and directories, on either panel</span></div>
-      <div><svg class="tick" aria-hidden="true"><use href="#tick"/></svg><span>Hidden (dot) files hidden by default, with a per-panel toggle</span></div>
-      <div><svg class="tick" aria-hidden="true"><use href="#tick"/></svg><span>--highlight-diff marks entries that differ between Local and Remote</span></div>
-      <div><svg class="tick" aria-hidden="true"><use href="#tick"/></svg><span>Color themes from a file, with Catppuccin Mocha and Latte built in</span></div>
-      <div><svg class="tick" aria-hidden="true"><use href="#tick"/></svg><span>Real-time transfer progress with direction indicators, including recursive directory upload and download</span></div>
-      <div><svg class="tick" aria-hidden="true"><use href="#tick"/></svg><span>Multiple file selection and batch transfers, with direction-independent U / D shortcuts</span></div>
-      <div><svg class="tick" aria-hidden="true"><use href="#tick"/></svg><span>Keyboard-driven navigation, vim-style and arrows</span></div>
-      <div><svg class="tick" aria-hidden="true"><use href="#tick"/></svg><span>A help screen (?) and a context-aware hints bar</span></div>
-      <div><svg class="tick" aria-hidden="true"><use href="#tick"/></svg><span>Scrollable transfer and connection log, and a scrollable process list</span></div>
-    </div>
-    <p class="dl-note" style="margin-top:24px">Built with <a href="https://github.com/charmbracelet/bubbletea">Bubble Tea</a>, <a href="https://github.com/charmbracelet/bubbles">Bubbles</a> and <a href="https://github.com/charmbracelet/lipgloss">Lip Gloss</a>.</p>
-  </section>
-
-  <section class="wrap section" id="themes">
-    <h2>Colors from a file.</h2>
-    <div class="lf-install">
-      <div class="panel">
-        <p class="panel-title">Pick a theme</p>
-        <p class="dl-note" style="margin-top:0">A theme is a TOML file in a <b>themes</b> directory next to <b>config.toml</b> (<b>~/.config/lazyftp/themes/</b> on Linux). Pick one by name in config.toml, without the extension, and restart. Catppuccin Mocha and Latte are built in; a file of the same name in your themes directory replaces them.</p>
-        <p class="code-line" style="margin-top:14px"><code>theme = "catppuccin-mocha"</code></p>
-      </div>
-      <div class="panel">
-        <p class="panel-title">Make your own</p>
-        <p class="dl-note" style="margin-top:0">Adding a theme is adding a file, no code involved. It has a <b>[dark]</b> and a <b>[light]</b> table, used according to your terminal’s background, and each names any of the 13 tokens as #RGB or #RRGGBB. A token you leave out keeps the built-in color. <a href="https://github.com/MawCeron/lazyftp/blob/develop/docs/themes/default.toml">default.toml</a> lists every token and what it colors, and <a href="https://github.com/MawCeron/lazyftp/blob/develop/docs/themes/borland.toml">borland.toml</a> is a complete example. A theme that cannot be loaded is explained on the console, and lazyftp starts with the default colors. <b>NO_COLOR</b> wins over any theme.</p>
-      </div>
-    </div>
-    <div class="theme-shots">
-      <figure>
-        <img src="theme-catppuccin-mocha.png" alt="lazyftp in the catppuccin-mocha theme: dark lilac and blue panels with green progress bars" width="1400" height="845" loading="lazy">
-        <figcaption><b>catppuccin-mocha</b>, built in</figcaption>
-      </figure>
-      <figure>
-        <img src="theme-borland.png" alt="lazyftp in the borland theme: Turbo Pascal blue background with cyan borders and yellow highlights" width="1400" height="845" loading="lazy">
-        <figcaption><b>borland</b>, the example theme in docs/themes</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="wrap section" id="roadmap">
-    <h2>Roadmap</h2>
-    <div class="roadmap">
-      <div style="--dot:var(--success)"><b>v0.1.2</b><span>FTP connectivity and stability</span></div>
-      <div style="--dot:var(--success)"><b>v0.2.x</b><span>TUI overhaul: responsive layout, sort / filter / jump, help screen</span></div>
-      <div style="--dot:var(--success)"><b>v0.3.x</b><span>File operations: rename, delete, create directories</span></div>
-      <div style="--dot:var(--accent)"><b>v0.4.x</b><span>Latest, v0.4.3. Favorites, history, SSH keys, themes</span></div>
-      <div style="--dot:var(--line)"><b>v0.5.0</b><span>Next. Transfer queue and permissions</span></div>
-      <div style="--dot:var(--line)"><b>v1.0.0</b><span>Stable config format and key bindings</span></div>
-    </div>
-  </section>
-
-  <section class="wrap section" id="install" style="padding-bottom:120px">
-    <h2>Install</h2>
-    <div class="cmd-row">
-      <div class="cmd"><code>go install github.com/MawCeron/lazyftp@latest</code></div>
-      <a class="btn btn-primary" href="https://github.com/MawCeron/lazyftp/releases/latest">Download binary</a>
-    </div>
-
-    <div class="lf-install" style="margin-top:20px">
-      <div class="panel"><p class="panel-title">go install</p><p class="code-line"><code>go install github.com/MawCeron/lazyftp@latest</code></p></div>
-      <div class="panel"><p class="panel-title">From source</p><p class="code-line"><code>git clone https://github.com/MawCeron/lazyftp.git<br>cd lazyftp &amp;&amp; go build -o lazyftp .</code></p></div>
-    </div>
-  </section>
-</main>
-
-<footer class="site-footer">
-  <span>MIT License · Mauricio Cerón</span>
-  <nav>
-    <a href="https://github.com/MawCeron/lazyftp">source</a>
-    <a href="https://github.com/MawCeron/lazyftp/blob/develop/CHANGELOG.md">changelog</a>
-    <a href="https://github.com/MawCeron/lazyftp/blob/develop/ROADMAP.md">roadmap</a>
-    <a href="https://github.com/MawCeron/lazyftp/blob/develop/docs/CONTRIBUTING.md">contributing</a>
-    <a href="https://github.com/MawCeron/lazyftp/blob/develop/docs/architecture.md">architecture</a>
-    <a href="../">all projects</a>
-  </nav>
-</footer>
-
-<script>
-// Entrance: each section's parts rise in once, as they come into view.
-(function () {
-  var root = document.documentElement;
-  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) { root.classList.remove("js"); return; }
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
-  }, { rootMargin: "0px 0px -6% 0px" });
-  document.querySelectorAll("main section").forEach(function (sec) {
-    Array.prototype.forEach.call(sec.children, function (el, i) {
-      el.classList.add("reveal"); el.style.setProperty("--d", Math.min(i, 4) * 70 + "ms"); io.observe(el);
-    });
-  });
-})();
-
-// Direct downloads: read the latest release from GitHub so the file names never go stale.
-(function () {
-  var REPO = "MawCeron/lazyftp", RELEASES = "https://github.com/" + REPO + "/releases/latest";
-  var arch = document.getElementById("dl-arch"), fmt = document.getElementById("dl-fmt"), go = document.getElementById("dl-go"), note = document.getElementById("dl-note");
-  var fallback = note.innerHTML, files = {}, tag = "", sums = "";
-  var ARCH = { amd64: "x86-64", arm64: "arm64" };
-  var FMT = { deb: ".deb (Debian, Ubuntu)", rpm: ".rpm (Fedora, RHEL, openSUSE)", "tar.gz": ".tar.gz archive", zip: ".zip archive" };
-  var os = function () { return document.querySelector('input[name="os"]:checked').value; };
-  function fill(select, keys, labels, keep) {
-    select.innerHTML = "";
-    keys.forEach(function (k) { var o = document.createElement("option"); o.value = k; o.textContent = labels[k] || k; select.appendChild(o); });
-    if (keep && keys.indexOf(keep) >= 0) select.value = keep;
-  }
-  function update() {
-    var byArch = files[os()] || {}, keepFmt = fmt.value, a;
-    fill(arch, Object.keys(byArch), ARCH, arch.value); a = arch.value;
-    fill(fmt, Object.keys(byArch[a] || {}), FMT, keepFmt);
-    var f = (byArch[a] || {})[fmt.value];
-    if (!f) { go.href = RELEASES; return; }
-    go.href = f.url; go.setAttribute("download", f.name);
-    note.innerHTML = f.name + " · " + (f.size / 1048576).toFixed(1) + " MB · " + tag + (sums ? ' · <a href="' + sums + '">checksums</a>' : "") + ". No Go toolchain needed. For an archive, put <b>lazyftp</b> on your PATH.";
-  }
-  var guess = /Win/.test(navigator.platform) ? "windows" : /Mac/.test(navigator.platform) ? "darwin" : "linux";
-  document.querySelector('input[name="os"][value="' + guess + '"]').checked = true;
-  document.querySelectorAll('input[name="os"], #dl-arch, #dl-fmt').forEach(function (el) { el.addEventListener("change", update); });
-  fetch("https://api.github.com/repos/" + REPO + "/releases/latest").then(function (r) { return r.json(); }).then(function (rel) {
-    tag = rel.tag_name;
-    rel.assets.forEach(function (x) {
-      var m = x.name.match(/^lazyftp_[^_]+_(linux|darwin|windows)_(amd64|arm64)\.(deb|rpm|tar\.gz|zip)$/);
-      if (m) { ((files[m[1]] = files[m[1]] || {})[m[2]] = files[m[1]][m[2]] || {})[m[3]] = { name: x.name, url: x.browser_download_url, size: x.size }; }
-      if (/checksums\.txt$/.test(x.name)) sums = x.browser_download_url;
-    });
-    update();
-  }).catch(function () { note.innerHTML = fallback; });
-})();
-
-// Copy buttons on the terminal commands.
-document.querySelectorAll(".cmd, .code-line").forEach(function (el) {
-  var text = el.innerText.trim();
-  var span = document.createElement("span");
-  span.className = "cmd-text";
-  while (el.firstChild) span.appendChild(el.firstChild);
-  var btn = document.createElement("button");
-  btn.type = "button"; btn.className = "copy"; btn.textContent = "copy"; btn.setAttribute("aria-label", "Copy command");
-  btn.addEventListener("click", function () {
-    var done = function () { btn.textContent = "copied"; setTimeout(function () { btn.textContent = "copy"; }, 1600); };
-    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
-    function fallback() {
-      var t = document.createElement("textarea"); t.value = text; t.style.position = "fixed"; t.style.opacity = "0";
-      document.body.appendChild(t); t.select();
-      try { if (document.execCommand("copy")) done(); } catch (e) {}
-      t.remove();
+  <style>
+    /* =====================================================================
+       THEME TOKENS: the 13 tokens of lazyftp's theme files, with their real
+       values (docs/themes/default.toml, internal/theme/builtin/*.toml and
+       docs/themes/borland.toml). The page variables below are derived from them.
+       ===================================================================== */
+    :root, [data-theme="default"] {
+      --background: #1E1E1E;
+      --primary: #D4D4D4;
+      --emphasis: #F5F5F0;
+      --muted: #8A8F9B;
+      --border: #7A7F8C;
+      --accent: #5DCAA5;
+      --success: #97C459;
+      --error: #E8615F;
+      --directory: #85B7EB;
+      --marked: #EFB050;
+      --bar-bg: #282828;
+      --diff-only: #E28560;
+      --size-differs: #E080A0;
     }
-  });
-  el.append(span, btn);
-});
-</script>
+    @media (prefers-color-scheme: light) {
+      :root, [data-theme="default"] {
+      --background: #FAFAFA;
+        --primary: #2C2C2A;
+        --emphasis: #141414;
+        --muted: #57554C;
+        --border: #8A897F;
+        --accent: #0F6E56;
+        --success: #3B6D11;
+        --error: #A32D2D;
+        --directory: #185FA5;
+        --marked: #854F0B;
+        --bar-bg: #EFEDE6;
+        --diff-only: #993C1D;
+        --size-differs: #993556;
+      }
+    }
+    [data-theme="catppuccin-mocha"] {
+      --background: #1E1E2E;
+      --primary: #CDD6F4;
+      --emphasis: #F5E0DC;
+      --muted: #A6ADC8;
+      --border: #6C7086;
+      --accent: #CBA6F7;
+      --success: #A6E3A1;
+      --error: #F38BA8;
+      --directory: #89B4FA;
+      --marked: #F9E2AF;
+      --bar-bg: #313244;
+      --diff-only: #FAB387;
+      --size-differs: #F5C2E7;
+    }
+    [data-theme="catppuccin-latte"] {
+      --background: #EFF1F5;
+      --primary: #4C4F69;
+      --emphasis: #11111B;
+      --muted: #6C6F85;
+      --border: #9CA0B0;
+      --accent: #8839EF;
+      --success: #40A02B;
+      --error: #D20F39;
+      --directory: #1E66F5;
+      --marked: #DF8E1D;
+      --bar-bg: #CCD0DA;
+      --diff-only: #FE640B;
+      --size-differs: #EA76CB;
+    }
+    [data-theme="borland"] {
+      --background: #0000AA;
+      --primary: #FFFFFF;
+      --emphasis: #FFFF55;
+      --muted: #AAAAAA;
+      --border: #8080FF;
+      --accent: #55FFFF;
+      --success: #55FF55;
+      --error: #FF8080;
+      --directory: #55FFFF;
+      --marked: #FFFF55;
+      --bar-bg: #000088;
+      --diff-only: #FFAA55;
+      --size-differs: #FF80FF;
+    }
+    :root, [data-theme] {
+      --bg-base: var(--background);
+      --bg-mantle: var(--background);
+      --bg-crust: var(--bar-bg);
+      --bg-surface0: color-mix(in srgb, var(--border) 28%, var(--background));
+      --bg-surface1: color-mix(in srgb, var(--border) 45%, var(--background));
+      --border-active: var(--accent);
+      --border-dim: var(--border);
+      --text-main: var(--primary);
+      --text-sub: var(--muted);
+      --text-muted: var(--muted);
+      --accent-primary: var(--accent);
+      --accent-green: var(--success);
+      --accent-green-ink: var(--background);
+      --accent-yellow: var(--marked);
+      --accent-red: var(--error);
+      --accent-blue: var(--directory);
+      --accent-mauve: var(--size-differs);
+      --selection-bg: var(--primary);
+      --selection-fg: var(--background);
+    }
+
+    /* The app's identity: two pills, as lazyftp draws them in its footer */
+    .pill {
+      display: inline-block;
+      padding: 0 1ch;
+      font-weight: 700;
+      color: var(--emphasis);
+    }
+    .pill-accent { background-color: var(--accent); }
+    .pill-muted { background-color: var(--muted); }
+    .pill-success { background-color: var(--success); }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: 'JetBrains Mono', monospace;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Paneles con borde redondeado estilo Lipgloss */
+    .lipgloss-box {
+      position: relative;
+      background-color: var(--bg-mantle);
+      border: 1.5px solid var(--border-dim);
+      border-radius: 10px;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .lipgloss-box-active {
+      border-color: var(--border-active);
+    }
+    .lipgloss-box:hover {
+      border-color: var(--border-active);
+    }
+
+    /* Título incrustado en el borde superior (╭─ Title ─────╮) */
+    .lipgloss-title {
+      position: absolute;
+      top: -0.68rem;
+      left: 0.85rem;
+      padding: 0 0.45rem;
+      background-color: var(--bg-mantle);
+      color: var(--accent-primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .lipgloss-title-right {
+      position: absolute;
+      top: -0.65rem;
+      right: 0.85rem;
+      padding: 0 0.4rem;
+      background-color: var(--bg-mantle);
+      color: var(--text-muted);
+      font-size: 0.7rem;
+      line-height: 1.2;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Teclas kbd estilo TUI */
+    kbd {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.12rem 0.42rem;
+      border-radius: 4px;
+      background-color: var(--bg-surface0);
+      color: var(--accent-yellow);
+      border: 1px solid var(--border-dim);
+      display: inline-flex;
+      align-items: center;
+      line-height: 1.25;
+    }
+
+    /* Barras de desplazamiento discretas */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-crust);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-dim);
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-[var(--accent-primary)] selection:text-[var(--bg-crust)]">
+
+  <!-- Toast de copiado -->
+  <div id="tui-toast" class="fixed bottom-12 right-4 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200">
+    <div style="background-color: var(--bg-crust); border-color: var(--accent-green); color: var(--text-main);" class="px-3.5 py-2 rounded-md border text-xs font-mono shadow-lg flex items-center gap-2">
+      <span style="color: var(--accent-green);" class="font-bold">[OK ]</span>
+      <span id="tui-toast-text">Copiado al portapapeles</span>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. BARRA DE ESTADO SUPERIOR ESTILO LAZYFTP                            -->
+  <!-- ===================================================================== -->
+  <header style="background-color: var(--bg-crust); border-color: var(--border-dim);" class="sticky top-0 z-40 border-b text-xs">
+    <div class="max-w-6xl mx-auto px-3 sm:px-5 py-2 flex flex-wrap items-center justify-between gap-2">
+      
+      <!-- Izquierda: Pills de protocolo + Ruta repo -->
+      <div class="flex items-center gap-2 min-w-0">
+        <span style="background-color: var(--accent-green); color: var(--accent-green-ink);" class="px-2 py-0.5 font-bold rounded-xs tracking-wide">SFTP</span>
+        <span style="background-color: var(--bg-surface0); color: var(--accent-blue);" class="hidden sm:inline-block px-2 py-0.5 font-semibold rounded-xs">FTPS</span>
+        <span style="background-color: var(--bg-surface0); color: var(--accent-yellow);" class="hidden sm:inline-block px-2 py-0.5 font-semibold rounded-xs">FTP</span>
+        <a href="https://github.com/MawCeron/lazyftp" target="_blank" rel="noopener noreferrer" class="ml-1 text-sm whitespace-nowrap hover:opacity-90" aria-label="lazyftp en GitHub">
+          <span class="pill pill-accent">lazyftp</span><span class="pill pill-muted" data-version>0.4.4</span>
+        </a>
+        <span style="color: var(--text-muted);" class="hidden md:inline">· Go · Bubble Tea · Lip Gloss</span>
+      </div>
+
+      <!-- Derecha: Selector real de temas de lazyftp + Idioma ES/EN -->
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <div style="background-color: var(--bg-mantle); border-color: var(--border-dim);" class="flex items-center rounded-md border p-0.5 text-[11px] max-w-full overflow-x-auto" role="group" aria-label="Tema">
+          <button type="button" onclick="setTheme('default')" data-theme-btn="default" class="theme-btn px-2 py-0.5 rounded-xs font-semibold whitespace-nowrap transition-colors cursor-pointer">
+            default
+          </button>
+          <button type="button" onclick="setTheme('catppuccin-mocha')" data-theme-btn="catppuccin-mocha" class="theme-btn px-2 py-0.5 rounded-xs font-semibold whitespace-nowrap transition-colors cursor-pointer">
+            catppuccin-mocha
+          </button>
+          <button type="button" onclick="setTheme('catppuccin-latte')" data-theme-btn="catppuccin-latte" class="theme-btn px-2 py-0.5 rounded-xs font-semibold whitespace-nowrap transition-colors cursor-pointer">
+            catppuccin-latte
+          </button>
+          <button type="button" onclick="setTheme('borland')" data-theme-btn="borland" class="theme-btn px-2 py-0.5 rounded-xs font-semibold whitespace-nowrap transition-colors cursor-pointer">
+            borland
+          </button>
+        </div>
+
+        <button id="lang-toggle" type="button" style="background-color: var(--bg-mantle); border-color: var(--border-dim); color: var(--accent-primary);" class="px-2.5 py-1 rounded-md border font-bold text-[11px] hover:opacity-85 transition-opacity cursor-pointer" title="Switch language / Cambiar idioma">
+          <span id="lang-label">ES</span>
+        </button>
+
+        <a id="nav-dl-btn" href="https://github.com/MawCeron/lazyftp/releases/download/v0.4.4/lazyftp_0.4.4_linux_amd64.tar.gz" download style="background-color: var(--accent-green); color: var(--accent-green-ink);" class="px-2.5 py-1 rounded-md font-bold text-[11px] hover:opacity-90 transition-opacity flex items-center gap-1">
+          <span>↓</span>
+          <span data-i18n="nav_download">Descargar</span>
+        </a>
+
+        <a href="https://github.com/MawCeron/lazyftp" target="_blank" rel="noopener noreferrer" style="background-color: var(--bg-mantle); border-color: var(--border-dim); color: var(--text-main);" class="px-2.5 py-1 rounded-md border font-bold text-[11px] hover:opacity-90 transition-opacity flex items-center gap-1">
+          <span>GitHub</span>
+          <span>↗</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-5 py-7 sm:py-9 space-y-8">
+
+    <!-- ===================================================================== -->
+    <!-- 2. BLOQUE HERO EN PANEL LIPGLOSS + ANATOMÍA ESTÁTICA DE LOS 4 PANELES -->
+    <!-- ===================================================================== -->
+    <section class="lipgloss-box lipgloss-box-active p-5 sm:p-7 pt-7">
+      <span class="lipgloss-title">lazyftp</span>
+      <span class="lipgloss-title-right">Linux · macOS · Windows · 80×24+</span>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        
+        <!-- Columna izquierda: Wordmark dual-color (lazy en blanco, ftp en teal), propuesta de valor e instalación -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="select-none text-2xl sm:text-3xl leading-snug" aria-hidden="true">
+            <span class="pill pill-accent">lazyftp</span><span class="pill pill-muted" data-version>0.4.4</span>
+          </div>
+
+          <h1 class="text-base sm:text-lg font-bold leading-snug">
+            <span class="mr-1 font-extrabold" style="color: var(--accent-primary);">lazyftp</span> <span data-i18n="hero_headline">es un cliente TUI simple e impulsado por teclado para FTP, FTPS y SFTP, inspirado en <a href="https://github.com/jesseduffield/lazygit" target="_blank" rel="noopener noreferrer" style="color: var(--accent-blue);" class="underline">lazygit</a>.</span>
+          </h1>
+
+          <p style="color: var(--text-sub);" class="font-sans text-sm leading-relaxed" data-i18n="hero_desc">
+            Si vives en la terminal y te cansas de abrir un cliente gráfico solo para mover archivos, lazyftp te da navegación de doble panel, progreso en tiempo real y soporte completo desde el teclado sin salir de tu sesión.
+          </p>
+
+          <!-- Stack badges estilo Lipgloss -->
+          <div class="flex flex-wrap gap-1.5 text-[11px]">
+            <span style="background-color: var(--bg-surface0); color: var(--accent-blue);" class="px-2 py-0.5 rounded-xs font-semibold">Go 1.26.10+</span>
+            <span style="background-color: var(--bg-surface0); color: var(--accent-mauve);" class="px-2 py-0.5 rounded-xs font-semibold">bubbletea v2.2.0</span>
+            <span style="background-color: var(--bg-surface0); color: var(--accent-mauve);" class="px-2 py-0.5 rounded-xs font-semibold">bubbles v2.2.2</span>
+            <span style="background-color: var(--bg-surface0); color: var(--accent-mauve);" class="px-2 py-0.5 rounded-xs font-semibold">lipgloss v2.1.1</span>
+            <span style="background-color: var(--bg-surface0); color: var(--text-main);" class="px-2 py-0.5 rounded-xs font-semibold">MIT</span>
+          </div>
+
+          <!-- Botón principal de descarga + enlaces rápidos -->
+          <div class="pt-1 flex flex-wrap items-center gap-2.5 text-xs">
+            <a id="hero-dl-btn" href="https://github.com/MawCeron/lazyftp/releases/download/v0.4.4/lazyftp_0.4.4_linux_amd64.tar.gz" download style="background-color: var(--accent-primary); color: var(--bg-crust);" class="px-3.5 py-2 rounded-md font-bold hover:opacity-90 transition-opacity inline-flex items-center gap-1.5">
+              <span>↓</span>
+              <span id="hero-dl-label">Descargar para Linux (x86_64)</span>
+              <span id="hero-dl-version" class="opacity-80 font-normal">(v0.4.4)</span>
+            </a>
+            <a href="#install" style="background-color: var(--bg-crust); border-color: var(--border-dim); color: var(--text-main);" class="px-3 py-2 rounded-md border font-semibold hover:opacity-85 transition-opacity" data-i18n="jump_packages">
+              Paquetes y CLI
+            </a>
+            <a href="https://github.com/MawCeron/lazyftp" target="_blank" rel="noopener noreferrer" style="color: var(--text-sub);" class="px-2 py-2 font-semibold hover:underline">
+              GitHub ↗
+            </a>
+          </div>
+
+          <!-- Comando rápido copyable -->
+          <div style="background-color: var(--bg-crust); border-color: var(--border-dim);" class="p-3 rounded-lg border flex items-center justify-between gap-2 text-xs">
+            <code class="truncate"><span style="color: var(--accent-green);">$</span> go install github.com/MawCeron/lazyftp@latest</code>
+            <button type="button" onclick="copyText('go install github.com/MawCeron/lazyftp@latest')" style="background-color: var(--bg-surface0); color: var(--accent-yellow);" class="px-2 py-1 rounded-xs font-semibold shrink-0 hover:opacity-85 cursor-pointer" data-i18n="copy_short">
+              Copiar
+            </button>
+          </div>
+
+          <!-- Navegación rápida interna -->
+          <div class="pt-0.5 flex flex-wrap gap-3 text-xs">
+            <a href="#usage" style="color: var(--accent-green);" class="font-semibold hover:underline" data-i18n="jump_usage">→ Uso y CLI</a>
+            <a href="#keybindings" style="color: var(--accent-blue);" class="font-semibold hover:underline" data-i18n="jump_keys">→ Atajos de teclado</a>
+            <a href="#themes" style="color: var(--accent-yellow);" class="font-semibold hover:underline" data-i18n="jump_themes">→ Temas TOML</a>
+          </div>
+        </div>
+
+        <!-- Columna derecha: captura real de lazyftp con el tema elegido -->
+        <div class="lg:col-span-7">
+          <picture>
+            <source srcset="shot-default-light.webp" media="(prefers-color-scheme: light)">
+            <img id="theme-shot" src="shot-default-dark.webp" width="1428" height="1008" class="w-full h-auto rounded-md border" style="border-color: var(--border-dim);"
+                 alt="lazyftp conectado por SFTP tras subir config.toml y descargar backup.dat: paneles Local y Remote arriba, Processes y Log abajo" data-i18n-alt="shot_alt">
+          </picture>
+          <p style="color: var(--text-muted);" class="text-[11px] mt-2 text-right" data-i18n="preview_caption">
+            Captura real con el tema elegido · Cambia el tema arriba: default, catppuccin-mocha, catppuccin-latte y borland.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. GRABACIÓN REAL (VHS)                                               -->
+    <!-- ===================================================================== -->
+    <section id="demo" class="lipgloss-box p-3 sm:p-4 pt-6">
+      <span class="lipgloss-title" data-i18n="demo_panel_title">En acción</span>
+      <span class="lipgloss-title-right">assets/demo.tape · VHS</span>
+      <video class="w-full h-auto rounded-md" width="1400" height="900" autoplay muted loop playsinline preload="metadata" poster="demo-poster.webp" aria-describedby="demo-caption">
+        <source src="demo.mp4" type="video/mp4">
+      </video>
+      <p id="demo-caption" style="color: var(--text-muted);" class="font-sans text-xs mt-2.5 text-center" data-i18n="demo_caption">
+        Grabación real: lazyftp se conecta por SFTP, sube un archivo local y descarga uno remoto, y los dos paneles se actualizan al momento.
+      </p>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. DESCARGAS E INSTALACIÓN (PANEL INDEPENDIENTE)                      -->
+    <!-- ===================================================================== -->
+    <section id="install" class="lipgloss-box p-5 sm:p-6 pt-7 space-y-6">
+      <span class="lipgloss-title" data-i18n="inst_panel_title">Descargas e Instalación</span>
+      <span class="lipgloss-title-right">Linux · macOS · Windows</span>
+
+      <!-- Tarjetas directas de descarga de binarios precompilados -->
+      <div class="space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 style="color: var(--accent-green);" class="text-xs font-bold uppercase tracking-wider" data-i18n="dl_binaries_title">Binarios y paquetes precompilados (sin Go requerido)</h3>
+          <a href="https://github.com/MawCeron/lazyftp/releases/latest" target="_blank" rel="noopener noreferrer" style="color: var(--accent-primary);" class="text-xs font-semibold hover:underline" data-i18n="dl_all_releases">
+            Ver todos los releases en GitHub ↗
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <!-- Linux -->
+          <div style="background-color: var(--bg-crust); border-color: var(--border-dim);" class="p-3.5 rounded-lg border flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between font-bold text-sm">
+                <span style="color: var(--text-main);">Linux</span>
+                <span style="color: var(--accent-green);" class="text-xs font-mono">ELF</span>
+              </div>
+              <p style="color: var(--text-sub);" class="font-sans text-xs mt-1" data-i18n="dl_linux_desc">Descarga directa de paquetes <code class="font-mono">.deb</code>, <code class="font-mono">.rpm</code> y <code class="font-mono">.tar.gz</code></p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 text-[10px] font-semibold">
+              <a data-asset="linux_amd64_deb" href="https://github.com/MawCeron/lazyftp/releases/download/v0.4.4/lazyftp_0.4.4_linux_amd64.deb" download style="background-color: var(--bg-surface0); color: var(--accent-blue);" class="px-2 py-1 rounded-xs hover:opacity-80 transition-opacity inline-flex items-center gap-1">↓ .deb (amd64)</a>
+              <a data-asset="linux_amd64_rpm" href="https://github.com/MawCeron/lazyftp/releases/download/v0.4.4/lazyftp_0.4.4_linux_amd64.rpm" download style="background-color: var(--bg-surface0); color: var(--accent-blue);" class="px-2 py-1 rounded-xs hover:opacity-80 transition-opacity inline-flex items-center gap-1">↓ .rpm (x86_64)</a>
+              <a data-asset="linux_amd64_tar" href="https://github.com/MawCeron/lazyftp/releases/download/v0.4.4/lazyftp_0.4.4_linux_amd64.tar.gz" download style="background-color: var(--bg-surface0); color: var(--text-main);" class="px-2 py-1 rounded-xs hover:opacity-80 transition-opacity inline-flex items-center gap-1">↓ .tar.gz x86_64</a>
+              <a data-asset="linux_arm64_tar" href="https://github.com/MawCeron/lazyftp/releases/download/v0.4.4/lazyftp_0.4.4_linux_arm64.tar.gz" download style="background-color: var(--bg-surface0); color: var(--text-main);" class="px-2 py-1 rounded-xs hover:opacity-80 transition-opacity inline-flex items-center gap-1">↓ .tar.gz arm64</a>
+            </div>
+          </div>
+
+          <!-- macOS -->
+          <div style="background-color: var(--bg-crust); border-color: var(--border-dim);" class="p-3.5 rounded-lg border flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between font-bold text-sm">
+                <span style="color: var(--text-main);">macOS</span>
+                <span style="color: var(--accent-mauve);" class="text-xs font-mono">Darwin</span>
+              </div>
+              <p style="color: var(--text-sub);" class="font-sans text-xs mt-1" data-i18n="dl_macos_desc">Binarios nativos en archivo <code class="font-mono">.tar.gz</code> para Apple Silicon e Intel</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 text-[10px] font-semibold">
+              <a data-asset="darwin_arm64_tar" href="https://github.com/MawCeron/lazyftp/releases/download/v0.4.4/lazyftp_0.4.4_darwin_arm64.tar.gz" download style="background-color: var(--bg-surface0); color: var(--accent-mauve);" class="px-2 py-1 rounded-xs hover:opacity-80 transition-opacity inline-flex items-center gap-1">↓ arm64 (Apple Silicon)</a>
+              <a data-asset="darwin_amd64_tar" href="https://github.com/MawCeron/lazyftp/releases/download/v0.4.4/lazyftp_0.4.4_darwin_amd64.tar.gz" download style="background-color: var(--bg-surface0); color: var(--accent-mauve);" class="px-2 py-1 rounded-xs hover:opacity-80 transition-opacity inline-flex items-center gap-1">↓ x86_64 (Intel)</a>
+            </div>
+          </div>
+
+          <!-- Windows -->
+          <div style="background-color: var(--bg-crust); border-color: var(--border-dim);" class="p-3.5 rounded-lg border flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between font-bold text-sm">
+                <span style="color: var(--text-main);">Windows</span>
+                <span style="color: var(--accent-yellow);" class="text-xs font-mono">PE32+</span>
+              </div>
+              <p style="color: var(--text-sub);" class="font-sans text-xs mt-1" data-i18n="dl_win_desc">Ejecutable portátil <code class="font-mono">lazyftp.exe</code> empaquetado en <code class="font-mono">.zip</code></p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 text-[10px] font-semibold">
+              <a data-asset="windows_amd64_zip" href="https://github.com/MawCeron/lazyftp/releases/download/v0.4.4/lazyftp_0.4.4_windows_amd64.zip" download style="background-color: var(--bg-surface0); color: var(--accent-yellow);" class="px-2 py-1 rounded-xs hover:opacity-80 transition-opacity inline-flex items-center gap-1">↓ x86_64 (.zip)</a>
+              <a data-asset="windows_arm64_zip" href="https://github.com/MawCeron/lazyftp/releases/download/v0.4.4/lazyftp_0.4.4_windows_arm64.zip" download style="background-color: var(--bg-surface0); color: var(--accent-yellow);" class="px-2 py-1 rounded-xs hover:opacity-80 transition-opacity inline-flex items-center gap-1">↓ arm64 (.zip)</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabs de Instalación -->
+      <div class="space-y-3 pt-2 border-t" style="border-color: var(--border-dim);">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-1.5 text-xs">
+            <button type="button" onclick="selectInstall('deb')" id="inst-deb" class="inst-tab px-2.5 py-1 rounded-md font-semibold cursor-pointer">Debian / Ubuntu (.deb)</button>
+            <button type="button" onclick="selectInstall('rpm')" id="inst-rpm" class="inst-tab px-2.5 py-1 rounded-md font-semibold cursor-pointer">Fedora / RHEL (.rpm)</button>
+            <button type="button" onclick="selectInstall('go')" id="inst-go" class="inst-tab px-2.5 py-1 rounded-md font-semibold cursor-pointer">go install</button>
+            <button type="button" onclick="selectInstall('src')" id="inst-src" class="inst-tab px-2.5 py-1 rounded-md font-semibold cursor-pointer" data-i18n="tab_source">Desde fuente (Go 1.26.10+)</button>
+          </div>
+          <button type="button" onclick="copyCurrentInstall()" style="background-color: var(--bg-surface0); color: var(--accent-yellow);" class="px-2.5 py-1 rounded-md text-xs font-semibold hover:opacity-85 cursor-pointer" data-i18n="copy_short">
+            Copiar
+          </button>
+        </div>
+
+        <div style="background-color: var(--bg-crust); border-color: var(--border-dim);" class="p-3.5 rounded-lg border text-xs overflow-x-auto">
+          <pre id="install-code" class="leading-relaxed">sudo dpkg -i lazyftp_*_linux_amd64.deb</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. USO Y CLI (PANEL INDEPENDIENTE)                                    -->
+    <!-- ===================================================================== -->
+    <section id="usage" class="lipgloss-box p-5 sm:p-6 pt-7 space-y-6">
+      <span class="lipgloss-title" data-i18n="usage_panel_title">Uso y CLI</span>
+      <span class="lipgloss-title-right">lazyftp [flags] [destination]</span>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        
+        <!-- Ejemplos de CLI + notas de comportamiento -->
+        <div class="lg:col-span-5 space-y-3">
+          <h3 style="color: var(--accent-yellow);" class="text-xs font-bold uppercase tracking-wider" data-i18n="cli_examples_title">Ejemplos de invocación</h3>
+          <div style="background-color: var(--bg-crust); border-color: var(--border-dim);" class="p-3.5 rounded-lg border text-[11px] sm:text-xs space-y-2 overflow-x-auto">
+            <div><span style="color: var(--accent-green);">lazyftp</span> <span style="color: var(--text-muted);" data-i18n="ex_1"># abre el diálogo de conexión</span></div>
+            <div><span style="color: var(--accent-green);">lazyftp</span> nas <span style="color: var(--text-muted);" data-i18n="ex_2"># favorito o Host de ~/.ssh/config</span></div>
+            <div><span style="color: var(--accent-green);">lazyftp</span> ana@nas.lan:22 <span style="color: var(--text-muted);" data-i18n="ex_3"># puerto 22 → SFTP, 990 → FTPS</span></div>
+            <div><span style="color: var(--accent-green);">lazyftp</span> sftp://ana@nas.lan:2222</div>
+            <div><span style="color: var(--accent-green);">lazyftp</span> -i ~/.ssh/work sftp://nas</div>
+          </div>
+
+          <div style="background-color: var(--bg-crust); border-color: var(--border-dim); color: var(--text-sub);" class="p-3.5 rounded-lg border font-sans text-xs leading-relaxed space-y-2">
+            <p data-i18n="usage_note_1">
+              El panel <strong style="color: var(--text-main);">Local</strong> abre en el directorio actual. Si hay credenciales en el keyring o llave SSH válida, conecta al instante; de lo contrario abre el formulario enfocado en el campo <code class="font-mono">Pass</code>.
+            </p>
+            <p data-i18n="usage_note_2">
+              <strong style="color: var(--accent-red);">Seguridad del historial:</strong> <code class="font-mono">user:pass@host</code> se rechaza en la línea de comandos para que ninguna contraseña quede guardada en tu historial del shell.
+            </p>
+          </div>
+        </div>
+
+        <!-- Tabla completa de Flags -->
+        <div class="lg:col-span-7 space-y-2.5">
+          <h3 style="color: var(--accent-yellow);" class="text-xs font-bold uppercase tracking-wider" data-i18n="cli_flags_title">Opciones de línea de comandos (Flags)</h3>
+          <div style="border-color: var(--border-dim);" class="rounded-lg border overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead style="background-color: var(--bg-crust); color: var(--text-muted); border-color: var(--border-dim);" class="border-b">
+                <tr>
+                  <th class="py-2 px-3 font-semibold">Flag</th>
+                  <th class="py-2 px-3 font-semibold" data-i18n="th_desc">Descripción</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y" style="border-color: var(--border-dim);">
+                <tr>
+                  <td class="py-2 px-3 font-semibold whitespace-nowrap" style="color: var(--accent-blue);">--verbose</td>
+                  <td class="py-2 px-3 font-sans" style="color: var(--text-sub);" data-i18n="flag_verbose">Muestra el diálogo de control FTP o cada petición SFTP en el Log.</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3 font-semibold whitespace-nowrap" style="color: var(--accent-blue);">--log-file &lt;path&gt;</td>
+                  <td class="py-2 px-3 font-sans" style="color: var(--text-sub);" data-i18n="flag_logfile">Escribe y añade el registro en un archivo privado (contraseñas enmascaradas).</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3 font-semibold whitespace-nowrap" style="color: var(--accent-blue);">--no-nerd-fonts</td>
+                  <td class="py-2 px-3 font-sans" style="color: var(--text-sub);" data-i18n="flag_nerdfonts">Usa símbolos Unicode planos en lugar de iconos Nerd Font.</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3 font-semibold whitespace-nowrap" style="color: var(--accent-blue);">--highlight-diff</td>
+                  <td class="py-2 px-3 font-sans" style="color: var(--text-sub);" data-i18n="flag_diff">Marca archivos que difieren por nombre o tamaño entre Local y Remote.</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3 font-semibold whitespace-nowrap" style="color: var(--accent-blue);">-i, --identity &lt;path&gt;</td>
+                  <td class="py-2 px-3 font-sans" style="color: var(--text-sub);" data-i18n="flag_identity">Llave privada SFTP a intentar primero antes del agente.</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3 font-semibold whitespace-nowrap" style="color: var(--accent-blue);">--protocol &lt;ftp|ftps|sftp&gt;</td>
+                  <td class="py-2 px-3 font-sans" style="color: var(--text-sub);" data-i18n="flag_protocol">Fuerza <code class="font-mono">ftp</code>, <code class="font-mono">ftps</code> o <code class="font-mono">sftp</code> cuando el destino no lleva esquema.</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3 font-semibold whitespace-nowrap" style="color: var(--accent-blue);">--version</td>
+                  <td class="py-2 px-3 font-sans" style="color: var(--text-sub);" data-i18n="flag_version">Imprime la versión instalada y sale.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. MATRIZ COMPLETA DE ATAJOS DE TECLADO POR CONTEXTO                  -->
+    <!-- ===================================================================== -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      
+      <!-- Panel: Protocolos y Seguridad -->
+      <div class="lipgloss-box p-5 sm:p-6 pt-7 space-y-4">
+        <span class="lipgloss-title" data-i18n="sec_panel_title">Protocolos y Seguridad</span>
+        <span class="lipgloss-title-right">FTP · FTPS · SFTP</span>
+
+        <div class="space-y-3 font-sans text-sm leading-relaxed" style="color: var(--text-sub);">
+          <div style="background-color: var(--bg-crust); border-color: var(--border-dim);" class="p-3 rounded-md border">
+            <div class="font-mono text-xs font-bold mb-1" style="color: var(--accent-green);">SFTP (Puerto 22)</div>
+            <p class="text-xs sm:text-sm" data-i18n="proto_sftp">
+              Soporte para <code class="font-mono">ssh-agent</code>, archivos de llave privada (<code class="font-mono">-i</code>), verificación de <em>host keys</em> y reconexión automática si el servidor cierra la sesión.
+            </p>
+          </div>
+
+          <div style="background-color: var(--bg-crust); border-color: var(--border-dim);" class="p-3 rounded-md border">
+            <div class="font-mono text-xs font-bold mb-1" style="color: var(--accent-blue);">FTPS Implícito (990) y Explícito (AUTH TLS)</div>
+            <p class="text-xs sm:text-sm" data-i18n="proto_ftps">
+              TLS inmediato en el puerto <code class="font-mono">990</code> o negociación <code class="font-mono">AUTH TLS</code> en cualquier otro puerto (incluido el <code class="font-mono">21</code>). Verifica certificados estrictamente y rechaza autofirmados.
+            </p>
+          </div>
+
+          <div style="background-color: var(--bg-crust); border-color: var(--accent-red);" class="p-3 rounded-md border">
+            <div class="font-mono text-xs font-bold mb-1" style="color: var(--accent-red);" data-i18n="proto_ftp_title">FTP Plano (Sin cifrar · Advertencia activa)</div>
+            <p class="text-xs sm:text-sm" data-i18n="proto_ftp">
+              Envía usuario, contraseña y archivos en texto claro; lazyftp advierte en el diálogo, la barra de estado y el Log. Además, <code class="font-mono">user:pass@host</code> se rechaza en la CLI para proteger tu historial del shell.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel: Conexiones, Favoritos e Historial -->
+      <div class="lipgloss-box p-5 sm:p-6 pt-7 space-y-4">
+        <span class="lipgloss-title" data-i18n="conn_panel_title">Conexiones sin fricción</span>
+        <span class="lipgloss-title-right">Ctrl+L · Ctrl+O · Ctrl+R</span>
+
+        <ul class="space-y-3.5 font-sans text-sm leading-relaxed" style="color: var(--text-sub);">
+          <li class="flex items-start gap-2.5">
+            <span style="color: var(--accent-primary);" class="font-mono font-bold mt-0.5">[*]</span>
+            <div data-i18n="conn_ssh">
+              <strong style="color: var(--text-main);">Lectura nativa de <code>~/.ssh/config</code>:</strong> cada bloque <code class="font-mono">Host</code> concreto aparece en <kbd>Ctrl+O</kbd> etiquetado como <code class="font-mono">ssh</code> con su <code class="font-mono">HostName</code>, <code class="font-mono">User</code>, <code class="font-mono">Port</code>, <code class="font-mono">IdentityFile</code> e <code class="font-mono">Include</code>.
+            </div>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span style="color: var(--accent-green);" class="font-mono font-bold mt-0.5">[*]</span>
+            <div data-i18n="conn_favs">
+              <strong style="color: var(--text-main);">Favoritos y Keyring del sistema:</strong> guarda servidores con <kbd>Ctrl+S</kbd> en <code class="font-mono">~/.config/lazyftp/config.toml</code>. Las contraseñas jamás se escriben en texto plano: se guardan en <em>Secret Service</em>, <em>Keychain</em> o <em>Credential Manager</em> con <kbd>Tab</kbd>.
+            </div>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span style="color: var(--accent-yellow);" class="font-mono font-bold mt-0.5">[*]</span>
+            <div data-i18n="conn_recent">
+              <strong style="color: var(--text-main);">Conexiones recientes (<kbd>Ctrl+R</kbd>):</strong> recuerda las últimas 10 sesiones en <code class="font-mono">history.toml</code> (protocolo, host, puerto y usuario). Pulsa <kbd>Enter</kbd> para conectar o <kbd>e</kbd> para editar antes.
+            </div>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span style="color: var(--accent-blue);" class="font-mono font-bold mt-0.5">[*]</span>
+            <div data-i18n="conn_ops">
+              <strong style="color: var(--text-main);">Productividad en ambos paneles:</strong> selección múltiple con <kbd>Space</kbd>, transferencia independiente del foco con <kbd>U</kbd> / <kbd>D</kbd>, filtro difuso con <kbd>/</kbd>, salto a ruta con <kbd>:</kbd> y resaltado <code class="font-mono">--highlight-diff</code>.
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. MATRIZ COMPLETA DE ATAJOS DE TECLADO POR CONTEXTO                  -->
+    <!-- ===================================================================== -->
+    <section id="keybindings" class="lipgloss-box p-5 sm:p-6 pt-7 space-y-5">
+      <span class="lipgloss-title" data-i18n="keys_panel_title">Atajos de Teclado (?)</span>
+      <span class="lipgloss-title-right">Vim + Arrows</span>
+
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <!-- Filtro por contexto -->
+        <div class="flex flex-wrap items-center gap-1.5 text-xs">
+          <button type="button" onclick="filterKeyContext('all')" data-ctx="all" class="ctx-btn px-2.5 py-1 rounded-md font-semibold cursor-pointer" data-i18n="ctx_all">Todos</button>
+          <button type="button" onclick="filterKeyContext('global')" data-ctx="global" class="ctx-btn px-2.5 py-1 rounded-md font-semibold cursor-pointer" data-i18n="ctx_global">Global</button>
+          <button type="button" onclick="filterKeyContext('panels')" data-ctx="panels" class="ctx-btn px-2.5 py-1 rounded-md font-semibold cursor-pointer" data-i18n="ctx_panels">Paneles (Local/Remote)</button>
+          <button type="button" onclick="filterKeyContext('logs')" data-ctx="logs" class="ctx-btn px-2.5 py-1 rounded-md font-semibold cursor-pointer" data-i18n="ctx_logs">Log y Procesos</button>
+          <button type="button" onclick="filterKeyContext('dialog')" data-ctx="dialog" class="ctx-btn px-2.5 py-1 rounded-md font-semibold cursor-pointer" data-i18n="ctx_dialog">Diálogo de Conexión</button>
+        </div>
+
+        <!-- Buscador -->
+        <div class="relative w-full sm:w-60">
+          <input id="key-search" type="text" placeholder="/ filtrar tecla o acción..." style="background-color: var(--bg-crust); border-color: var(--border-dim); color: var(--text-main);" class="w-full h-8 px-3 rounded-md border text-xs focus:outline-none" />
+        </div>
+      </div>
+
+      <div id="keys-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+        <!-- Renderizado dinámicamente -->
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. TEMAS TOML, ROADMAP (v0.1.2 → v0.6.0) Y TROUBLESHOOTING            -->
+    <!-- ===================================================================== -->
+    <section id="themes" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      
+      <!-- Panel Izquierdo: Temas TOML + Troubleshooting -->
+      <div class="lg:col-span-5 space-y-6">
+        
+        <!-- Temas TOML -->
+        <div class="lipgloss-box p-5 pt-7 space-y-3">
+          <span class="lipgloss-title" data-i18n="themes_panel_title">Temas en TOML</span>
+          <span class="lipgloss-title-right">~/.config/lazyftp/themes/</span>
+
+          <p style="color: var(--text-sub);" class="font-sans text-xs sm:text-sm leading-relaxed" data-i18n="themes_desc">
+            Incluye <code class="font-mono">catppuccin-mocha</code> y <code class="font-mono">catppuccin-latte</code> integrados, además de soporte para archivos TOML personalizados con tablas <code class="font-mono">[dark]</code> y <code class="font-mono">[light]</code> de 13 tokens de color (como el ejemplo clásico <code class="font-mono">borland.toml</code>) y respeto automático a <code class="font-mono">NO_COLOR</code>.
+          </p>
+
+          <div style="background-color: var(--bg-crust); border-color: var(--border-dim);" class="p-3 rounded-lg border text-xs overflow-x-auto">
+            <pre class="leading-relaxed"><span style="color: var(--text-muted);"># ~/.config/lazyftp/config.toml</span>
+theme = <span style="color: var(--accent-green);">"catppuccin-mocha"</span> <span style="color: var(--text-muted);"># o "catppuccin-latte"</span>
+<span style="color: var(--text-muted);" data-i18n="themes_hint"># sin "theme", lazyftp usa sus colores por defecto</span></pre>
+          </div>
+        </div>
+
+        <!-- Diagnóstico / Troubleshooting -->
+        <div class="lipgloss-box p-5 pt-7 space-y-3">
+          <span class="lipgloss-title" data-i18n="trouble_panel_title">Diagnóstico</span>
+          <span class="lipgloss-title-right">--verbose</span>
+
+          <p style="color: var(--text-sub);" class="font-sans text-xs sm:text-sm leading-relaxed" data-i18n="trouble_desc">
+            Si una conexión falla, ejecuta ambos flags juntos para volcar todo el intercambio (con contraseñas enmascaradas) a un archivo listo para adjuntar en un issue:
+          </p>
+
+          <div style="background-color: var(--bg-crust); border-color: var(--border-dim);" class="p-3 rounded-lg border flex items-center justify-between gap-2 text-xs">
+            <code class="truncate">lazyftp --verbose --log-file lazyftp.log</code>
+            <button type="button" onclick="copyText('lazyftp --verbose --log-file lazyftp.log')" style="background-color: var(--bg-surface0); color: var(--accent-yellow);" class="px-2 py-1 rounded-xs font-semibold shrink-0 cursor-pointer" data-i18n="copy_short">
+              Copiar
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel Derecho: Roadmap v0.1.2 → v0.6.0 -->
+      <div class="lg:col-span-7 lipgloss-box p-5 sm:p-6 pt-7 space-y-4">
+        <span class="lipgloss-title" data-i18n="roadmap_panel_title">Hoja de Ruta (ROADMAP.md)</span>
+        <span class="lipgloss-title-right">v0.1.2 → v0.6.0</span>
+
+        <div id="roadmap-list" class="space-y-2.5">
+          <!-- Renderizado dinámicamente -->
+        </div>
+
+        <div class="pt-2 flex flex-wrap gap-3 text-xs">
+          <a href="https://github.com/MawCeron/lazyftp/blob/main/ROADMAP.md" target="_blank" rel="noopener noreferrer" style="color: var(--accent-primary);" class="font-semibold hover:underline">ROADMAP.md ↗</a>
+          <a href="https://github.com/MawCeron/lazyftp/milestones" target="_blank" rel="noopener noreferrer" style="color: var(--accent-green);" class="font-semibold hover:underline">GitHub Milestones ↗</a>
+          <a href="https://github.com/MawCeron/lazyftp/blob/main/docs/architecture.md" target="_blank" rel="noopener noreferrer" style="color: var(--accent-blue);" class="font-semibold hover:underline">docs/architecture.md ↗</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 7. BARRA INFERIOR DE PISTAS DE TECLADO ESTILO LAZYFTP                 -->
+  <!-- ===================================================================== -->
+  <footer style="background-color: var(--bg-crust); border-color: var(--border-dim);" class="border-t text-[11px] py-2 px-3 sm:px-5">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="whitespace-nowrap"><span class="pill pill-accent">lazyftp</span><span class="pill pill-muted" data-version>0.4.4</span></span>
+        <span style="color: var(--text-sub);" data-i18n="footer_hints">
+          <strong style="color: var(--text-main);">Ctrl+L</strong> conectar · <strong style="color: var(--text-main);">U/D</strong> transferir lote · <strong style="color: var(--text-main);">/</strong> filtrar · <strong style="color: var(--text-main);">:</strong> saltar ruta · <strong style="color: var(--text-main);">?</strong> ayuda
+        </span>
+      </div>
+
+      <div class="flex items-center gap-3" style="color: var(--text-muted);">
+        <a href="https://mawceron.dev" target="_blank" rel="noopener noreferrer" class="hover:underline">mawceron.dev</a>
+        <span>·</span>
+        <a href="https://github.com/MawCeron/lazyftp" target="_blank" rel="noopener noreferrer" class="hover:underline">MawCeron/lazyftp</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: TEMAS REALES, IDIOMA ES/EN, ATAJOS Y COPIADO              -->
+  <!-- ===================================================================== -->
+  <script>
+    const i18n = {
+      es: {
+        nav_download: 'Descargar',
+        hero_headline: 'es un cliente TUI simple e impulsado por teclado para FTP, FTPS y SFTP, inspirado en <a href="https://github.com/jesseduffield/lazygit" target="_blank" rel="noopener noreferrer" style="color: var(--accent-blue);" class="underline">lazygit</a>.',
+        hero_desc: 'Si vives en la terminal y te cansas de abrir un cliente gráfico solo para mover archivos, lazyftp te da navegación de doble panel, progreso en tiempo real y soporte completo desde el teclado sin salir de tu sesión.',
+        hero_download_for: 'Descargar para',
+        jump_packages: 'Paquetes y CLI',
+        copy_short: 'Copiar',
+        copied_msg: 'Copiado al portapapeles',
+        dl_started_msg: 'Iniciando descarga:',
+        jump_usage: '→ Uso y CLI',
+        jump_keys: '→ Atajos de teclado',
+        jump_themes: '→ Temas TOML',
+        preview_caption: 'Captura real con el tema elegido · Cambia el tema arriba: default, catppuccin-mocha, catppuccin-latte y borland.',
+        shot_alt: 'lazyftp conectado por SFTP tras subir config.toml y descargar backup.dat: paneles Local y Remote arriba, Processes y Log abajo',
+        demo_panel_title: 'En acción',
+        demo_caption: 'Grabación real: lazyftp se conecta por SFTP, sube un archivo local y descarga uno remoto, y los dos paneles se actualizan al momento.',
+        themes_hint: '# sin "theme", lazyftp usa sus colores por defecto',
+        sec_panel_title: 'Protocolos y Seguridad',
+        proto_sftp: 'Soporte para <code class="font-mono">ssh-agent</code>, archivos de llave privada (<code class="font-mono">-i</code>), verificación de <em>host keys</em> y reconexión automática si el servidor cierra la sesión.',
+        proto_ftps: 'TLS inmediato en el puerto <code class="font-mono">990</code> o negociación <code class="font-mono">AUTH TLS</code> en cualquier otro puerto (incluido el <code class="font-mono">21</code>). Verifica certificados estrictamente y rechaza autofirmados.',
+        proto_ftp_title: 'FTP Plano (Sin cifrar · Advertencia activa)',
+        proto_ftp: 'Envía usuario, contraseña y archivos en texto claro; lazyftp advierte en el diálogo, la barra de estado y el Log. Además, <code class="font-mono">user:pass@host</code> se rechaza en la CLI para proteger tu historial del shell.',
+        conn_panel_title: 'Conexiones sin fricción',
+        conn_ssh: '<strong style="color: var(--text-main);">Lectura nativa de <code>~/.ssh/config</code>:</strong> cada bloque <code class="font-mono">Host</code> concreto aparece en <kbd>Ctrl+O</kbd> etiquetado como <code class="font-mono">ssh</code> con su <code class="font-mono">HostName</code>, <code class="font-mono">User</code>, <code class="font-mono">Port</code> e <code class="font-mono">IdentityFile</code>. Sigue los <code class="font-mono">Include</code> y nunca escribe en el archivo.',
+        conn_favs: '<strong style="color: var(--text-main);">Favoritos y Keyring del sistema:</strong> guarda servidores con <kbd>Ctrl+S</kbd> en <code class="font-mono">~/.config/lazyftp/config.toml</code>. La contraseña nunca va a ese archivo: con <kbd>Tab</kbd> eliges recordarla y se guarda en el keyring del sistema (<em>Secret Service</em>, <em>Keychain</em> o <em>Credential Manager</em>).',
+        conn_recent: '<strong style="color: var(--text-main);">Conexiones recientes (<kbd>Ctrl+R</kbd>):</strong> recuerda las últimas 10 sesiones en <code class="font-mono">history.toml</code> (protocolo, host, puerto y usuario). Pulsa <kbd>Enter</kbd> para conectar o <kbd>e</kbd> para editar antes.',
+        conn_ops: '<strong style="color: var(--text-main);">Productividad en ambos paneles:</strong> selección múltiple con <kbd>Space</kbd>, transferencia independiente del foco con <kbd>U</kbd> / <kbd>D</kbd>, filtro difuso con <kbd>/</kbd>, salto a ruta con <kbd>:</kbd> y resaltado <code class="font-mono">--highlight-diff</code>.',
+        inst_panel_title: 'Descargas e Instalación',
+        dl_binaries_title: 'Binarios y paquetes precompilados (sin Go requerido)',
+        dl_all_releases: 'Ver todos los releases en GitHub ↗',
+        dl_linux_desc: 'Descarga directa de paquetes <code class="font-mono">.deb</code>, <code class="font-mono">.rpm</code> y <code class="font-mono">.tar.gz</code>',
+        dl_macos_desc: 'Binarios nativos en archivo <code class="font-mono">.tar.gz</code> para Apple Silicon e Intel',
+        dl_win_desc: 'Ejecutable portátil <code class="font-mono">lazyftp.exe</code> empaquetado en <code class="font-mono">.zip</code>',
+        tab_source: 'Desde fuente (Go 1.26.10+)',
+        usage_panel_title: 'Uso y CLI',
+        cli_examples_title: 'Ejemplos de invocación',
+        ex_1: '# abre el diálogo de conexión',
+        ex_2: '# favorito o Host de ~/.ssh/config',
+        ex_3: '# puerto 22 → SFTP, 990 → FTPS',
+        usage_note_1: 'El panel <strong style="color: var(--text-main);">Local</strong> abre en el directorio actual. Si no hace falta nada más (una contraseña guardada, o SFTP con el agente o una llave), conecta al instante; si no, abre el diálogo ya lleno, en el campo <code class="font-mono">Pass</code>.',
+        usage_note_2: '<strong style="color: var(--accent-red);">Seguridad del historial:</strong> <code class="font-mono">user:pass@host</code> se rechaza en la línea de comandos para que ninguna contraseña quede guardada en tu historial del shell.',
+        cli_flags_title: 'Opciones de línea de comandos (Flags)',
+        th_desc: 'Descripción',
+        flag_verbose: 'Muestra el diálogo de control FTP o cada petición SFTP en el Log.',
+        flag_logfile: 'Escribe y añade el registro en un archivo privado (contraseñas enmascaradas).',
+        flag_nerdfonts: 'Usa símbolos Unicode planos en lugar de iconos Nerd Font.',
+        flag_diff: 'Marca archivos que difieren por nombre o tamaño entre Local y Remote.',
+        flag_identity: 'Llave privada SFTP a intentar primero antes del agente.',
+        flag_protocol: 'Fuerza <code class="font-mono">ftp</code>, <code class="font-mono">ftps</code> o <code class="font-mono">sftp</code> cuando el destino no lleva esquema.',
+        flag_version: 'Imprime la versión instalada y sale.',
+        keys_panel_title: 'Atajos de Teclado (?)',
+        ctx_all: 'Todos',
+        ctx_global: 'Global',
+        ctx_panels: 'Paneles (Local/Remote)',
+        ctx_logs: 'Log y Procesos',
+        ctx_dialog: 'Diálogo de Conexión',
+        search_placeholder: '/ filtrar tecla o acción...',
+        themes_panel_title: 'Temas en TOML',
+        themes_desc: 'Trae <code class="font-mono">catppuccin-mocha</code> y <code class="font-mono">catppuccin-latte</code> integrados. Un tema nuevo es solo un archivo TOML con tablas <code class="font-mono">[dark]</code> y <code class="font-mono">[light]</code> que nombra cualquiera de los 13 tokens; <code class="font-mono">docs/themes/borland.toml</code> es un ejemplo completo. <code class="font-mono">NO_COLOR</code> gana sobre cualquier tema.',
+        trouble_panel_title: 'Diagnóstico',
+        trouble_desc: 'Si una conexión falla, ejecuta ambos flags juntos para volcar todo el intercambio (con contraseñas enmascaradas) a un archivo listo para adjuntar en un issue:',
+        roadmap_panel_title: 'Hoja de Ruta (ROADMAP.md)',
+        st_done: 'hecho', st_next: 'siguiente', st_planned: 'planeado',
+        footer_hints: '<strong style="color: var(--text-main);">Ctrl+L</strong> conectar · <strong style="color: var(--text-main);">U/D</strong> transferir lote · <strong style="color: var(--text-main);">/</strong> filtrar · <strong style="color: var(--text-main);">:</strong> saltar ruta · <strong style="color: var(--text-main);">?</strong> ayuda',
+        keybindings: [
+          { ctx: 'global', ctxLabel: 'Global', key: 'Ctrl+L', desc: 'Abrir el diálogo de conexión' },
+          { ctx: 'global', ctxLabel: 'Global', key: 'Ctrl+X', desc: 'Desconectar sin salir (rechazado si hay transferencia activa)' },
+          { ctx: 'global', ctxLabel: 'Global', key: '?', desc: 'Pantalla de ayuda (scroll con j/k y PgUp/PgDn)' },
+          { ctx: 'global', ctxLabel: 'Global', key: 'Tab', desc: 'Cambiar panel dentro del grupo (Local/Remote o Log/Processes)' },
+          { ctx: 'global', ctxLabel: 'Global', key: 'Shift+Tab', desc: 'Alternar entre grupo Local/Remote y Log/Processes' },
+          { ctx: 'global', ctxLabel: 'Global', key: 'U / D', desc: 'Subir / descargar archivos marcados sin importar el foco' },
+          { ctx: 'global', ctxLabel: 'Global', key: 'q / Q', desc: 'Salir' },
+          { ctx: 'global', ctxLabel: 'Global', key: 'Ctrl+C', desc: 'Salir desde cualquier lugar, diálogos incluidos' },
+          { ctx: 'panels', ctxLabel: 'Paneles', key: 'h / j / k / l', desc: 'Navegar entre directorios y archivos (también flechas)' },
+          { ctx: 'panels', ctxLabel: 'Paneles', key: 'Enter', desc: 'Abrir carpeta o ver tamaño exacto en bytes y timestamp' },
+          { ctx: 'panels', ctxLabel: 'Paneles', key: 'Space', desc: 'Marcar o desmarcar archivo/directorio para lote' },
+          { ctx: 'panels', ctxLabel: 'Paneles', key: 't', desc: 'Transferir (sube desde Local o descarga desde Remote)' },
+          { ctx: 'panels', ctxLabel: 'Paneles', key: 'r', desc: 'Refrescar listado del directorio actual' },
+          { ctx: 'panels', ctxLabel: 'Paneles', key: 's / S', desc: 'Cambiar columna de orden / invertir dirección' },
+          { ctx: 'panels', ctxLabel: 'Paneles', key: ':', desc: 'Saltar a una ruta escrita (Enter va, Esc cancela)' },
+          { ctx: 'panels', ctxLabel: 'Paneles', key: '/', desc: 'Filtro difuso en tiempo real (Esc limpia)' },
+          { ctx: 'panels', ctxLabel: 'Paneles', key: 'Ctrl+H', desc: 'Mostrar u ocultar dotfiles por panel' },
+          { ctx: 'panels', ctxLabel: 'Paneles', key: 'Ctrl+N / F2 / d', desc: 'Crear carpeta / renombrar / eliminar seleccionados' },
+          { ctx: 'logs', ctxLabel: 'Log/Proc', key: 'j/k · b/f', desc: 'Desplazar línea o página arriba/abajo en Log y Processes' },
+          { ctx: 'dialog', ctxLabel: 'Conexión', key: '← / → / Space', desc: 'Cambiar protocolo entre FTP, FTPS y SFTP' },
+          { ctx: 'dialog', ctxLabel: 'Conexión', key: 'Ctrl+S / Ctrl+O', desc: 'Guardar como favorito / abrir favoritos y ~/.ssh/config' },
+          { ctx: 'dialog', ctxLabel: 'Conexión', key: 'Ctrl+R', desc: 'Abrir lista de las últimas 10 conexiones recientes' }
+        ],
+        roadmap: [
+          { ver: 'v0.1.2', st: 'done', focus: 'Conectividad y estabilidad FTP', desc: 'Base de conexión FTP y manejo estable de sesiones.' },
+          { ver: 'v0.2.0', st: 'done', focus: 'Renovación de la TUI', desc: 'Diseño adaptable hasta 80×24, orden, filtro difuso, salto a ruta y pantalla de ayuda.' },
+          { ver: 'v0.3.0', st: 'done', focus: 'Operaciones de archivos', desc: 'Renombrar, eliminar y crear directorios en ambos paneles, y descarga recursiva.' },
+          { ver: 'v0.4.0', st: 'done', focus: 'Conexiones, autenticación y temas', desc: 'Favoritos, historial, llaves SSH y ssh-agent, verificación de host keys, ~/.ssh/config y temas.' },
+          { ver: 'v0.4.2 – v0.4.4', st: 'done', focus: 'Seguridad y FTPS', desc: 'Auditoría contra servidores hostiles, reanudación de sesión TLS y FTPS implícito en el puerto 990.' },
+          { ver: 'v0.5.0', st: 'next', focus: 'Cola de transferencias y permisos', desc: 'Transferencias cancelables con límite de concurrencia, protección contra sobrescritura, escrituras atómicas, velocidad y tiempo estimado, y permisos remotos por SFTP.' },
+          { ver: 'v0.6.0', st: 'planned', focus: 'Interoperabilidad', desc: 'El resto de ssh_config (ProxyJump de un salto), autenticación keyboard-interactive y UTF-8 sobre FTP.' }
+        ]
+      },
+      en: {
+        nav_download: 'Download',
+        hero_headline: 'is a simple, keyboard-driven TUI FTP, FTPS and SFTP client inspired by <a href="https://github.com/jesseduffield/lazygit" target="_blank" rel="noopener noreferrer" style="color: var(--accent-blue);" class="underline">lazygit</a>.',
+        hero_desc: 'If you live in the terminal and find yourself constantly switching to a GUI client just to move files around — this is for you. Dual-pane navigation, real-time transfer progress, all from the keyboard.',
+        hero_download_for: 'Download for',
+        jump_packages: 'Packages & CLI',
+        copy_short: 'Copy',
+        copied_msg: 'Copied to clipboard',
+        dl_started_msg: 'Starting download:',
+        jump_usage: '→ Usage & CLI',
+        jump_keys: '→ Keybindings',
+        jump_themes: '→ TOML Themes',
+        preview_caption: 'A real screenshot in the chosen theme · Switch the theme above: default, catppuccin-mocha, catppuccin-latte and borland.',
+        shot_alt: 'lazyftp connected over SFTP after uploading config.toml and downloading backup.dat: Local and Remote panels on top, Processes and Log below',
+        demo_panel_title: 'In action',
+        demo_caption: 'A real recording: lazyftp connects over SFTP, uploads a local file and downloads a remote one, and both panels refresh at once.',
+        themes_hint: '# without "theme", lazyftp uses its default colors',
+        sec_panel_title: 'Protocols & Security',
+        proto_sftp: 'Supports <code class="font-mono">ssh-agent</code>, private key files (<code class="font-mono">-i</code>), verified host keys, and automatic session reopening if the server drops it.',
+        proto_ftps: 'Implicit TLS on port <code class="font-mono">990</code> or explicit <code class="font-mono">AUTH TLS</code> negotiation on any other port (including <code class="font-mono">21</code>). Strictly verifies certificates and refuses self-signed ones.',
+        proto_ftp_title: 'Plain FTP (Unencrypted · Active warning)',
+        proto_ftp: 'Sends credentials and files in plaintext; lazyftp warns in the dialog, status line, and Log. Also, <code class="font-mono">user:pass@host</code> is refused on the CLI to keep passwords out of shell history.',
+        conn_panel_title: 'Zero-Friction Connections',
+        conn_ssh: '<strong style="color: var(--text-main);">Native <code>~/.ssh/config</code> parsing:</strong> every concrete <code class="font-mono">Host</code> entry appears in <kbd>Ctrl+O</kbd> tagged <code class="font-mono">ssh</code> with its <code class="font-mono">HostName</code>, <code class="font-mono">User</code>, <code class="font-mono">Port</code> and <code class="font-mono">IdentityFile</code>. <code class="font-mono">Include</code> is followed, and the file is never written.',
+        conn_favs: '<strong style="color: var(--text-main);">Favorites & System Keyring:</strong> save servers with <kbd>Ctrl+S</kbd> in <code class="font-mono">~/.config/lazyftp/config.toml</code>. The password never goes in that file: <kbd>Tab</kbd> toggles remembering it in the system keyring (<em>Secret Service</em>, <em>Keychain</em> or <em>Credential Manager</em>).',
+        conn_recent: '<strong style="color: var(--text-main);">Recent connections (<kbd>Ctrl+R</kbd>):</strong> remembers the last 10 sessions in <code class="font-mono">history.toml</code> (protocol, host, port, user). Press <kbd>Enter</kbd> to connect or <kbd>e</kbd> to edit first.',
+        conn_ops: '<strong style="color: var(--text-main);">Dual-pane productivity:</strong> batch selection with <kbd>Space</kbd>, focus-independent <kbd>U</kbd> / <kbd>D</kbd> transfers, fuzzy filtering with <kbd>/</kbd>, jump-to-path with <kbd>:</kbd>, and <code class="font-mono">--highlight-diff</code>.',
+        inst_panel_title: 'Downloads & Installation',
+        dl_binaries_title: 'Prebuilt binaries & packages (no Go toolchain needed)',
+        dl_all_releases: 'View all releases on GitHub ↗',
+        dl_linux_desc: 'Direct download for <code class="font-mono">.deb</code>, <code class="font-mono">.rpm</code>, and <code class="font-mono">.tar.gz</code> packages',
+        dl_macos_desc: 'Native <code class="font-mono">.tar.gz</code> binaries for Apple Silicon & Intel',
+        dl_win_desc: 'Portable <code class="font-mono">lazyftp.exe</code> packaged in <code class="font-mono">.zip</code>',
+        tab_source: 'From Source (Go 1.26.10+)',
+        usage_panel_title: 'Usage & CLI',
+        cli_examples_title: 'CLI Usage Examples',
+        ex_1: '# opens the connection dialog',
+        ex_2: '# favorite or Host from ~/.ssh/config',
+        ex_3: '# port 22 → SFTP, 990 → FTPS',
+        usage_note_1: 'The <strong style="color: var(--text-main);">Local</strong> panel opens in your current working directory. When nothing more is needed (a stored password, or SFTP with an agent or key), it connects at once; otherwise the dialog opens filled in, on the <code class="font-mono">Pass</code> field.',
+        usage_note_2: '<strong style="color: var(--accent-red);">Shell history safety:</strong> <code class="font-mono">user:pass@host</code> is refused on the command line so passwords never leak into your shell history.',
+        cli_flags_title: 'Command-Line Flags',
+        th_desc: 'What it does',
+        flag_verbose: 'Show the FTP control dialogue or per-request SFTP lines in the Log panel.',
+        flag_logfile: 'Append log output to a user-only file (with passwords masked).',
+        flag_nerdfonts: 'Use plain Unicode symbols instead of Nerd Font icons.',
+        flag_diff: 'Mark files that differ by name or size between Local and Remote.',
+        flag_identity: 'SFTP private key to try first before the ssh-agent.',
+        flag_protocol: 'Set <code class="font-mono">ftp</code>, <code class="font-mono">ftps</code>, or <code class="font-mono">sftp</code> when destination has no scheme.',
+        flag_version: 'Print the version and exit.',
+        keys_panel_title: 'Keybindings (?)',
+        ctx_all: 'All',
+        ctx_global: 'Global',
+        ctx_panels: 'File Panels (Local/Remote)',
+        ctx_logs: 'Log & Processes',
+        ctx_dialog: 'Connection Dialog',
+        search_placeholder: '/ filter key or action...',
+        themes_panel_title: 'TOML Themes',
+        themes_desc: 'Ships with <code class="font-mono">catppuccin-mocha</code> and <code class="font-mono">catppuccin-latte</code> built in. A new theme is just a TOML file with <code class="font-mono">[dark]</code> and <code class="font-mono">[light]</code> tables naming any of the 13 tokens; <code class="font-mono">docs/themes/borland.toml</code> is a complete example. <code class="font-mono">NO_COLOR</code> wins over any theme.',
+        trouble_panel_title: 'Troubleshooting',
+        trouble_desc: 'When a connection fails, pass both flags together to dump the full exchange (with passwords masked) into a file ready to attach to an issue:',
+        roadmap_panel_title: 'Roadmap (ROADMAP.md)',
+        st_done: 'done', st_next: 'next', st_planned: 'planned',
+        footer_hints: '<strong style="color: var(--text-main);">Ctrl+L</strong> connect · <strong style="color: var(--text-main);">U/D</strong> batch transfer · <strong style="color: var(--text-main);">/</strong> filter · <strong style="color: var(--text-main);">:</strong> jump path · <strong style="color: var(--text-main);">?</strong> help',
+        keybindings: [
+          { ctx: 'global', ctxLabel: 'Global', key: 'Ctrl+L', desc: 'Open the connection dialog' },
+          { ctx: 'global', ctxLabel: 'Global', key: 'Ctrl+X', desc: 'Disconnect without quitting (refused during active transfer)' },
+          { ctx: 'global', ctxLabel: 'Global', key: '?', desc: 'Help screen (scroll with j/k and PgUp/PgDn)' },
+          { ctx: 'global', ctxLabel: 'Global', key: 'Tab', desc: 'Switch panel within group (Local/Remote or Log/Processes)' },
+          { ctx: 'global', ctxLabel: 'Global', key: 'Shift+Tab', desc: 'Switch between Local/Remote group and Log/Processes group' },
+          { ctx: 'global', ctxLabel: 'Global', key: 'U / D', desc: 'Upload / download marked files regardless of focus' },
+          { ctx: 'global', ctxLabel: 'Global', key: 'q / Q', desc: 'Quit' },
+          { ctx: 'global', ctxLabel: 'Global', key: 'Ctrl+C', desc: 'Quit from anywhere, dialogs included' },
+          { ctx: 'panels', ctxLabel: 'Panels', key: 'h / j / k / l', desc: 'Navigate directories and files (arrow keys also work)' },
+          { ctx: 'panels', ctxLabel: 'Panels', key: 'Enter', desc: 'Open directory or inspect exact byte size & timestamp' },
+          { ctx: 'panels', ctxLabel: 'Panels', key: 'Space', desc: 'Mark or unmark file/directory for batch transfer' },
+          { ctx: 'panels', ctxLabel: 'Panels', key: 't', desc: 'Transfer (upload from Local or download from Remote)' },
+          { ctx: 'panels', ctxLabel: 'Panels', key: 'r', desc: 'Refresh current directory listing' },
+          { ctx: 'panels', ctxLabel: 'Panels', key: 's / S', desc: 'Cycle sort column / reverse sort direction' },
+          { ctx: 'panels', ctxLabel: 'Panels', key: ':', desc: 'Jump to a typed path (Enter to go, Esc to cancel)' },
+          { ctx: 'panels', ctxLabel: 'Panels', key: '/', desc: 'Real-time fuzzy filter (Esc clears)' },
+          { ctx: 'panels', ctxLabel: 'Panels', key: 'Ctrl+H', desc: 'Toggle hidden dotfiles per panel' },
+          { ctx: 'panels', ctxLabel: 'Panels', key: 'Ctrl+N / F2 / d', desc: 'Create directory / rename / delete selected items' },
+          { ctx: 'logs', ctxLabel: 'Log/Proc', key: 'j/k · b/f', desc: 'Scroll line or page up/down in Log & Processes' },
+          { ctx: 'dialog', ctxLabel: 'Dialog', key: '← / → / Space', desc: 'Cycle protocol between FTP, FTPS, and SFTP' },
+          { ctx: 'dialog', ctxLabel: 'Dialog', key: 'Ctrl+S / Ctrl+O', desc: 'Save favorite / open favorites & ~/.ssh/config' },
+          { ctx: 'dialog', ctxLabel: 'Dialog', key: 'Ctrl+R', desc: 'Open last 10 recent connections list' }
+        ],
+        roadmap: [
+          { ver: 'v0.1.2', st: 'done', focus: 'FTP connectivity and stability', desc: 'Core FTP connectivity and stable session handling.' },
+          { ver: 'v0.2.0', st: 'done', focus: 'TUI overhaul', desc: 'Responsive layout down to 80×24, sorting, fuzzy filter, jump-to-path and a help screen.' },
+          { ver: 'v0.3.0', st: 'done', focus: 'File operations', desc: 'Rename, delete and create directories on either panel, and recursive download.' },
+          { ver: 'v0.4.0', st: 'done', focus: 'Connections, authentication and themes', desc: 'Favorites, history, SSH keys and ssh-agent, host key verification, ~/.ssh/config and themes.' },
+          { ver: 'v0.4.2 – v0.4.4', st: 'done', focus: 'Security and FTPS', desc: 'An audit against hostile servers, TLS session resumption and implicit FTPS on port 990.' },
+          { ver: 'v0.5.0', st: 'next', focus: 'Transfer queue and permissions', desc: 'Cancellable transfers with a concurrency limit, overwrite protection, atomic writes, speed and time left, and remote permissions over SFTP.' },
+          { ver: 'v0.6.0', st: 'planned', focus: 'Interoperability', desc: 'The rest of ssh_config (one-hop ProxyJump), keyboard-interactive authentication and UTF-8 over FTP.' }
+        ]
+      }
+    };
+
+    let currentLang = 'es';
+    let currentTheme = 'default';
+    let currentCtx = 'all';
+    let latestVersion = 'v0.4.4';
+
+    // Mapa determinista de URLs directas a los archivos binarios del release
+    function buildFallbackAssets(tag) {
+      const ver = tag.replace(/^v/, '');
+      const base = `https://github.com/MawCeron/lazyftp/releases/download/${tag}`;
+      return {
+        linux_amd64_deb: `${base}/lazyftp_${ver}_linux_amd64.deb`,
+        linux_amd64_rpm: `${base}/lazyftp_${ver}_linux_amd64.rpm`,
+        linux_amd64_tar: `${base}/lazyftp_${ver}_linux_amd64.tar.gz`,
+        linux_arm64_tar: `${base}/lazyftp_${ver}_linux_arm64.tar.gz`,
+        darwin_arm64_tar: `${base}/lazyftp_${ver}_darwin_arm64.tar.gz`,
+        darwin_amd64_tar: `${base}/lazyftp_${ver}_darwin_amd64.tar.gz`,
+        windows_amd64_zip: `${base}/lazyftp_${ver}_windows_amd64.zip`,
+        windows_arm64_zip: `${base}/lazyftp_${ver}_windows_arm64.zip`
+      };
+    }
+
+    let resolvedAssets = buildFallbackAssets(latestVersion);
+
+    // Detección de sistema operativo y arquitectura del visitante
+    function detectVisitorPlatform() {
+      const ua = (navigator.userAgent || '').toLowerCase();
+      const plat = ((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '').toLowerCase();
+      const isArm = ua.includes('arm64') || ua.includes('aarch64') || plat.includes('arm');
+
+      if (plat.includes('win') || ua.includes('windows')) {
+        return {
+          osLabel: 'Windows',
+          archLabel: isArm ? 'arm64' : 'x86_64',
+          assetKey: isArm ? 'windows_arm64_zip' : 'windows_amd64_zip'
+        };
+      }
+      if (plat.includes('mac') || ua.includes('mac os') || ua.includes('macintosh')) {
+        return {
+          osLabel: 'macOS',
+          archLabel: isArm ? 'arm64' : 'x86_64',
+          assetKey: isArm ? 'darwin_arm64_tar' : 'darwin_amd64_tar'
+        };
+      }
+      return {
+        osLabel: 'Linux',
+        archLabel: isArm ? 'arm64' : 'x86_64',
+        assetKey: isArm ? 'linux_arm64_tar' : 'linux_amd64_tar'
+      };
+    }
+
+    function applyResolvedDownloadLinks() {
+      const platform = detectVisitorPlatform();
+      const primaryUrl = resolvedAssets[platform.assetKey];
+
+      const navBtn = document.getElementById('nav-dl-btn');
+      const heroBtn = document.getElementById('hero-dl-btn');
+      const heroLabel = document.getElementById('hero-dl-label');
+      const heroVersion = document.getElementById('hero-dl-version');
+
+      if (navBtn && primaryUrl) navBtn.href = primaryUrl;
+      if (heroBtn && primaryUrl) heroBtn.href = primaryUrl;
+      if (heroLabel) {
+        heroLabel.textContent = `${i18n[currentLang].hero_download_for} ${platform.osLabel} (${platform.archLabel})`;
+      }
+      if (heroVersion) {
+        heroVersion.textContent = `(${latestVersion})`;
+      }
+      document.querySelectorAll('[data-version]').forEach(el => {
+        el.textContent = latestVersion.replace(/^v/, '');
+      });
+
+      document.querySelectorAll('[data-asset]').forEach(link => {
+        const key = link.getAttribute('data-asset');
+        if (resolvedAssets[key]) {
+          link.href = resolvedAssets[key];
+        }
+      });
+    }
+
+    // Consulta dinámica a la API de GitHub para obtener el último release y sus assets reales
+    async function resolveLatestReleaseAssets() {
+      try {
+        const res = await fetch('https://api.github.com/repos/MawCeron/lazyftp/releases/latest', {
+          headers: { 'Accept': 'application/vnd.github+json' }
+        });
+        if (!res.ok) return;
+        const release = await res.json();
+        if (release.tag_name) {
+          latestVersion = release.tag_name;
+          resolvedAssets = buildFallbackAssets(latestVersion);
+        }
+        if (Array.isArray(release.assets)) {
+          release.assets.forEach(asset => {
+            const name = (asset.name || '').toLowerCase();
+            const url = asset.browser_download_url;
+            if (!url) return;
+            if (name.endsWith('.deb') && (name.includes('amd64') || name.includes('x86_64'))) resolvedAssets.linux_amd64_deb = url;
+            else if (name.endsWith('.rpm') && (name.includes('amd64') || name.includes('x86_64'))) resolvedAssets.linux_amd64_rpm = url;
+            else if (name.includes('linux') && (name.includes('amd64') || name.includes('x86_64')) && name.endsWith('.tar.gz')) resolvedAssets.linux_amd64_tar = url;
+            else if (name.includes('linux') && (name.includes('arm64') || name.includes('aarch64')) && name.endsWith('.tar.gz')) resolvedAssets.linux_arm64_tar = url;
+            else if ((name.includes('darwin') || name.includes('macos')) && (name.includes('arm64') || name.includes('aarch64')) && name.endsWith('.tar.gz')) resolvedAssets.darwin_arm64_tar = url;
+            else if ((name.includes('darwin') || name.includes('macos')) && (name.includes('amd64') || name.includes('x86_64')) && name.endsWith('.tar.gz')) resolvedAssets.darwin_amd64_tar = url;
+            else if (name.includes('windows') && (name.includes('amd64') || name.includes('x86_64')) && name.endsWith('.zip')) resolvedAssets.windows_amd64_zip = url;
+            else if (name.includes('windows') && (name.includes('arm64') || name.includes('aarch64')) && name.endsWith('.zip')) resolvedAssets.windows_arm64_zip = url;
+          });
+        }
+        applyResolvedDownloadLinks();
+      } catch (_) {
+        // Mantiene los enlaces directos de respaldo si la API no está disponible
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 1. Selector de Temas Reales de lazyftp (Default / Mocha / Latte / Borland)
+    // -----------------------------------------------------------------------
+    function setTheme(themeName) {
+      currentTheme = themeName;
+      document.documentElement.setAttribute('data-theme', themeName);
+      const shot = document.getElementById('theme-shot');
+      if (shot) {
+        const light = window.matchMedia('(prefers-color-scheme: light)').matches;
+        const file = themeName === 'default' ? (light ? 'default-light' : 'default-dark') : themeName;
+        const source = shot.parentElement.querySelector('source');
+        if (source) source.remove();
+        shot.src = `shot-${file}.webp`;
+      }
+      requestAnimationFrame(() => {
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.content = getComputedStyle(document.documentElement).getPropertyValue('--bar-bg').trim();
+      });
+
+      document.querySelectorAll('.theme-btn').forEach(btn => {
+        if (btn.getAttribute('data-theme-btn') === themeName) {
+          btn.style.backgroundColor = 'var(--accent-primary)';
+          btn.style.color = 'var(--bg-crust)';
+        } else {
+          btn.style.backgroundColor = 'transparent';
+          btn.style.color = 'var(--text-sub)';
+        }
+      });
+    }
+
+    // -----------------------------------------------------------------------
+    // 2. Pestañas de Instalación
+    // -----------------------------------------------------------------------
+    const installSnippets = {
+      deb: 'sudo dpkg -i lazyftp_*_linux_amd64.deb',
+      rpm: 'sudo rpm -i lazyftp_*_linux_amd64.rpm',
+      go: 'go install github.com/MawCeron/lazyftp@latest',
+      src: 'git clone https://github.com/MawCeron/lazyftp.git\ncd lazyftp\ngo build -o lazyftp .'
+    };
+
+    function selectInstall(key) {
+      document.getElementById('install-code').textContent = installSnippets[key];
+      document.querySelectorAll('.inst-tab').forEach(btn => {
+        if (btn.id === `inst-${key}`) {
+          btn.style.backgroundColor = 'var(--accent-primary)';
+          btn.style.color = 'var(--bg-crust)';
+        } else {
+          btn.style.backgroundColor = 'var(--bg-crust)';
+          btn.style.color = 'var(--text-sub)';
+        }
+      });
+    }
+
+    function copyCurrentInstall() {
+      copyText(document.getElementById('install-code').textContent);
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. Renderizado de Atajos y Roadmap
+    // -----------------------------------------------------------------------
+    function filterKeyContext(ctx) {
+      currentCtx = ctx;
+      document.querySelectorAll('.ctx-btn').forEach(btn => {
+        if (btn.getAttribute('data-ctx') === ctx) {
+          btn.style.backgroundColor = 'var(--accent-primary)';
+          btn.style.color = 'var(--bg-crust)';
+        } else {
+          btn.style.backgroundColor = 'var(--bg-crust)';
+          btn.style.color = 'var(--text-sub)';
+        }
+      });
+      renderKeybindings();
+    }
+
+    function renderKeybindings() {
+      const q = document.getElementById('key-search').value.trim().toLowerCase();
+      const items = i18n[currentLang].keybindings.filter(item => {
+        const matchCtx = currentCtx === 'all' || item.ctx === currentCtx;
+        const matchQuery = !q || item.key.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q) || item.ctxLabel.toLowerCase().includes(q);
+        return matchCtx && matchQuery;
+      });
+
+      const grid = document.getElementById('keys-grid');
+      grid.innerHTML = items.map(item => `
+        <div style="background-color: var(--bg-crust); border-color: var(--border-dim);" class="p-3 rounded-md border flex items-start justify-between gap-2.5">
+          <div class="space-y-1 min-w-0">
+            <span style="color: var(--accent-green);" class="text-[10px] font-bold uppercase tracking-wider block">${item.ctxLabel}</span>
+            <p style="color: var(--text-sub);" class="font-sans text-xs leading-snug">${item.desc}</p>
+          </div>
+          <kbd class="shrink-0">${item.key}</kbd>
+        </div>
+      `).join('');
+    }
+
+    function renderRoadmap() {
+      const list = document.getElementById('roadmap-list');
+      list.innerHTML = i18n[currentLang].roadmap.map(item => `
+        <div style="background-color: var(--bg-crust); border-color: var(--border-dim);" class="p-3 rounded-md border flex items-start gap-3">
+          <span style="background-color: var(--bg-surface0); color: var(--accent-primary);" class="px-2 py-0.5 rounded-xs text-xs font-bold shrink-0 mt-0.5 whitespace-nowrap">
+            ${item.ver}
+          </span>
+          <div class="min-w-0">
+            <div class="text-xs sm:text-sm font-bold flex flex-wrap items-center gap-x-2" style="color: var(--text-main);">${item.focus} <span class="text-[10px] font-semibold" style="color: ${item.st === 'done' ? 'var(--accent-green)' : item.st === 'next' ? 'var(--accent-yellow)' : 'var(--text-muted)'};">[${i18n[currentLang]['st_' + item.st]}]</span></div>
+            <p class="font-sans text-xs mt-0.5 leading-relaxed" style="color: var(--text-sub);">${item.desc}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. Copiado al portapapeles y Cambio de Idioma (ES / EN)
+    // -----------------------------------------------------------------------
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('tui-toast');
+      document.getElementById('tui-toast-text').textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+      }, 2400);
+    }
+
+    function copyText(text) {
+      const done = () => showToast(i18n[currentLang].copied_msg);
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done, () => window.prompt('', text));
+        return;
+      }
+      const area = document.createElement('textarea');
+      area.value = text;
+      document.body.appendChild(area);
+      area.select();
+      document.execCommand('copy');
+      document.body.removeChild(area);
+      done();
+    }
+
+    document.getElementById('lang-toggle').addEventListener('click', () => {
+      currentLang = currentLang === 'es' ? 'en' : 'es';
+      document.documentElement.lang = currentLang;
+      document.getElementById('lang-label').textContent = currentLang.toUpperCase();
+      document.getElementById('key-search').placeholder = i18n[currentLang].search_placeholder;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[currentLang][key]) {
+          el.innerHTML = i18n[currentLang][key];
+        }
+      });
+      document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+        const key = el.getAttribute('data-i18n-alt');
+        if (i18n[currentLang][key]) el.alt = i18n[currentLang][key];
+      });
+
+      applyResolvedDownloadLinks();
+      renderKeybindings();
+      renderRoadmap();
+    });
+
+    document.getElementById('key-search').addEventListener('input', renderKeybindings);
+
+    // Notificación visual al iniciar descarga directa de un paquete/binario
+    document.querySelectorAll('a[download]').forEach(link => {
+      link.addEventListener('click', () => {
+        const fileName = link.href.split('/').pop();
+        if (fileName) {
+          showToast(`${i18n[currentLang].dl_started_msg} ${fileName}`);
+        }
+      });
+    });
+
+    // Inicializar estado
+    window.addEventListener('DOMContentLoaded', () => {
+      setTheme('default');
+      selectInstall('deb');
+      filterKeyContext('all');
+      renderRoadmap();
+      applyResolvedDownloadLinks();
+      resolveLatestReleaseAssets();
+    });
+  </script>
 </body>
 </html>
