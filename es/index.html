@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="es" data-theme="whiteboard">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maw Cerón — Ingeniero en Sistemas de Software</title>
+<meta name="description" content="Maw Cerón (Mauricio Cerón Medina) · Ingeniero en Sistemas de Software · Desarrollador C#/.NET, Go y Rust en Aguascalientes, México. Herramientas open source y arquitectura de sistemas empresariales.">
+<meta name="author" content="Maw Cerón">
+<link rel="canonical" href="https://mawceron.dev/es/">
+<link rel="alternate" hreflang="en" href="https://mawceron.dev/">
+<link rel="alternate" hreflang="es" href="https://mawceron.dev/es/">
+<link rel="alternate" hreflang="x-default" href="https://mawceron.dev/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://mawceron.dev/es/">
+<meta property="og:title" content="Maw Cerón — Ingeniero en Sistemas de Software">
+<meta property="og:description" content="Ingeniero en Sistemas de Software · Desarrollador C#/.NET, Go y Rust. Herramientas open source y arquitectura de sistemas empresariales.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<!-- =========================================================
+     ENCABEZADO
+     ========================================================= -->
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="https://mawceron.dev/es/">
+      <span>MawCeron.dev</span>
+      <span class="badge-board">SISTEMAS · DEV</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Ir a sección">
+      <a href="#projects">01. Proyectos</a>
+      <a href="#experience">02. Experiencia</a>
+      <a href="#skills">03. Habilidades</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="Cambiar a pizarrón oscuro" title="Cambiar a pizarrón oscuro"
+              data-label-dark="Cambiar a pizarrón oscuro" data-label-light="Cambiar a pizarrón blanco">
+        <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M1.5 12H4M20 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+      </button>
+      <nav class="lang-switch" aria-label="Idioma">
+        <a href="../" hreflang="en" lang="en" title="View in English">EN</a>
+        <span aria-current="page" lang="es">ES</span>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- =========================================================
+       PERFIL
+       ========================================================= -->
+  <section class="hero" aria-label="Presentación">
+    <button class="avatar-box" id="avatarFlip" type="button" aria-pressed="false"
+            aria-label="Doble clic para ver la foto" title="Doble clic para ver la foto"
+            data-hint="Doble clic para ver la foto" data-hint-back="Doble clic para volver a la ilustración">
+      <span class="avatar-frame">
+        <span class="avatar-card">
+          <img class="avatar-face avatar-illustration" src="../assets/avatar-illustration.webp" alt="Maw Cerón ilustrado como kaiju" width="320" height="320">
+          <img class="avatar-face avatar-photo" src="../assets/avatar-photo.webp" alt="Foto de Maw Cerón" width="320" height="320">
+        </span>
+      </span>
+      <span class="avatar-caption" data-front="kaiju.webp" data-back="avatar.webp">kaiju.webp</span>
+    </button>
+
+    <div>
+      <div class="hero-kicker">Ingeniero en Sistemas de Software · Desarrollador C#/.NET, Go y Rust</div>
+      <h1><span class="highlight">Maw</span> Cerón</h1>
+      <p class="legal-name"><span class="label">// nombre completo:</span> Mauricio Cerón Medina</p>
+
+      <div class="hero-meta">
+        <span class="meta-pill">📍 Aguascalientes, México</span>
+        <a class="meta-pill" href="https://github.com/MawCeron" target="_blank" rel="noreferrer">⌘ github.com/MawCeron ↗</a>
+        <a class="meta-pill teal-pill" href="https://www.efset.org/cert/13cQEA" target="_blank" rel="noreferrer">✓ Inglés: EF SET C2 Proficient ↗</a>
+      </div>
+
+      <div class="cv-actions">
+        <span class="cv-label">CV (PDF):</span>
+        <a class="cv-btn" href="https://github.com/MawCeron/cv/raw/main/cv_es.pdf" hreflang="es">↓ Español</a>
+        <a class="cv-btn" href="https://github.com/MawCeron/cv/raw/main/cv_en.pdf" hreflang="en">↓ English</a>
+      </div>
+
+      <p class="hero-bio">
+        Combino <strong>más de 12 años en arquitectura de sistemas empresariales</strong>, optimización de bases de datos e infraestructura Linux/Windows con el desarrollo de herramientas open source pequeñas, nativas y sin peso innecesario para la terminal y el escritorio.
+      </p>
+
+      <div class="margin-note">
+        <span>↳</span>
+        <span><strong>Enfoque de ingeniería y enseñanza:</strong> modelos mentales claros, binarios estáticos únicos y arquitecturas pragmáticas pensadas para entenderse y mantenerse.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECCIÓN 01 // PROYECTOS OPEN SOURCE
+       ========================================================= -->
+  <section class="section" id="projects">
+    <div class="section-head">
+      <h2>01. Proyectos</h2>
+      <span>9 repositorios open source · Diagramas de arquitectura y notas de campo</span>
+    </div>
+
+    <div class="filter-bar" role="tablist" aria-label="Filtrar proyectos open source">
+      <button type="button" class="filter-tab active" data-filter="all" role="tab" aria-selected="true">Todos (9)</button>
+      <button type="button" class="filter-tab" data-filter="featured" role="tab" aria-selected="false">Destacados con diagrama (4)</button>
+      <button type="button" class="filter-tab" data-filter="cli-desktop" role="tab" aria-selected="false">CLI y escritorio</button>
+      <button type="button" class="filter-tab" data-filter="systems-games" role="tab" aria-selected="false">Sistemas y juegos</button>
+    </div>
+
+    <div class="featured-grid" id="featuredContainer">
+      <!-- a) lazyftp -->
+      <article class="project-card" data-categories="featured cli-desktop">
+        <div>
+          <div class="card-top">
+            <h3 class="proj-title">lazy<span style="color: var(--teal);">ftp</span></h3>
+            <span class="version-tag">v0.4.3</span>
+          </div>
+          <p class="proj-desc">
+            Cliente de terminal para FTP, FTPS y SFTP controlado con el teclado, inspirado en lazygit. Paneles local y remoto, transferencias recursivas por lotes y progreso en tiempo real.
+          </p>
+        </div>
+
+        <div class="diagram-box">
+          <span class="diagram-label">FLUJO DE ARQUITECTURA</span>
+          <svg viewBox="0 0 320 74" width="100%" height="74" style="font-family: 'JetBrains Mono', monospace; font-size: 9.5px;">
+            <rect x="4" y="16" width="84" height="42" rx="4" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+            <text x="46" y="34" text-anchor="middle" fill="var(--ink)" font-weight="600">FS local</text>
+            <text x="46" y="48" text-anchor="middle" fill="var(--muted)">Panel izq.</text>
+            <line x1="92" y1="37" x2="116" y2="37" stroke="var(--accent)" stroke-width="1.8"/>
+            <polygon points="94,33 88,37 94,41" fill="var(--accent)"/>
+            <polygon points="114,33 120,37 114,41" fill="var(--accent)"/>
+            <rect x="120" y="12" width="80" height="50" rx="4" fill="var(--surface)" stroke="var(--teal)" stroke-width="1.5"/>
+            <text x="160" y="34" text-anchor="middle" fill="var(--teal)" font-weight="700">Bubble Tea</text>
+            <text x="160" y="48" text-anchor="middle" fill="var(--muted)">Estado TUI</text>
+            <line x1="204" y1="37" x2="228" y2="37" stroke="var(--accent)" stroke-width="1.8"/>
+            <polygon points="206,33 200,37 206,41" fill="var(--accent)"/>
+            <polygon points="226,33 232,37 226,41" fill="var(--accent)"/>
+            <rect x="232" y="16" width="84" height="42" rx="4" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+            <text x="274" y="34" text-anchor="middle" fill="var(--ink)" font-weight="600">SFTP / FTP</text>
+            <text x="274" y="48" text-anchor="middle" fill="var(--muted)">Cola de lotes</text>
+          </svg>
+        </div>
+
+        <div>
+          <button type="button" class="notes-toggle" aria-expanded="false">
+            <span>Notas de arquitectura y enseñanza</span>
+            <span class="chevron">▼</span>
+          </button>
+          <div class="notes-drawer">
+            <ul>
+              <li>SFTP con <code>ssh-agent</code>, llaves privadas, verificación de host keys y reconexión automática.</li>
+              <li>Contraseñas en el llavero del sistema; lee conexiones guardadas y hosts de <code>~/.ssh/config</code>.</li>
+              <li>Empaquetado y compilado para varias plataformas con GoReleaser y CI en GitHub Actions.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card-foot">
+          <span>Go · Bubble Tea · MIT</span>
+          <a class="repo-link" href="https://github.com/MawCeron/lazyftp" target="_blank" rel="noreferrer">GitHub ↗</a>
+        </div>
+      </article>
+
+      <!-- b) justwrite -->
+      <article class="project-card" data-categories="featured cli-desktop">
+        <div>
+          <div class="card-top">
+            <h3 class="proj-title">justwrite</h3>
+            <span class="version-tag">v1.0.1</span>
+          </div>
+          <p class="proj-desc">
+            Editor de terminal sin distracciones para prosa: una página centrada de hasta 82 columnas y una sola línea de estado, con cada acción en un atajo de teclado.
+          </p>
+        </div>
+
+        <div class="diagram-box">
+          <span class="diagram-label">INTERFAZ POR SUSTRACCIÓN</span>
+          <svg viewBox="0 0 320 74" width="100%" height="74" style="font-family: 'JetBrains Mono', monospace; font-size: 9.5px;">
+            <rect x="4" y="18" width="82" height="38" rx="4" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+            <text x="45" y="41" text-anchor="middle" fill="var(--ink)" font-weight="600">Teclado</text>
+            <line x1="86" y1="37" x2="112" y2="37" stroke="var(--accent)" stroke-width="1.8"/>
+            <polygon points="112,33 118,37 112,41" fill="var(--accent)"/>
+            <rect x="118" y="12" width="96" height="50" rx="4" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+            <text x="166" y="34" text-anchor="middle" fill="var(--ink)" font-weight="600">Búfer 82 col.</text>
+            <text x="166" y="48" text-anchor="middle" fill="var(--muted)">Página centrada</text>
+            <line x1="214" y1="37" x2="236" y2="37" stroke="var(--accent)" stroke-width="1.8"/>
+            <polygon points="236,33 242,37 236,41" fill="var(--accent)"/>
+            <rect x="242" y="18" width="74" height="38" rx="4" fill="var(--surface)" stroke="var(--teal)" stroke-width="1.5"/>
+            <text x="279" y="35" text-anchor="middle" fill="var(--teal)" font-weight="700">1 línea</text>
+            <text x="279" y="48" text-anchor="middle" fill="var(--teal)">de estado</text>
+          </svg>
+        </div>
+
+        <div>
+          <button type="button" class="notes-toggle" aria-expanded="false">
+            <span>Notas de arquitectura y enseñanza</span>
+            <span class="chevron">▼</span>
+          </button>
+          <div class="notes-drawer">
+            <ul>
+              <li>Un binario estático sin <code>cgo</code> ni servidor gráfico.</li>
+              <li>Corre en entornos mínimos, incluso en un writerdeck Linux sin pantalla gráfica.</li>
+              <li>Paquetes deb/rpm y binarios para Linux, macOS y Windows (x86-64 y ARM).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card-foot">
+          <span>Go · Bubble Tea · MIT</span>
+          <a class="repo-link" href="https://github.com/MawCeron/justwrite" target="_blank" rel="noreferrer">GitHub ↗</a>
+        </div>
+      </article>
+
+      <!-- c) Wassup -->
+      <article class="project-card" data-categories="featured cli-desktop">
+        <div>
+          <div class="card-top">
+            <h3 class="proj-title" style="color: var(--teal);">Wassup</h3>
+            <span class="version-tag">v0.2.0</span>
+          </div>
+          <p class="proj-desc">
+            Cliente nativo no oficial de WhatsApp para GNOME: interfaz GTK 4/libadwaita en Rust y un demonio en Go que habla el protocolo directamente. Usa unos 73 MB de RAM, sin web view.
+          </p>
+        </div>
+
+        <div class="diagram-box">
+          <span class="diagram-label">COMPARACIÓN DE MEMORIA</span>
+          <svg viewBox="0 0 320 74" width="100%" height="74" style="font-family: 'JetBrains Mono', monospace; font-size: 9.5px;">
+            <text x="6" y="21" fill="var(--muted)">Clientes web:</text>
+            <text x="118" y="21" fill="var(--strike)" text-decoration="line-through">~384 MB – 1.3 GB RAM</text>
+            <rect x="6" y="33" width="134" height="30" rx="4" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+            <text x="73" y="52" text-anchor="middle" fill="var(--ink)" font-weight="600">Demonio en Go</text>
+            <text x="152" y="52" text-anchor="middle" fill="var(--accent)" font-weight="700">+</text>
+            <rect x="164" y="33" width="150" height="30" rx="4" fill="var(--surface)" stroke="var(--teal)" stroke-width="1.5"/>
+            <text x="239" y="52" text-anchor="middle" fill="var(--teal)" font-weight="700">Rust/GTK4 (~73 MB)</text>
+          </svg>
+        </div>
+
+        <div>
+          <button type="button" class="notes-toggle" aria-expanded="false">
+            <span>Notas de arquitectura y enseñanza</span>
+            <span class="chevron">▼</span>
+          </button>
+          <div class="notes-drawer">
+            <ul>
+              <li>Se vincula como otro dispositivo por QR; notas de voz con forma de onda, reacciones, respuestas, mensajes editados y canales.</li>
+              <li>Editor de imágenes integrado (recorte, dibujo, texto) para fotos y stickers.</li>
+              <li>Recibe mensajes y notifica con la ventana cerrada; sigue las guías de GNOME, con soporte de teclado y lectores de pantalla.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card-foot">
+          <span>Rust · Go · GTK 4 · GPL-3.0</span>
+          <a class="repo-link" href="https://github.com/MawCeron/Wassup" target="_blank" rel="noreferrer">GitHub ↗</a>
+        </div>
+      </article>
+
+      <!-- d) Myne -->
+      <article class="project-card" data-categories="featured cli-desktop">
+        <div>
+          <div class="card-top">
+            <h3 class="proj-title">Myne</h3>
+            <span class="version-tag">v0.1.0</span>
+          </div>
+          <p class="proj-desc">
+            Editor de escritorio para documentos <code>groff/mom</code>: editor, vista previa del PDF y bitácora de compilación en una ventana (como TeXmaker para LaTeX).
+          </p>
+        </div>
+
+        <div class="diagram-box">
+          <span class="diagram-label">CICLO DE COMPOSICIÓN</span>
+          <svg viewBox="0 0 320 74" width="100%" height="74" style="font-family: 'JetBrains Mono', monospace; font-size: 9.5px;">
+            <rect x="4" y="16" width="90" height="42" rx="4" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+            <text x="49" y="34" text-anchor="middle" fill="var(--ink)" font-weight="600">groff / mom</text>
+            <text x="49" y="48" text-anchor="middle" fill="var(--muted)">GtkSourceView</text>
+            <line x1="94" y1="37" x2="118" y2="37" stroke="var(--accent)" stroke-width="1.8"/>
+            <polygon points="118,33 124,37 118,41" fill="var(--accent)"/>
+            <rect x="124" y="16" width="84" height="42" rx="4" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
+            <text x="166" y="34" text-anchor="middle" fill="var(--accent)" font-weight="700">Compila</text>
+            <text x="166" y="48" text-anchor="middle" fill="var(--muted)">al guardar</text>
+            <line x1="208" y1="37" x2="230" y2="37" stroke="var(--accent)" stroke-width="1.8"/>
+            <polygon points="230,33 236,37 230,41" fill="var(--accent)"/>
+            <rect x="236" y="16" width="80" height="42" rx="4" fill="var(--surface)" stroke="var(--teal)" stroke-width="1.5"/>
+            <text x="276" y="34" text-anchor="middle" fill="var(--teal)" font-weight="700">PDF en vivo</text>
+            <text x="276" y="48" text-anchor="middle" fill="var(--muted)">Poppler + log</text>
+          </svg>
+        </div>
+
+        <div>
+          <button type="button" class="notes-toggle" aria-expanded="false">
+            <span>Notas de arquitectura y enseñanza</span>
+            <span class="chevron">▼</span>
+          </button>
+          <div class="notes-drawer">
+            <ul>
+              <li>Rust con GTK 4, libadwaita, GtkSourceView y Poppler para un renderizado vectorial nítido del PDF.</li>
+              <li>Funciona en Wayland y X11, con interfaz traducida al español.</li>
+              <li>Hecho para escribir documentos técnicos y CVs en <code>groff/mom</code> de forma eficiente.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card-foot">
+          <span>Rust · GTK 4 · Poppler · GPL-3.0</span>
+          <a class="repo-link" href="https://github.com/calmecac-dev/myne" target="_blank" rel="noreferrer">GitHub ↗</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="others-grid" id="othersContainer">
+      <!-- e) pix2ansi -->
+      <article class="project-card compact" data-categories="cli-desktop">
+        <div>
+          <div class="card-top">
+            <h3 class="proj-title">pix2ansi</h3>
+            <span class="version-tag">CLI</span>
+          </div>
+          <p class="proj-desc">
+            Convierte imágenes PNG, JPEG y WebP en arte con códigos de escape ANSI en color verdadero de 24 bits para la terminal. Se distribuye como un solo binario estático.
+          </p>
+        </div>
+        <div class="card-foot">
+          <span>Go · MIT</span>
+          <a class="repo-link" href="https://github.com/MawCeron/pix2ansi" target="_blank" rel="noreferrer">GitHub ↗</a>
+        </div>
+      </article>
+
+      <!-- f) transmute -->
+      <article class="project-card compact" data-categories="cli-desktop">
+        <div>
+          <div class="card-top">
+            <h3 class="proj-title">transmute</h3>
+            <span class="version-tag">CLI</span>
+          </div>
+          <p class="proj-desc">
+            Conversor de unidades en línea de comandos: distancia, peso, volumen, temperatura, velocidad, área, presión, energía, datos y tiempo, en escalas métricas, imperiales, históricas y astronómicas.
+          </p>
+        </div>
+        <div class="card-foot">
+          <span>Go · MIT</span>
+          <a class="repo-link" href="https://github.com/MawCeron/transmute" target="_blank" rel="noreferrer">GitHub ↗</a>
+        </div>
+      </article>
+
+      <!-- g) csRenamer -->
+      <article class="project-card compact" data-categories="cli-desktop">
+        <div>
+          <div class="card-top">
+            <h3 class="proj-title">csRenamer</h3>
+            <span class="version-tag">Escritorio</span>
+          </div>
+          <p class="proj-desc">
+            App de escritorio para Windows que renombra archivos por lotes, con vista previa de cada cambio antes de tocar el sistema de archivos. Un clon de pyRenamer en C# / .NET 8.
+          </p>
+        </div>
+        <div class="card-foot">
+          <span>C# · .NET 8 · MIT</span>
+          <a class="repo-link" href="https://github.com/MawCeron/csRenamer" target="_blank" rel="noreferrer">GitHub ↗</a>
+        </div>
+      </article>
+
+      <!-- h) dnrf -->
+      <article class="project-card compact" data-categories="systems-games">
+        <div>
+          <div class="card-top">
+            <h3 class="proj-title">dnrf</h3>
+            <span class="version-tag">Juego 2D</span>
+          </div>
+          <p class="proj-desc">
+            <em>Definitely Not Road Fighter</em>: juego arcade de manejo con vista cenital, al estilo del clásico Road Fighter, hecho en Go con Ebitengine.
+          </p>
+        </div>
+        <div class="card-foot">
+          <span>Go · Ebitengine</span>
+          <a class="repo-link" href="https://github.com/MawCeron/dnrf" target="_blank" rel="noreferrer">GitHub ↗</a>
+        </div>
+      </article>
+
+      <!-- i) Michi Linux -->
+      <article class="project-card compact" data-categories="systems-games">
+        <div>
+          <div class="card-top">
+            <h3 class="proj-title">Michi Linux</h3>
+            <span class="version-tag">SO / LFS</span>
+          </div>
+          <p class="proj-desc">
+            Distribución GNU/Linux independiente y minimalista construida desde Linux From Scratch, con systemd, paquetes XBPS, escritorio Wayland con labwc y utilerías propias como <code>sysnyan</code>.
+          </p>
+        </div>
+        <div class="card-foot">
+          <span>Linux From Scratch · Wayland</span>
+          <a class="repo-link" href="https://github.com/michi-linux" target="_blank" rel="noreferrer">GitHub ↗</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECCIÓN 02 // EXPERIENCIA
+       ========================================================= -->
+  <section class="section" id="experience">
+    <div class="section-head">
+      <h2>02. Experiencia</h2>
+      <span>Más de 12 años · Arquitectura empresarial, ERP, infraestructura y freelance</span>
+    </div>
+
+    <div class="timeline">
+      <article class="job-card">
+        <div class="job-header">
+          <div>
+            <h3 class="job-company">Servicios de Enfermería a Domicilio en Aguascalientes <span class="freelance-tag">FREELANCE</span></h3>
+            <div class="job-role">DESARROLLO DE SISTEMA DE REGISTRO DE ASISTENCIA</div>
+          </div>
+          <div class="job-date-loc">
+            <div>Oct. 2026 – Nov. 2026</div>
+            <div>Aguascalientes, México</div>
+          </div>
+        </div>
+
+        <div class="sticky-metrics">
+          <span class="sticky-badge">PWA SEDA Asistencia</span>
+          <span class="sticky-badge">SvelteKit + PocketBase</span>
+          <span class="sticky-badge">Cero puertos abiertos (Cloudflare Tunnel)</span>
+        </div>
+
+        <ul class="job-bullets">
+          <li><em>SEDA Asistencia</em> de principio a fin: el personal registra entrada y salida de cada visita escaneando el QR del paciente desde su teléfono; administración gestiona personal, pacientes y turnos, sigue las visitas en curso y exporta reportes.</li>
+          <li>PWA en SvelteKit/TypeScript sobre PocketBase (un solo proceso, SQLite) con reglas de negocio en el servidor y control de acceso estricto por roles.</li>
+          <li>Despliegue en Rocky Linux tras Cloudflare Tunnel sin puertos de entrada abiertos, con documentación técnica completa y registro de decisiones de arquitectura (ADRs).</li>
+        </ul>
+      </article>
+
+      <article class="job-card">
+        <div class="job-header">
+          <div>
+            <h3 class="job-company">Grupo Nekane Capilar</h3>
+            <div class="job-role">RESPONSABLE DE TI</div>
+          </div>
+          <div class="job-date-loc">
+            <div>Ene. 2026 – Presente</div>
+            <div>Aguascalientes, México</div>
+          </div>
+        </div>
+
+        <div class="sticky-metrics">
+          <span class="sticky-badge">54 despliegues en &lt;3 meses</span>
+          <span class="sticky-badge">Patrón strangler</span>
+          <span class="sticky-badge">C#/.NET + MariaDB v2.0.0</span>
+          <span class="sticky-badge">Forgejo en Podman</span>
+        </div>
+
+        <ul class="job-bullets">
+          <li>Responsable único de TI: servidores y equipos Linux y Windows, red, Git propio (Forgejo en Podman), respaldos, app de etiquetas e implementación de Zoho CRM.</li>
+          <li>Reescritura desde cero del sistema de escaneo y etiquetado de almacén (<em>Almacén</em>) en C#/.NET y MariaDB, módulo por módulo: reglas de negocio en procedimientos almacenados atómicos con pruebas en SQL y C#; v2.0.0 con actualización automática (Velopack).</li>
+          <li>Modernización de dos ERP legados en PHP (<em>Nekane</em> y <em>Envases</em>) con patrón strangler y módulos verticales sobre el esquema existente: 54 despliegues a producción en Nekane en menos de tres meses.</li>
+          <li>Estrategia de respaldos con <code>restic</code> y Backrest hacia un NAS Synology (SFTP/SMB), con volcado de bases de datos, retención escalonada y alertas por Telegram.</li>
+          <li>Endurecimiento de los ERP (bcrypt, secretos fuera del código, sesiones), atención de incidentes de seguridad y plan de reconstrucción del servidor con Rocky Linux 10.</li>
+        </ul>
+      </article>
+
+      <article class="job-card">
+        <div class="job-header">
+          <div>
+            <h3 class="job-company">Business Parts</h3>
+            <div class="job-role">JEFE DE SISTEMAS Y DESARROLLO DE SOFTWARE</div>
+          </div>
+          <div class="job-date-loc">
+            <div>Jul. 2014 – Dic. 2018 y Jul. 2019 – Ene. 2026</div>
+            <div>Aguascalientes, México</div>
+          </div>
+        </div>
+
+        <div class="sticky-metrics">
+          <span class="sticky-badge">80+ soluciones en C#/.NET</span>
+          <span class="sticky-badge">Catálogo WPF de 130,000+ piezas</span>
+          <span class="sticky-badge">20+ procesos ERP automatizados</span>
+          <span class="sticky-badge">30 sistemas documentados</span>
+        </div>
+
+        <ul class="job-bullets">
+          <li>Más de 80 soluciones a medida en C# y .NET: generadores de informes, reporteadores, aplicaciones de escritorio, web y móviles; supervisión de la compra o el desarrollo de software y de su implementación en la empresa.</li>
+          <li><em>Lemniscata</em>, plataforma de cotizaciones: API REST en ASP.NET Core 8 (JWT, EF Core) con su propia base SQL Server y acceso de solo lectura al ERP Aspel SAE. Le precedieron un sistema en ASP.NET Web Forms y cargadores masivos de Excel a SQL Server.</li>
+          <li>Catálogo en WPF con más de 130,000 refacciones industriales, con búsqueda instantánea, edición, detección de duplicados y referencias cruzadas con el inventario del ERP SAE, las cotizaciones de Lemniscata y manuales de fabricantes.</li>
+          <li>Aplicación web de solicitudes de compra y órdenes de reparación con ASP.NET Core Razor Pages, ADO.NET, exportación a Excel y notificaciones por correo, además de apps móviles en Xamarin integradas mediante .NET Web APIs.</li>
+          <li>Automatización de más de 20 procesos programados sobre la suite Aspel (SAE, COI, NOI y BANCO) con SQL Server y Firebird: reportes ejecutivos en Excel (facturación, cuentas por pagar, tablero financiero, pronóstico de liquidez a 10 semanas) y actualizaciones por lotes de precios y stock.</li>
+          <li>Utilerías más recientes en Go y .NET 8 (redimensionado de fotos web, sincronización por FTP, CSV de inventario, librería de alertas por correo) y documentación de 30 sistemas en producción con diagramas de arquitectura y manuales de operación.</li>
+        </ul>
+      </article>
+
+      <article class="job-card">
+        <div class="job-header">
+          <div>
+            <h3 class="job-company">AJR Consultores</h3>
+            <div class="job-role">PROGRAMADOR</div>
+          </div>
+          <div class="job-date-loc">
+            <div>Feb. 2019 – Jun. 2019</div>
+            <div>CDMX, México</div>
+          </div>
+        </div>
+
+        <div class="sticky-metrics">
+          <span class="sticky-badge">40,000+ registros: 90 min → 30 s</span>
+          <span class="sticky-badge">Optimización SQL</span>
+        </div>
+
+        <ul class="job-bullets">
+          <li>Desarrollo de <em>SICOMEX</em>, aplicación web empresarial con ASP.NET Web Forms y Visual Basic .NET.</li>
+          <li>Reescritura de un procedimiento SQL crítico: la carga de más de 40,000 registros pasó de 90 minutos a 30 segundos.</li>
+          <li>Instalación, configuración y soporte técnico en sitio con clientes.</li>
+        </ul>
+      </article>
+
+      <article class="job-card">
+        <div class="job-header">
+          <div>
+            <h3 class="job-company">Experiencia anterior — MIGESA y Centro de Maestros (SEP)</h3>
+            <div class="job-role">SOPORTE TÉCNICO · INFORMÁTICA Y LABORATORIOS DE CÓMPUTO</div>
+          </div>
+          <div class="job-date-loc">
+            <div>2009 – 2014</div>
+            <div>CDMX, México</div>
+          </div>
+        </div>
+
+        <div class="sticky-metrics">
+          <span class="sticky-badge">Laboratorios de cómputo y apoyo docente</span>
+          <span class="sticky-badge">Operación de sistemas y redes</span>
+        </div>
+
+        <ul class="job-bullets">
+          <li>Administración de laboratorios de cómputo, equipos de capacitación docente, redes locales y soporte técnico de primer nivel en entornos institucionales.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECCIÓN 03 // HABILIDADES Y EDUCACIÓN
+       ========================================================= -->
+  <section class="section" id="skills">
+    <div class="section-head">
+      <h2>03. Habilidades</h2>
+      <span>Lenguajes · Frameworks · Bases de datos · Infraestructura · Educación · CV: <a href="https://github.com/MawCeron/cv/raw/main/cv_es.pdf">ES ↓</a> / <a href="https://github.com/MawCeron/cv/raw/main/cv_en.pdf">EN ↓</a></span>
+    </div>
+
+    <div class="matrix-grid">
+      <div class="skill-box">
+        <h3>Programación</h3>
+        <div class="tag-list">
+          <span class="tech-tag">C#</span>
+          <span class="tech-tag">PHP</span>
+          <span class="tech-tag">TypeScript</span>
+          <span class="tech-tag">Go</span>
+          <span class="tech-tag">Rust</span>
+          <span class="tech-tag">Python</span>
+          <span class="tech-tag">Java</span>
+          <span class="tech-tag">SQL</span>
+        </div>
+      </div>
+
+      <div class="skill-box">
+        <h3>Frameworks e interfaz</h3>
+        <div class="tag-list">
+          <span class="tech-tag">.NET</span>
+          <span class="tech-tag">WPF</span>
+          <span class="tech-tag">ASP.NET</span>
+          <span class="tech-tag">Xamarin</span>
+          <span class="tech-tag">EF Core</span>
+          <span class="tech-tag">SvelteKit</span>
+          <span class="tech-tag">GTK 4</span>
+        </div>
+      </div>
+
+      <div class="skill-box">
+        <h3>Bases de datos</h3>
+        <div class="tag-list">
+          <span class="tech-tag">SQL Server</span>
+          <span class="tech-tag">MySQL</span>
+          <span class="tech-tag">MariaDB</span>
+          <span class="tech-tag">Firebird</span>
+          <span class="tech-tag">SQLite</span>
+          <span class="tech-tag">PocketBase</span>
+        </div>
+      </div>
+
+      <div class="skill-box">
+        <h3>Infraestructura y herramientas</h3>
+        <div class="tag-list">
+          <span class="tech-tag">Rocky Linux</span>
+          <span class="tech-tag">Fedora</span>
+          <span class="tech-tag">Windows Server</span>
+          <span class="tech-tag">Podman</span>
+          <span class="tech-tag">Docker</span>
+          <span class="tech-tag">Forgejo</span>
+          <span class="tech-tag">GitHub Actions</span>
+          <span class="tech-tag">restic</span>
+          <span class="tech-tag">Synology</span>
+          <span class="tech-tag">Cloudflare Tunnel</span>
+        </div>
+      </div>
+
+      <div class="skill-box">
+        <h3>Arquitectura y prácticas</h3>
+        <div class="tag-list">
+          <span class="tech-tag">Patrón strangler</span>
+          <span class="tech-tag">POO</span>
+          <span class="tech-tag">MVVM</span>
+          <span class="tech-tag">SOLID</span>
+          <span class="tech-tag">Pruebas unitarias</span>
+          <span class="tech-tag">ADRs</span>
+        </div>
+      </div>
+
+      <div class="skill-box">
+        <h3>Idiomas</h3>
+        <div class="tag-list">
+          <span class="tech-tag">Español (nativo)</span>
+          <a class="tech-tag" href="https://www.efset.org/cert/13cQEA" target="_blank" rel="noreferrer" style="border-color: var(--teal); color: var(--teal); text-decoration: none; font-weight: 600;">Inglés (EF SET: C2 Proficient ↗)</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="edu-grid">
+      <div class="edu-card">
+        <h4>Ingeniería en Sistemas de Software</h4>
+        <div class="edu-meta">UNITEC (Universidad Tecnológica de México) · León, Guanajuato · May. 2021 – Ago. 2023</div>
+        <p class="edu-note">Revalidación de estudios realizados en el Instituto Tecnológico de Iztapalapa.</p>
+      </div>
+
+      <div class="edu-card">
+        <h4>Ingeniería en Sistemas Computacionales (trunca)</h4>
+        <div class="edu-meta">Instituto Tecnológico de Iztapalapa (ITIZ) · CDMX · Ene. 2010 – Dic. 2013</div>
+        <p class="edu-note">Se cursaron 6 de 9 semestres.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- =========================================================
+     PIE DE PÁGINA
+     ========================================================= -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span>© 2026 Maw Cerón · Aguascalientes, México</span>
+    <div class="footer-links">
+      <a href="https://github.com/MawCeron" target="_blank" rel="noreferrer">github.com/MawCeron ↗</a>
+      <a href="https://www.efset.org/cert/13cQEA" target="_blank" rel="noreferrer">Certificado EF SET C2 ↗</a>
+      <a href="https://github.com/MawCeron/cv/raw/main/cv_es.pdf">CV (ES) ↓</a>
+      <a href="https://github.com/MawCeron/cv/raw/main/cv_en.pdf">CV (EN) ↓</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/site.js"></script>
+</body>
+</html>
