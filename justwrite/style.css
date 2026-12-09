@@ -56,10 +56,10 @@ h1, h2, h3, p, pre { margin: 0; font-size: inherit; font-weight: inherit; }
 
 .top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 2ch; color: var(--muted); }
 .top a { color: var(--muted); }
-.top a:hover { color: var(--accent); }
+.top a:hover { color: var(--accent); text-decoration: none; }
 .top nav { display: flex; flex-wrap: wrap; gap: 0 2ch; }
 .lang { font: inherit; padding: 0; border: 0; background: none; color: var(--muted); cursor: pointer; }
-.lang::before { content: "["; } .lang::after { content: "]"; }
+.lang::before, .back::before { content: "["; } .lang::after, .back::after { content: "]"; }
 .lang:hover { color: var(--accent); }
 
 h1 { font-size: 26px; line-height: 1.25; font-weight: 700; color: var(--accent); }
