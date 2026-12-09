@@ -1489,3 +1489,40 @@ a {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+/* =========================================================
+   PIXEL ICONS (hero pills, contact button)
+   Colours follow the theme; the outline lightens in dark mode
+   only where it draws lines (branch, check) rather than edges.
+   ========================================================= */
+:root {
+  --px-o: #1B1B1B;
+  --px-ad: #9A4F05;
+  --px-hl: #FFF8EE;
+  --px-sh: #8A8A8A;
+  --px-lt: #C8C8C8;
+}
+
+:root[data-theme="dark"] {
+  --px-o: #0E0E0E;
+  --px-ad: #C26A12;
+}
+
+:root[data-theme="dark"] .px-branch,
+:root[data-theme="dark"] .px-check {
+  --px-o: var(--ink);
+}
+
+.px-icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.px-icon .o { fill: var(--px-o); }
+.px-icon .a { fill: var(--accent); }
+.px-icon .ad { fill: var(--px-ad); }
+.px-icon .t { fill: var(--teal); }
+.px-icon .hl { fill: var(--px-hl); }
+.px-icon .sh { fill: var(--px-sh); }
+.px-icon .lt { fill: var(--px-lt); }
