@@ -184,7 +184,7 @@ button { font: inherit; color: inherit; }
 .pill-btn.suggested:hover { background: var(--accent); }
 .actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .warning-bubble { background: var(--warning-bg) !important; color: var(--warning-fg); border-left: 4px solid var(--warning-border); }
-.warning-bubble b { display: block; }
+.warning-bubble > b { display: block; }
 .roadmap { display: grid; gap: 6px; margin-top: 6px; }
 .milestone { display: flex; gap: 10px; align-items: flex-start; padding: 8px 10px; border-radius: 8px; background: var(--code-bg); }
 .milestone .ver { font-weight: 800; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--accent-deep); color: #fff; flex: none; }
