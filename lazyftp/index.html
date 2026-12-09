@@ -120,16 +120,16 @@
       --selection-fg: var(--background);
     }
 
-    /* The app's identity: two pills, as lazyftp draws them in its footer */
-    .pill {
-      display: inline-block;
-      padding: 0 1ch;
-      font-weight: 700;
-      color: var(--emphasis);
-    }
-    .pill-accent { background-color: var(--accent); }
-    .pill-muted { background-color: var(--muted); }
-    .pill-success { background-color: var(--success); }
+    /* Brand wordmark: "lazy" in white, "ftp" in teal. On light
+       backgrounds white would vanish, so "lazy" takes the text color there
+       and "ftp" a deeper teal. */
+    :root, [data-theme] { --brand-lazy: #FFFFFF; --brand-ftp: #5DCAA5; }
+    @media (prefers-color-scheme: light) { :root, [data-theme="default"] { --brand-lazy: var(--emphasis); --brand-ftp: #0F6E56; } }
+    [data-theme="catppuccin-latte"] { --brand-lazy: var(--emphasis); --brand-ftp: #0F6E56; }
+    .wordmark { font-weight: 800; white-space: nowrap; }
+    .wm-lazy { color: var(--brand-lazy); }
+    .wm-ftp { color: var(--brand-ftp); }
+    .wm-ver { color: var(--text-muted); font-weight: 600; font-size: 0.8em; margin-left: 0.6ch; }
 
     body {
       background-color: var(--bg-base);
@@ -231,7 +231,7 @@
         <span style="background-color: var(--bg-surface0); color: var(--accent-blue);" class="hidden sm:inline-block px-2 py-0.5 font-semibold rounded-xs">FTPS</span>
         <span style="background-color: var(--bg-surface0); color: var(--accent-yellow);" class="hidden sm:inline-block px-2 py-0.5 font-semibold rounded-xs">FTP</span>
         <a href="https://github.com/MawCeron/lazyftp" target="_blank" rel="noopener noreferrer" class="ml-1 text-sm whitespace-nowrap hover:opacity-90" aria-label="lazyftp en GitHub">
-          <span class="pill pill-accent">lazyftp</span><span class="pill pill-muted" data-version>0.4.4</span>
+          <span class="wordmark"><span class="wm-lazy">lazy</span><span class="wm-ftp">ftp</span></span><span class="wm-ver" data-version>0.4.4</span>
         </a>
         <span style="color: var(--text-muted);" class="hidden md:inline">· Go · Bubble Tea · Lip Gloss</span>
       </div>
@@ -276,19 +276,19 @@
     <!-- 2. BLOQUE HERO EN PANEL LIPGLOSS + ANATOMÍA ESTÁTICA DE LOS 4 PANELES -->
     <!-- ===================================================================== -->
     <section class="lipgloss-box lipgloss-box-active p-5 sm:p-7 pt-7">
-      <span class="lipgloss-title">lazyftp</span>
+      <span class="lipgloss-title"><span class="wordmark"><span class="wm-lazy">lazy</span><span class="wm-ftp">ftp</span></span></span>
       <span class="lipgloss-title-right">Linux · macOS · Windows · 80×24+</span>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         
         <!-- Columna izquierda: Wordmark dual-color (lazy en blanco, ftp en teal), propuesta de valor e instalación -->
         <div class="lg:col-span-5 space-y-4">
-          <div class="select-none text-2xl sm:text-3xl leading-snug" aria-hidden="true">
-            <span class="pill pill-accent">lazyftp</span><span class="pill pill-muted" data-version>0.4.4</span>
+          <div class="select-none text-4xl sm:text-5xl leading-none tracking-tight" aria-hidden="true">
+            <span class="wordmark"><span class="wm-lazy">lazy</span><span class="wm-ftp">ftp</span></span><span class="wm-ver" data-version>0.4.4</span>
           </div>
 
           <h1 class="text-base sm:text-lg font-bold leading-snug">
-            <span class="mr-1 font-extrabold" style="color: var(--accent-primary);">lazyftp</span> <span data-i18n="hero_headline">es un cliente TUI simple e impulsado por teclado para FTP, FTPS y SFTP, inspirado en <a href="https://github.com/jesseduffield/lazygit" target="_blank" rel="noopener noreferrer" style="color: var(--accent-blue);" class="underline">lazygit</a>.</span>
+            <span class="mr-1"><span class="wordmark"><span class="wm-lazy">lazy</span><span class="wm-ftp">ftp</span></span></span> <span data-i18n="hero_headline">es un cliente TUI simple e impulsado por teclado para FTP, FTPS y SFTP, inspirado en <a href="https://github.com/jesseduffield/lazygit" target="_blank" rel="noopener noreferrer" style="color: var(--accent-blue);" class="underline">lazygit</a>.</span>
           </h1>
 
           <p style="color: var(--text-sub);" class="font-sans text-sm leading-relaxed" data-i18n="hero_desc">
@@ -347,20 +347,6 @@
           </p>
         </div>
       </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- 3. GRABACIÓN REAL (VHS)                                               -->
-    <!-- ===================================================================== -->
-    <section id="demo" class="lipgloss-box p-3 sm:p-4 pt-6">
-      <span class="lipgloss-title" data-i18n="demo_panel_title">En acción</span>
-      <span class="lipgloss-title-right">assets/demo.tape · VHS</span>
-      <video class="w-full h-auto rounded-md" width="1400" height="900" autoplay muted loop playsinline preload="metadata" poster="demo-poster.webp" aria-describedby="demo-caption">
-        <source src="demo.mp4" type="video/mp4">
-      </video>
-      <p id="demo-caption" style="color: var(--text-muted);" class="font-sans text-xs mt-2.5 text-center" data-i18n="demo_caption">
-        Grabación real: lazyftp se conecta por SFTP, sube un archivo local y descarga uno remoto, y los dos paneles se actualizan al momento.
-      </p>
     </section>
 
     <!-- ===================================================================== -->
@@ -689,7 +675,7 @@ theme = <span style="color: var(--accent-green);">"catppuccin-mocha"</span> <spa
   <footer style="background-color: var(--bg-crust); border-color: var(--border-dim);" class="border-t text-[11px] py-2 px-3 sm:px-5">
     <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
       <div class="flex flex-wrap items-center gap-2">
-        <span class="whitespace-nowrap"><span class="pill pill-accent">lazyftp</span><span class="pill pill-muted" data-version>0.4.4</span></span>
+        <span class="wordmark"><span class="wm-lazy">lazy</span><span class="wm-ftp">ftp</span></span><span class="wm-ver" data-version>0.4.4</span>
         <span style="color: var(--text-sub);" data-i18n="footer_hints">
           <strong style="color: var(--text-main);">Ctrl+L</strong> conectar · <strong style="color: var(--text-main);">U/D</strong> transferir lote · <strong style="color: var(--text-main);">/</strong> filtrar · <strong style="color: var(--text-main);">:</strong> saltar ruta · <strong style="color: var(--text-main);">?</strong> ayuda
         </span>
@@ -722,8 +708,6 @@ theme = <span style="color: var(--accent-green);">"catppuccin-mocha"</span> <spa
         jump_themes: '→ Temas TOML',
         preview_caption: 'Captura real con el tema elegido · Cambia el tema arriba: default, catppuccin-mocha, catppuccin-latte y borland.',
         shot_alt: 'lazyftp conectado por SFTP tras subir config.toml y descargar backup.dat: paneles Local y Remote arriba, Processes y Log abajo',
-        demo_panel_title: 'En acción',
-        demo_caption: 'Grabación real: lazyftp se conecta por SFTP, sube un archivo local y descarga uno remoto, y los dos paneles se actualizan al momento.',
         themes_hint: '# sin "theme", lazyftp usa sus colores por defecto',
         sec_panel_title: 'Protocolos y Seguridad',
         proto_sftp: 'Soporte para <code class="font-mono">ssh-agent</code>, archivos de llave privada (<code class="font-mono">-i</code>), verificación de <em>host keys</em> y reconexión automática si el servidor cierra la sesión.',
@@ -820,8 +804,6 @@ theme = <span style="color: var(--accent-green);">"catppuccin-mocha"</span> <spa
         jump_themes: '→ TOML Themes',
         preview_caption: 'A real screenshot in the chosen theme · Switch the theme above: default, catppuccin-mocha, catppuccin-latte and borland.',
         shot_alt: 'lazyftp connected over SFTP after uploading config.toml and downloading backup.dat: Local and Remote panels on top, Processes and Log below',
-        demo_panel_title: 'In action',
-        demo_caption: 'A real recording: lazyftp connects over SFTP, uploads a local file and downloads a remote one, and both panels refresh at once.',
         themes_hint: '# without "theme", lazyftp uses its default colors',
         sec_panel_title: 'Protocols & Security',
         proto_sftp: 'Supports <code class="font-mono">ssh-agent</code>, private key files (<code class="font-mono">-i</code>), verified host keys, and automatic session reopening if the server drops it.',
@@ -1176,9 +1158,26 @@ theme = <span style="color: var(--accent-green);">"catppuccin-mocha"</span> <spa
       applyResolvedDownloadLinks();
       renderKeybindings();
       renderRoadmap();
+      brandName();
     });
 
     document.getElementById('key-search').addEventListener('input', renderKeybindings);
+
+    // The name in running text gets the wordmark colors too; commands, paths and links keep theirs.
+    function brandName(root = document.body) {
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+        acceptNode: n => /\blazyftp\b/.test(n.nodeValue) && !n.parentElement.closest('code, pre, kbd, a, script, style, .wordmark, .lipgloss-title-right, [data-version]')
+          ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT
+      });
+      const nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(node => {
+        const span = document.createElement('span');
+        span.innerHTML = node.nodeValue.replace(/&/g, '&amp;').replace(/</g, '&lt;')
+          .replace(/(^|[^\w/.-])lazyftp(?![\w/.-])/g, '$1<span class="wordmark" style="font-weight:inherit"><span class="wm-lazy">lazy</span><span class="wm-ftp">ftp</span></span>');
+        node.replaceWith(...span.childNodes);
+      });
+    }
 
     // Notificación visual al iniciar descarga directa de un paquete/binario
     document.querySelectorAll('a[download]').forEach(link => {
@@ -1198,6 +1197,7 @@ theme = <span style="color: var(--accent-green);">"catppuccin-mocha"</span> <spa
       renderRoadmap();
       applyResolvedDownloadLinks();
       resolveLatestReleaseAssets();
+      brandName();
     });
   </script>
 </body>
