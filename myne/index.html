@@ -13,6 +13,8 @@
 
   <!-- Estilos: Tailwind compilado a partir de la configuración original (sin CDN) -->
   <link rel="stylesheet" href="myne.css">
+  <!-- Idioma: ?lang=, el elegido antes o el del navegador -->
+  <script>!function(){var l=new URLSearchParams(location.search).get("lang"),s;try{l?localStorage.setItem("myne-lang",l):s=localStorage.getItem("myne-lang")}catch(e){}l=l||s||navigator.language;document.documentElement.lang=/^es/i.test(l)?"es":"en"}()</script>
   <!-- Papel por defecto; Carbón solo si se eligió antes en este navegador -->
   <script>try{if(localStorage.getItem("myne-theme")==="carbon")document.documentElement.classList.add("dark")}catch(e){}</script>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -646,7 +648,7 @@ cargo run --release</pre>
       }
     };
 
-    let currentLang = 'es';
+    let currentLang = document.documentElement.lang === 'en' ? 'en' : 'es';
     let isDark = document.documentElement.classList.contains('dark');
 
     // -----------------------------------------------------------------------
@@ -710,7 +712,10 @@ cargo run --release</pre>
 
     langToggle.addEventListener('click', () => {
       applyLanguage(currentLang === 'es' ? 'en' : 'es');
+      try { localStorage.setItem('myne-lang', currentLang); } catch (e) {}
     });
+    if (currentLang === 'en') applyLanguage('en');
+    if (/[?&]lang=/.test(location.search)) history.replaceState(null, '', location.pathname + location.hash);
 
     // -----------------------------------------------------------------------
     // 5. Selector de Distribución e Instalación + Copiar al Portapapeles

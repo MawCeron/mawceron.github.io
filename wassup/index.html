@@ -6,6 +6,7 @@
   <title>Wassup — WhatsApp nativo y ligero para GNOME</title>
   <meta name="description" content="Un cliente no oficial y nativo de WhatsApp para GNOME. Sin vista web: unos 73 MB de RAM entre el daemon en Go y la interfaz en Rust con GTK 4 y libadwaita." />
   <link rel="canonical" href="https://mawceron.dev/wassup/">
+  <script>!function(){var l=new URLSearchParams(location.search).get("lang"),s;try{l?localStorage.setItem("wassup-lang",l):s=localStorage.getItem("wassup-lang")}catch(e){}l=l||s||navigator.language;document.documentElement.lang=/^es/i.test(l)?"es":"en"}()</script>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#2e2e32" media="(prefers-color-scheme: dark)">
@@ -62,7 +63,7 @@
         <input id="user-input" class="compose-input" type="text" placeholder="Pregúntale algo a Wassup…" />
         <button type="submit" class="send-btn" aria-label="Enviar" data-icon="send"></button>
       </form>
-      <p class="fineprint" data-i18n="fineprint">Wassup no está afiliado con Meta ni con WhatsApp · GPL-3.0-or-later · <a href="https://mawceron.dev">mawceron.dev</a></p>
+      <p class="fineprint" data-i18n="fineprint">Wassup no está afiliado con Meta ni con WhatsApp · GPL-3.0-or-later · <a href="../es/">mawceron.dev</a></p>
     </div>
   </footer>
 
@@ -94,7 +95,7 @@
         input_placeholder: 'Pregúntale algo a Wassup…',
         typing_label: 'escribiendo…',
         today_pill: 'Hoy',
-        fineprint: 'Wassup no está afiliado con Meta ni con WhatsApp · GPL-3.0-or-later · <a href="https://mawceron.dev">mawceron.dev</a>',
+        fineprint: 'Wassup no está afiliado con Meta ni con WhatsApp · GPL-3.0-or-later · <a href="../es/">mawceron.dev</a>',
         copy_cmd: 'Copiar',
         copied_toast: 'Comando copiado',
         download_rpm: 'Descargar el RPM',
@@ -167,7 +168,7 @@
         input_placeholder: 'Ask Wassup something…',
         typing_label: 'typing…',
         today_pill: 'Today',
-        fineprint: 'Wassup is not affiliated with Meta or WhatsApp · GPL-3.0-or-later · <a href="https://mawceron.dev">mawceron.dev</a>',
+        fineprint: 'Wassup is not affiliated with Meta or WhatsApp · GPL-3.0-or-later · <a href="../">mawceron.dev</a>',
         copy_cmd: 'Copy',
         copied_toast: 'Command copied',
         download_rpm: 'Download the RPM',
@@ -235,7 +236,7 @@
       }
     };
 
-    let lang = 'es';
+    let lang = document.documentElement.lang === 'en' ? 'en' : 'es';
     const messages = document.getElementById('messages');
     const chat = document.getElementById('chat');
     const chips = document.getElementById('chips');
@@ -468,7 +469,10 @@
       document.querySelectorAll('[data-i18n]').forEach(el => { if (t(el.dataset.i18n)) el.innerHTML = t(el.dataset.i18n); });
       start();
     }
-    document.getElementById('lang-btn').addEventListener('click', () => applyLanguage(lang === 'es' ? 'en' : 'es'));
+    document.getElementById('lang-btn').addEventListener('click', () => {
+      applyLanguage(lang === 'es' ? 'en' : 'es');
+      try { localStorage.setItem('wassup-lang', lang); } catch (e) {}
+    });
 
     function applyTheme(dark) {
       document.documentElement.classList.toggle('dark', dark);
@@ -478,7 +482,8 @@
     document.getElementById('theme-btn').addEventListener('click', () => applyTheme(!document.documentElement.classList.contains('dark')));
 
     applyTheme(document.documentElement.classList.contains('dark'));
-    start();
+    if (lang === 'en') applyLanguage('en'); else start();
+    if (/[?&]lang=/.test(location.search)) history.replaceState(null, '', location.pathname + location.hash);
   </script>
 </body>
 </html>

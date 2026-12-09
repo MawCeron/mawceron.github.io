@@ -13,6 +13,7 @@
 
   <link rel="stylesheet" href="lazyftp.css">
   <link rel="canonical" href="https://mawceron.dev/lazyftp/">
+  <script>!function(){var l=new URLSearchParams(location.search).get("lang"),s;try{l?localStorage.setItem("lazyftp-lang",l):s=localStorage.getItem("lazyftp-lang")}catch(e){}l=l||s||navigator.language;document.documentElement.lang=/^es/i.test(l)?"es":"en"}()</script>
   <meta name="theme-color" content="#1E1E1E">
 
   <style>
@@ -682,7 +683,7 @@ theme = <span style="color: var(--accent-green);">"catppuccin-mocha"</span> <spa
       </div>
 
       <div class="flex items-center gap-3" style="color: var(--text-muted);">
-        <a href="https://mawceron.dev" target="_blank" rel="noopener noreferrer" class="hover:underline">mawceron.dev</a>
+        <a href="../es/" class="back-home hover:underline">mawceron.dev</a>
         <span>·</span>
         <a href="https://github.com/MawCeron/lazyftp" target="_blank" rel="noopener noreferrer" class="hover:underline">MawCeron/lazyftp</a>
       </div>
@@ -888,7 +889,7 @@ theme = <span style="color: var(--accent-green);">"catppuccin-mocha"</span> <spa
       }
     };
 
-    let currentLang = 'es';
+    let currentLang = document.documentElement.lang === 'en' ? 'en' : 'es';
     let currentTheme = 'default';
     let currentCtx = 'all';
     let latestVersion = 'v0.4.4';
@@ -1139,8 +1140,14 @@ theme = <span style="color: var(--accent-green);">"catppuccin-mocha"</span> <spa
     }
 
     document.getElementById('lang-toggle').addEventListener('click', () => {
-      currentLang = currentLang === 'es' ? 'en' : 'es';
+      applyLanguage(currentLang === 'es' ? 'en' : 'es');
+      try { localStorage.setItem('lazyftp-lang', currentLang); } catch (e) {}
+    });
+
+    function applyLanguage(lang) {
+      currentLang = lang;
       document.documentElement.lang = currentLang;
+      document.querySelectorAll('.back-home').forEach(a => { a.href = currentLang === 'es' ? '../es/' : '../'; });
       document.getElementById('lang-label').textContent = currentLang.toUpperCase();
       document.getElementById('key-search').placeholder = i18n[currentLang].search_placeholder;
 
@@ -1159,7 +1166,7 @@ theme = <span style="color: var(--accent-green);">"catppuccin-mocha"</span> <spa
       renderKeybindings();
       renderRoadmap();
       brandName();
-    });
+    }
 
     document.getElementById('key-search').addEventListener('input', renderKeybindings);
 
@@ -1198,6 +1205,8 @@ theme = <span style="color: var(--accent-green);">"catppuccin-mocha"</span> <spa
       applyResolvedDownloadLinks();
       resolveLatestReleaseAssets();
       brandName();
+      if (currentLang === 'en') applyLanguage('en');
+      if (/[?&]lang=/.test(location.search)) history.replaceState(null, '', location.pathname + location.hash);
     });
   </script>
 </body>
