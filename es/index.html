@@ -450,15 +450,21 @@
           <span class="sticky-badge">Cero puertos abiertos (Cloudflare Tunnel)</span>
         </div>
 
-        <ul class="job-bullets">
-          <li><em>SEDA Asistencia</em> de principio a fin: el personal registra entrada y salida de cada visita escaneando el QR del paciente desde su teléfono; administración gestiona personal, pacientes y turnos, sigue las visitas en curso y exporta reportes.</li>
-          <li>PWA en SvelteKit/TypeScript sobre PocketBase (un solo proceso, SQLite) con reglas de negocio en el servidor y control de acceso estricto por roles.</li>
-          <li>Despliegue en Rocky Linux tras Cloudflare Tunnel sin puertos de entrada abiertos, con documentación técnica completa y registro de decisiones de arquitectura (ADRs).</li>
-        </ul>
+        <button type="button" class="notes-toggle job-toggle" aria-expanded="false">
+          <span>Responsabilidades y logros <span class="job-count">(3)</span></span>
+          <span class="chevron" aria-hidden="true">▼</span>
+        </button>
+        <div class="notes-drawer job-drawer">
+          <ul class="job-bullets">
+            <li><em>SEDA Asistencia</em> de principio a fin: el personal registra entrada y salida de cada visita escaneando el QR del paciente desde su teléfono; administración gestiona personal, pacientes y turnos, sigue las visitas en curso y exporta reportes.</li>
+            <li>PWA en SvelteKit/TypeScript sobre PocketBase (un solo proceso, SQLite) con reglas de negocio en el servidor y control de acceso estricto por roles.</li>
+            <li>Despliegue en Rocky Linux tras Cloudflare Tunnel sin puertos de entrada abiertos, con documentación técnica completa y registro de decisiones de arquitectura (ADRs).</li>
+          </ul>
 
-        <figure class="job-shot">
-          <img src="../assets/shots/seda.webp" alt="SEDA Asistencia: planificador de turnos para administración y la vista móvil de enfermería con el botón para escanear QR" width="1280" height="720" loading="lazy">
-        </figure>
+          <figure class="job-shot">
+            <img src="../assets/shots/seda.webp" alt="SEDA Asistencia: planificador de turnos para administración y la vista móvil de enfermería con el botón para escanear QR" width="1280" height="720" loading="lazy">
+          </figure>
+        </div>
       </article>
 
       <article class="job-card">
@@ -480,13 +486,19 @@
           <span class="sticky-badge">Forgejo en Podman</span>
         </div>
 
-        <ul class="job-bullets">
-          <li>Responsable único de TI: servidores y equipos Linux y Windows, red, Git propio (Forgejo en Podman), respaldos, app de etiquetas e implementación de Zoho CRM.</li>
-          <li>Reescritura desde cero del sistema de escaneo y etiquetado de almacén (<em>Almacén</em>) en C#/.NET y MariaDB, módulo por módulo: reglas de negocio en procedimientos almacenados atómicos con pruebas en SQL y C#; v2.0.0 con actualización automática (Velopack).</li>
-          <li>Modernización de dos ERP legados en PHP (<em>Nekane</em> y <em>Envases</em>) con patrón strangler y módulos verticales sobre el esquema existente: 54 despliegues a producción en Nekane en menos de tres meses.</li>
-          <li>Estrategia de respaldos con <code>restic</code> y Backrest hacia un NAS Synology (SFTP/SMB), con volcado de bases de datos, retención escalonada y alertas por Telegram.</li>
-          <li>Endurecimiento de los ERP (bcrypt, secretos fuera del código, sesiones), atención de incidentes de seguridad y plan de reconstrucción del servidor con Rocky Linux 10.</li>
-        </ul>
+        <button type="button" class="notes-toggle job-toggle" aria-expanded="false">
+          <span>Responsabilidades y logros <span class="job-count">(5)</span></span>
+          <span class="chevron" aria-hidden="true">▼</span>
+        </button>
+        <div class="notes-drawer job-drawer">
+          <ul class="job-bullets">
+            <li>Responsable único de TI: servidores y equipos Linux y Windows, red, Git propio (Forgejo en Podman), respaldos, app de etiquetas e implementación de Zoho CRM.</li>
+            <li>Reescritura desde cero del sistema de escaneo y etiquetado de almacén (<em>Almacén</em>) en C#/.NET y MariaDB, módulo por módulo: reglas de negocio en procedimientos almacenados atómicos con pruebas en SQL y C#; v2.0.0 con actualización automática (Velopack).</li>
+            <li>Modernización de dos ERP legados en PHP (<em>Nekane</em> y <em>Envases</em>) con patrón strangler y módulos verticales sobre el esquema existente: 54 despliegues a producción en Nekane en menos de tres meses.</li>
+            <li>Estrategia de respaldos con <code>restic</code> y Backrest hacia un NAS Synology (SFTP/SMB), con volcado de bases de datos, retención escalonada y alertas por Telegram.</li>
+            <li>Endurecimiento de los ERP (bcrypt, secretos fuera del código, sesiones), atención de incidentes de seguridad y plan de reconstrucción del servidor con Rocky Linux 10.</li>
+          </ul>
+        </div>
       </article>
 
       <article class="job-card">
@@ -508,14 +520,20 @@
           <span class="sticky-badge">30 sistemas documentados</span>
         </div>
 
-        <ul class="job-bullets">
-          <li>Más de 80 soluciones a medida en C# y .NET: generadores de informes, reporteadores, aplicaciones de escritorio, web y móviles; supervisión de la compra o el desarrollo de software y de su implementación en la empresa.</li>
-          <li><em>Lemniscata</em>, plataforma de cotizaciones: API REST en ASP.NET Core 8 (JWT, EF Core) con su propia base SQL Server y acceso de solo lectura al ERP Aspel SAE. Le precedieron un sistema en ASP.NET Web Forms y cargadores masivos de Excel a SQL Server.</li>
-          <li>Catálogo en WPF con más de 130,000 refacciones industriales, con búsqueda instantánea, edición, detección de duplicados y referencias cruzadas con el inventario del ERP SAE, las cotizaciones de Lemniscata y manuales de fabricantes.</li>
-          <li>Aplicación web de solicitudes de compra y órdenes de reparación con ASP.NET Core Razor Pages, ADO.NET, exportación a Excel y notificaciones por correo, además de apps móviles en Xamarin integradas mediante .NET Web APIs.</li>
-          <li>Automatización de más de 20 procesos programados sobre la suite Aspel (SAE, COI, NOI y BANCO) con SQL Server y Firebird: reportes ejecutivos en Excel (facturación, cuentas por pagar, tablero financiero, pronóstico de liquidez a 10 semanas) y actualizaciones por lotes de precios y stock.</li>
-          <li>Utilerías más recientes en Go y .NET 8 (redimensionado de fotos web, sincronización por FTP, CSV de inventario, librería de alertas por correo) y documentación de 30 sistemas en producción con diagramas de arquitectura y manuales de operación.</li>
-        </ul>
+        <button type="button" class="notes-toggle job-toggle" aria-expanded="false">
+          <span>Responsabilidades y logros <span class="job-count">(6)</span></span>
+          <span class="chevron" aria-hidden="true">▼</span>
+        </button>
+        <div class="notes-drawer job-drawer">
+          <ul class="job-bullets">
+            <li>Más de 80 soluciones a medida en C# y .NET: generadores de informes, reporteadores, aplicaciones de escritorio, web y móviles; supervisión de la compra o el desarrollo de software y de su implementación en la empresa.</li>
+            <li><em>Lemniscata</em>, plataforma de cotizaciones: API REST en ASP.NET Core 8 (JWT, EF Core) con su propia base SQL Server y acceso de solo lectura al ERP Aspel SAE. Le precedieron un sistema en ASP.NET Web Forms y cargadores masivos de Excel a SQL Server.</li>
+            <li>Catálogo en WPF con más de 130,000 refacciones industriales, con búsqueda instantánea, edición, detección de duplicados y referencias cruzadas con el inventario del ERP SAE, las cotizaciones de Lemniscata y manuales de fabricantes.</li>
+            <li>Aplicación web de solicitudes de compra y órdenes de reparación con ASP.NET Core Razor Pages, ADO.NET, exportación a Excel y notificaciones por correo, además de apps móviles en Xamarin integradas mediante .NET Web APIs.</li>
+            <li>Automatización de más de 20 procesos programados sobre la suite Aspel (SAE, COI, NOI y BANCO) con SQL Server y Firebird: reportes ejecutivos en Excel (facturación, cuentas por pagar, tablero financiero, pronóstico de liquidez a 10 semanas) y actualizaciones por lotes de precios y stock.</li>
+            <li>Utilerías más recientes en Go y .NET 8 (redimensionado de fotos web, sincronización por FTP, CSV de inventario, librería de alertas por correo) y documentación de 30 sistemas en producción con diagramas de arquitectura y manuales de operación.</li>
+          </ul>
+        </div>
       </article>
 
       <article class="job-card">
@@ -535,11 +553,17 @@
           <span class="sticky-badge">Optimización SQL</span>
         </div>
 
-        <ul class="job-bullets">
-          <li>Desarrollo de <em>SICOMEX</em>, aplicación web empresarial con ASP.NET Web Forms y Visual Basic .NET.</li>
-          <li>Reescritura de un procedimiento SQL crítico: la carga de más de 40,000 registros pasó de 90 minutos a 30 segundos.</li>
-          <li>Instalación, configuración y soporte técnico en sitio con clientes.</li>
-        </ul>
+        <button type="button" class="notes-toggle job-toggle" aria-expanded="false">
+          <span>Responsabilidades y logros <span class="job-count">(3)</span></span>
+          <span class="chevron" aria-hidden="true">▼</span>
+        </button>
+        <div class="notes-drawer job-drawer">
+          <ul class="job-bullets">
+            <li>Desarrollo de <em>SICOMEX</em>, aplicación web empresarial con ASP.NET Web Forms y Visual Basic .NET.</li>
+            <li>Reescritura de un procedimiento SQL crítico: la carga de más de 40,000 registros pasó de 90 minutos a 30 segundos.</li>
+            <li>Instalación, configuración y soporte técnico en sitio con clientes.</li>
+          </ul>
+        </div>
       </article>
 
       <article class="job-card">
@@ -559,9 +583,15 @@
           <span class="sticky-badge">Operación de sistemas y redes</span>
         </div>
 
-        <ul class="job-bullets">
-          <li>Administración de laboratorios de cómputo, equipos de capacitación docente, redes locales y soporte técnico de primer nivel en entornos institucionales.</li>
-        </ul>
+        <button type="button" class="notes-toggle job-toggle" aria-expanded="false">
+          <span>Responsabilidades y logros <span class="job-count">(1)</span></span>
+          <span class="chevron" aria-hidden="true">▼</span>
+        </button>
+        <div class="notes-drawer job-drawer">
+          <ul class="job-bullets">
+            <li>Administración de laboratorios de cómputo, equipos de capacitación docente, redes locales y soporte técnico de primer nivel en entornos institucionales.</li>
+          </ul>
+        </div>
       </article>
     </div>
   </section>

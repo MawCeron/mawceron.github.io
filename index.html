@@ -450,15 +450,21 @@
           <span class="sticky-badge">Zero Open Ports (Cloudflare Tunnel)</span>
         </div>
 
-        <ul class="job-bullets">
-          <li>Built <em>SEDA Asistencia</em> end to end: nurses clock in and out of home visits by scanning the patient's QR code on their phone; administrators manage staff, patients, and shifts, track live visits, and export reports.</li>
-          <li>Engineered as a SvelteKit/TypeScript PWA backed by PocketBase (single-process SQLite) with server-side business rules and strict role-based access control.</li>
-          <li>Deployed on Rocky Linux behind Cloudflare Tunnel with zero open inbound ports, accompanied by complete technical documentation and Architecture Decision Records (ADRs).</li>
-        </ul>
+        <button type="button" class="notes-toggle job-toggle" aria-expanded="false">
+          <span>Responsibilities &amp; achievements <span class="job-count">(3)</span></span>
+          <span class="chevron" aria-hidden="true">▼</span>
+        </button>
+        <div class="notes-drawer job-drawer">
+          <ul class="job-bullets">
+            <li>Built <em>SEDA Asistencia</em> end to end: nurses clock in and out of home visits by scanning the patient's QR code on their phone; administrators manage staff, patients, and shifts, track live visits, and export reports.</li>
+            <li>Engineered as a SvelteKit/TypeScript PWA backed by PocketBase (single-process SQLite) with server-side business rules and strict role-based access control.</li>
+            <li>Deployed on Rocky Linux behind Cloudflare Tunnel with zero open inbound ports, accompanied by complete technical documentation and Architecture Decision Records (ADRs).</li>
+          </ul>
 
-        <figure class="job-shot">
-          <img src="assets/shots/seda.webp" alt="SEDA Asistencia: shift planner for administrators and the nurse phone view with the QR scan button" width="1280" height="720" loading="lazy">
-        </figure>
+          <figure class="job-shot">
+            <img src="assets/shots/seda.webp" alt="SEDA Asistencia: shift planner for administrators and the nurse phone view with the QR scan button" width="1280" height="720" loading="lazy">
+          </figure>
+        </div>
       </article>
 
       <article class="job-card">
@@ -480,13 +486,19 @@
           <span class="sticky-badge">Forgejo on Podman</span>
         </div>
 
-        <ul class="job-bullets">
-          <li>Sole owner of IT: Linux and Windows servers and workstations, network, self-hosted Git (Forgejo on Podman), backups, label-printing app, and Zoho CRM rollout.</li>
-          <li>Rewrote the warehouse scanning and labelling system (<em>Almacén</em>) from scratch in C#/.NET with MariaDB, one module at a time—moving business rules into atomic stored procedures covered by SQL and C# tests, shipping v2.0.0 with Velopack auto-updates.</li>
-          <li>Modernizing two legacy PHP ERPs (<em>Nekane</em> and <em>Envases</em>) using the strangler pattern and vertical slices on the existing schema, achieving 54 production deploys on Nekane in under three months.</li>
-          <li>Designed the automated backup strategy using <code>restic</code> and Backrest to a Synology NAS over SFTP/SMB, complete with database dumps, tiered retention, and Telegram alerts.</li>
-          <li>Hardened the ERPs (bcrypt password hashing, secrets extracted out of source, session hardening), handled security incidents, and architected a clean server rebuild on Rocky Linux 10.</li>
-        </ul>
+        <button type="button" class="notes-toggle job-toggle" aria-expanded="false">
+          <span>Responsibilities &amp; achievements <span class="job-count">(5)</span></span>
+          <span class="chevron" aria-hidden="true">▼</span>
+        </button>
+        <div class="notes-drawer job-drawer">
+          <ul class="job-bullets">
+            <li>Sole owner of IT: Linux and Windows servers and workstations, network, self-hosted Git (Forgejo on Podman), backups, label-printing app, and Zoho CRM rollout.</li>
+            <li>Rewrote the warehouse scanning and labelling system (<em>Almacén</em>) from scratch in C#/.NET with MariaDB, one module at a time—moving business rules into atomic stored procedures covered by SQL and C# tests, shipping v2.0.0 with Velopack auto-updates.</li>
+            <li>Modernizing two legacy PHP ERPs (<em>Nekane</em> and <em>Envases</em>) using the strangler pattern and vertical slices on the existing schema, achieving 54 production deploys on Nekane in under three months.</li>
+            <li>Designed the automated backup strategy using <code>restic</code> and Backrest to a Synology NAS over SFTP/SMB, complete with database dumps, tiered retention, and Telegram alerts.</li>
+            <li>Hardened the ERPs (bcrypt password hashing, secrets extracted out of source, session hardening), handled security incidents, and architected a clean server rebuild on Rocky Linux 10.</li>
+          </ul>
+        </div>
       </article>
 
       <article class="job-card">
@@ -508,14 +520,20 @@
           <span class="sticky-badge">30 systems documented</span>
         </div>
 
-        <ul class="job-bullets">
-          <li>Led development and deployment of 80+ custom business solutions in C# and .NET: report generators, desktop, web, and mobile applications, while supervising software procurement and company-wide rollouts.</li>
-          <li>Built <em>Lemniscata</em>, a quotation platform powered by an ASP.NET Core 8 REST API (JWT, EF Core) with its own SQL Server database and read-only integration with the Aspel SAE ERP—succeeding an earlier ASP.NET Web Forms system and Excel-to-SQL bulk loaders.</li>
-          <li>Engineered a WPF catalog managing 130,000+ industrial spare parts with instant search, editing, duplicate detection, and cross-referencing across SAE ERP inventory, Lemniscata quotes, and manufacturer manuals.</li>
-          <li>Developed a purchase-request and repair-order web app using ASP.NET Core Razor Pages, ADO.NET, Excel export, and automated email notifications, plus Xamarin mobile apps integrated via .NET Web APIs.</li>
-          <li>Automated 20+ scheduled jobs across the Aspel suite (SAE, COI, NOI, BANCO) over SQL Server and Firebird—delivering executive Excel reports (invoicing, payables, financial dashboards, 10-week liquidity forecasts) and batch price/stock updates.</li>
-          <li>Authored newer utilities in Go and .NET 8 (web photo resizing, FTP sync, inventory CSV pipelines, email-alert library) and documented 30 production systems with architecture diagrams and runbooks.</li>
-        </ul>
+        <button type="button" class="notes-toggle job-toggle" aria-expanded="false">
+          <span>Responsibilities &amp; achievements <span class="job-count">(6)</span></span>
+          <span class="chevron" aria-hidden="true">▼</span>
+        </button>
+        <div class="notes-drawer job-drawer">
+          <ul class="job-bullets">
+            <li>Led development and deployment of 80+ custom business solutions in C# and .NET: report generators, desktop, web, and mobile applications, while supervising software procurement and company-wide rollouts.</li>
+            <li>Built <em>Lemniscata</em>, a quotation platform powered by an ASP.NET Core 8 REST API (JWT, EF Core) with its own SQL Server database and read-only integration with the Aspel SAE ERP—succeeding an earlier ASP.NET Web Forms system and Excel-to-SQL bulk loaders.</li>
+            <li>Engineered a WPF catalog managing 130,000+ industrial spare parts with instant search, editing, duplicate detection, and cross-referencing across SAE ERP inventory, Lemniscata quotes, and manufacturer manuals.</li>
+            <li>Developed a purchase-request and repair-order web app using ASP.NET Core Razor Pages, ADO.NET, Excel export, and automated email notifications, plus Xamarin mobile apps integrated via .NET Web APIs.</li>
+            <li>Automated 20+ scheduled jobs across the Aspel suite (SAE, COI, NOI, BANCO) over SQL Server and Firebird—delivering executive Excel reports (invoicing, payables, financial dashboards, 10-week liquidity forecasts) and batch price/stock updates.</li>
+            <li>Authored newer utilities in Go and .NET 8 (web photo resizing, FTP sync, inventory CSV pipelines, email-alert library) and documented 30 production systems with architecture diagrams and runbooks.</li>
+          </ul>
+        </div>
       </article>
 
       <article class="job-card">
@@ -535,11 +553,17 @@
           <span class="sticky-badge">SQL Query Optimization</span>
         </div>
 
-        <ul class="job-bullets">
-          <li>Developed <em>SICOMEX</em>, an enterprise web application built with ASP.NET Web Forms and Visual Basic .NET.</li>
-          <li>Reduced batch upload time for 40,000+ records from 90 minutes down to 30 seconds by rewriting a critical SQL stored procedure.</li>
-          <li>Handled on-site installation, environment configuration, and direct technical support at client facilities.</li>
-        </ul>
+        <button type="button" class="notes-toggle job-toggle" aria-expanded="false">
+          <span>Responsibilities &amp; achievements <span class="job-count">(3)</span></span>
+          <span class="chevron" aria-hidden="true">▼</span>
+        </button>
+        <div class="notes-drawer job-drawer">
+          <ul class="job-bullets">
+            <li>Developed <em>SICOMEX</em>, an enterprise web application built with ASP.NET Web Forms and Visual Basic .NET.</li>
+            <li>Reduced batch upload time for 40,000+ records from 90 minutes down to 30 seconds by rewriting a critical SQL stored procedure.</li>
+            <li>Handled on-site installation, environment configuration, and direct technical support at client facilities.</li>
+          </ul>
+        </div>
       </article>
 
       <article class="job-card">
@@ -559,9 +583,15 @@
           <span class="sticky-badge">Systems &amp; Network Operations</span>
         </div>
 
-        <ul class="job-bullets">
-          <li>Managed computer laboratories, educator training workstations, local networks, and frontline technical support across institutional environments.</li>
-        </ul>
+        <button type="button" class="notes-toggle job-toggle" aria-expanded="false">
+          <span>Responsibilities &amp; achievements <span class="job-count">(1)</span></span>
+          <span class="chevron" aria-hidden="true">▼</span>
+        </button>
+        <div class="notes-drawer job-drawer">
+          <ul class="job-bullets">
+            <li>Managed computer laboratories, educator training workstations, local networks, and frontline technical support across institutional environments.</li>
+          </ul>
+        </div>
       </article>
     </div>
   </section>
