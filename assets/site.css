@@ -622,7 +622,7 @@ a {
    ========================================================= */
 .timeline {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-auto-flow: row dense;
   gap: 20px;
   position: relative;
@@ -639,7 +639,8 @@ a {
   margin-top: auto;
 }
 
-.timeline .job-card.is-open {
+.timeline .job-card.is-open,
+.timeline .job-card:last-child:nth-child(odd) {
   grid-column: 1 / -1;
 }
 
@@ -655,12 +656,6 @@ a {
 
 .timeline .job-date-loc {
   text-align: left;
-}
-
-@media (max-width: 1040px) {
-  .timeline {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 @media (max-width: 760px) {
