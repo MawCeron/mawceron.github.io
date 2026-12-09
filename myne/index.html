@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Myne</title>
+<meta name="description" content="Myne is a desktop editor for groff documents written with the mom macros. Write on the left, read the PDF on the right; every save compiles it.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://mawceron.dev/myne/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400;1,6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="headerbar">
+  <a href="../">← mawceron.dev</a>
+  <span class="title">Myne</span>
+  <a class="end" href="https://github.com/MawCeron/myne">Source</a>
+</header>
+
+<main>
+  <div class="hero">
+    <img class="appicon" src="icon.svg" width="112" height="112" alt="">
+    <h1>Write <em>mom</em> on the left.<br>Read the PDF on the right.</h1>
+    <p>A desktop editor for groff documents written with the mom macros. Every save compiles the document, and the PDF updates beside it.</p>
+    <div class="actions">
+      <a class="pill suggested" id="get" href="#install">Build from source</a>
+      <a class="pill" href="https://github.com/MawCeron/myne"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>Source</a>
+    </div>
+    <p class="ver-note" id="ver-note">Early development: no releases yet. Myne builds from source on Linux, under Wayland or X11.</p>
+  </div>
+
+  <figure class="shot">
+    <img src="main-window.webp" width="1520" height="967" alt="Myne with a mom document, Field Notes on Paper, in the editor on the left and its compiled PDF on the right, with zoom and page controls over the preview">
+    <figcaption>A mom document and its PDF, compiled on save.</figcaption>
+  </figure>
+
+  <section id="why">
+    <h2>Three windows, one</h2>
+    <p class="lead">Writing with mom usually means juggling three programs. Myne puts them together, the way TeXmaker does for LaTeX.</p>
+    <div class="flow">
+      <ol>
+        <li>A text editor<span>for the .mom source</span></li>
+        <li>A terminal<span>running pdfmom after each change</span></li>
+        <li>A PDF viewer<span>reloaded by hand</span></li>
+      </ol>
+      <span class="arrow" aria-hidden="true">→</span>
+      <div class="one">
+        <b><img src="icon.svg" alt="" width="24" height="24">Myne</b>
+        <span>An editor, a PDF preview and a compilation log, with compilation on save.</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <h2>What it does</h2>
+    <p class="lead">groff itself comes from your distribution; Myne does not bundle it.</p>
+    <ul class="boxed">
+      <li><div class="t"><b>Compiles on every save</b><span>With <code>pdfmom</code>, or on demand with <kbd>F5</kbd>, without ever blocking the window. A new save cancels the run in progress and starts over with the latest text.</span></div></li>
+      <li><div class="t"><b>Keeps the last good PDF</b><span>When a compilation fails, the previous PDF stays on screen, with a banner saying so.</span></div></li>
+      <li><div class="t"><b>Keeps your place</b><span>The page, the scroll position and the zoom survive every reload. The page fits the width by default.</span></div></li>
+      <li><div class="t"><b>groff's messages, one per row</b><span>Marked as error or warning, with the program, file and line that reported them. The log opens by itself when something fails.</span></div></li>
+      <li><div class="t"><b>Fast with long documents</b><span>Only the pages near the viewport are drawn, at the zoom and screen scale in use, so they stay sharp on HiDPI screens.</span></div></li>
+      <li><div class="t"><b>Preprocessors from Preferences</b><span>Turn on tbl, eqn, pic and refer, change the command, or stop compiling on save.</span></div></li>
+      <li><div class="t"><b>A GNOME app</b><span>GTK 4 and libadwaita. The editor follows the system's light or dark style, and the interface speaks the system language, with Spanish translated.</span></div></li>
+      <li><div class="t"><b>Careful with your work</b><span>It asks before throwing away unsaved changes, and starts without groff installed, saying what is missing.</span></div></li>
+    </ul>
+  </section>
+
+  <section id="details">
+    <h2>Details worth knowing</h2>
+    <p class="lead">The small decisions that make compiling on every save safe.</p>
+    <ul class="boxed">
+      <li><div class="t"><b>Sources are read as UTF-8</b><span>Myne always passes <code>-k</code> to <code>pdfmom</code>. Without it, groff reads the file as Latin-1 and every accented letter comes out wrong.</span></div></li>
+      <li><div class="t"><b>A failed compilation never touches the PDF</b><span><code>pdfmom</code> writes to a hidden temporary file, renamed over the PDF only if the compilation succeeded.</span></div></li>
+      <li><div class="t"><b>Errors count, not just the exit status</b><span>groff exits with status 0 even after reporting errors, so any error or fatal error, and any error from mom, counts as a failure. Warnings do not.</span></div></li>
+      <li><div class="t"><b>Cancelling stops every process</b><span>Each compilation runs in its own process group, so a burst of saves leaves no groff, troff or gropdf running behind.</span></div></li>
+    </ul>
+  </section>
+
+  <section id="install">
+    <h2>Build from source</h2>
+    <p class="lead">Needs Rust 1.92 or later, GTK 4.14, libadwaita 1.5, GtkSourceView 5.12 and Poppler 0.82. Tested on Fedora 45 and Ubuntu 24.04.</p>
+
+    <div class="step"><b>1. Install the build dependencies.</b> Fedora:</div>
+    <p class="cmd">sudo dnf install gtk4-devel libadwaita-devel gtksourceview5-devel poppler-glib-devel blueprint-compiler groff</p>
+    <div class="step">Debian, Ubuntu:</div>
+    <p class="cmd">sudo apt install libgtk-4-dev libadwaita-1-dev libgtksourceview-5-dev libpoppler-glib-dev blueprint-compiler groff</p>
+
+    <div class="step"><b>2. Build and run.</b></div>
+    <p class="cmd">git clone https://github.com/MawCeron/myne.git</p>
+    <p class="cmd">cd myne &amp;&amp; cargo run --release</p>
+
+    <p class="after">There is no install target yet: the desktop file, the icon and the translations are not copied anywhere by the build. Run <code>po/i18n.sh install</code> once to see Myne in Spanish.</p>
+  </section>
+
+  <section id="keys">
+    <h2>Using it</h2>
+    <p class="lead">The PDF is written next to the source, with the same name. Compilation runs from the source's folder, so <code>.so</code>, images and other relative paths resolve as they would from a terminal.</p>
+    <ul class="boxed">
+      <li><div class="t"><b>Save and compile</b></div><span class="keys"><kbd>Ctrl</kbd> <kbd>S</kbd></span></li>
+      <li><div class="t"><b>Compile without saving again</b></div><span class="keys"><kbd>F5</kbd></span></li>
+      <li><div class="t"><b>Open a document</b></div><span class="keys"><kbd>Ctrl</kbd> <kbd>O</kbd></span></li>
+      <li><div class="t"><b>Show or hide the compilation log</b></div><span class="keys"><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>L</kbd></span></li>
+      <li><div class="t"><b>Fit the page to the width</b><span>Zoom with <kbd>Ctrl</kbd> <kbd>+</kbd> and <kbd>Ctrl</kbd> <kbd>-</kbd>, or <kbd>Ctrl</kbd> and the wheel.</span></div><span class="keys"><kbd>Ctrl</kbd> <kbd>0</kbd></span></li>
+      <li><div class="t"><b>Preferences</b></div><span class="keys"><kbd>Ctrl</kbd> <kbd>,</kbd></span></li>
+      <li><div class="t"><b>All the shortcuts</b></div><span class="keys"><kbd>Ctrl</kbd> <kbd>?</kbd></span></li>
+    </ul>
+  </section>
+
+  <section id="next">
+    <h2>What comes next</h2>
+    <p class="lead">Each version has a theme, in this order. There are no dates.</p>
+    <ul class="boxed">
+      <li><span class="tag">0.1.0</span><div class="t"><b>Editor, preview and log</b><span>Compilation on save. What <code>main</code> builds today.</span></div></li>
+      <li><span class="tag">0.2.0</span><div class="t"><b>Writing comfort</b><span>Syntax highlighting for mom, log messages that take you to their line, completion of mom macros, recent files.</span></div></li>
+      <li><span class="tag">0.3.0</span><div class="t"><b>Working from the PDF</b><span>Selecting text in the PDF, clicking to jump to the source, recompiling when the file changes on disk.</span></div></li>
+    </ul>
+    <p class="after">What each release holds is in the <a href="https://github.com/MawCeron/myne/blob/main/docs/roadmap.md">roadmap</a>; bugs and requests go to the <a href="https://github.com/MawCeron/myne/issues">issues</a>.</p>
+  </section>
+
+  <section id="name">
+    <h2>The name and the icon</h2>
+    <p class="lead">Making books from the paper up.</p>
+    <div class="sheet">
+      <img src="icon.svg" width="96" height="96" alt="The Myne icon: a blue shumil sitting on a sheet of ruled paper">
+      <div>
+        <p>Myne is named after the protagonist of <i>Ascendance of a Bookworm</i>, Miya Kazuki's light novels: a girl reborn in a world where books are a luxury few can afford, who sets out to make them herself, from the paper up.</p>
+        <p>The icon is a shumil, a small rabbit-like feybeast from the same novels, dark blue with golden eyes, like Myne. Here it sits on a sheet of ruled paper.</p>
+        <p class="small">The icon is an original drawing, not art from the series. <i>Ascendance of a Bookworm</i> and its characters belong to their authors.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span class="legal">GPL-3.0-or-later © 2026 Mauricio Cerón</span>
+  <nav class="foot-links">
+    <a href="https://github.com/MawCeron/myne">Source</a>
+    <a href="https://github.com/MawCeron/myne/blob/main/CHANGELOG.md">Changelog</a>
+    <a href="https://github.com/MawCeron/myne/issues">Issues</a>
+  </nav>
+  <span>Built on GNU groff and Peter Schaffter's mom macros.</span>
+</footer>
+
+<script>
+// Once there is a release, point the main button and the note at it; the static text stays otherwise.
+fetch("https://api.github.com/repos/MawCeron/myne/releases/latest")
+  .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+  .then(function (rel) {
+    if (!rel.tag_name) return;
+    var get = document.getElementById("get");
+    get.textContent = "Get " + rel.tag_name;
+    get.href = rel.html_url;
+    document.getElementById("ver-note").textContent =
+      rel.tag_name + " is the latest release. Myne is in early development and runs on Linux, under Wayland or X11.";
+  })
+  .catch(function () {});
+
+// Copy buttons on the commands.
+document.querySelectorAll(".cmd").forEach(function (el) {
+  var text = el.innerText.trim();
+  var span = document.createElement("span");
+  span.className = "cmd-text";
+  while (el.firstChild) span.appendChild(el.firstChild);
+  var btn = document.createElement("button");
+  btn.type = "button"; btn.className = "copy"; btn.textContent = "copy"; btn.setAttribute("aria-label", "Copy command");
+  btn.addEventListener("click", function () {
+    var done = function () { btn.textContent = "copied"; setTimeout(function () { btn.textContent = "copy"; }, 1600); };
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+    function fallback() {
+      var t = document.createElement("textarea"); t.value = text; t.style.position = "fixed"; t.style.opacity = "0";
+      document.body.appendChild(t); t.select();
+      try { if (document.execCommand("copy")) done(); } catch (e) {}
+      t.remove();
+    }
+  });
+  el.append(span, btn);
+});
+</script>
+</body>
+</html>
