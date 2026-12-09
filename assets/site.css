@@ -893,10 +893,16 @@ a {
 .footer-kaiju {
   position: absolute;
   bottom: calc(100% - 16px);
-  right: max(18px, calc((100% - 1040px) / 2));
+  right: 18px;
   width: 66px;
   height: auto;
   pointer-events: none;
+}
+/* Wide screens: centred in the empty margin to the right of the footer content */
+@media (min-width: 1200px) {
+  .footer-kaiju {
+    right: calc((100% - 1040px) / 4 - 33px);
+  }
 }
 
 .footer-inner {
