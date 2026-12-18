@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Myne — Editor de composición tipográfica para groff y mom</title>
-  <meta name="description" content="Un editor de escritorio rápido y nativo en Linux escrito en Rust con GTK 4, libadwaita y Poppler para documentos groff con macros mom." />
+  <meta name="description" content="Un editor de escritorio rápido escrito en Rust con iced para documentos groff con macros mom. Tema claro y oscuro según el sistema; solo para Linux." />
   
   <!-- Google Fonts: Inter, Newsreader (editorial serif) y JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -36,7 +36,7 @@
       background-size: 100% 24px;
     }
 
-    /* Barras de desplazamiento discretas estilo GTK 4 */
+    /* Barras de desplazamiento discretas */
     ::-webkit-scrollbar {
       width: 8px;
       height: 8px;
@@ -51,6 +51,24 @@
     ::-webkit-scrollbar-thumb:hover {
       background: rgba(120, 120, 128, 0.55);
     }
+
+    /* Captura clara u oscura según el tema de la página */
+    .shot-dark { display: none; }
+    .dark .shot-dark { display: block; }
+    .dark .shot-light { display: none; }
+
+    /* Botón de descarga desplegable */
+    .dl-split { position: relative; display: flex; }
+    .dl-main { border-radius: 0.75rem 0 0 0.75rem; }
+    .dl-chev { border-radius: 0 0.75rem 0.75rem 0; padding: 0 0.7rem; border-left: 1px solid rgba(255,255,255,.3); display: flex; align-items: center; }
+    .dl-menu { position: absolute; top: calc(100% + 6px); right: 0; z-index: 30; min-width: 14rem; width: max-content; text-align: left;
+      background: var(--tw-menu-bg, #fff); border: 1px solid rgba(120,120,128,.35); border-radius: 0.75rem; padding: 0.25rem; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+    .dark .dl-menu { --tw-menu-bg: #1f2530; }
+    .dl-menu[hidden] { display: none; }
+    .dl-menu a { display: flex; justify-content: space-between; gap: 1rem; padding: 0.5rem 0.75rem; border-radius: 0.5rem; font-size: 0.8125rem; }
+    .dl-menu a:hover, .dl-menu a.on { background: rgba(120,120,128,.15); }
+    .dl-menu a b { font-family: 'JetBrains Mono', monospace; font-weight: 600; }
+    .dl-menu a span { opacity: .65; white-space: nowrap; }
 
     /* "mom" en el titular: monoespaciada clásica */
     .mom-tag { font-family: 'IBM Plex Mono', monospace; font-weight: 600; }
@@ -157,17 +175,28 @@
 
         <!-- Subtítulo -->
         <p class="max-w-2xl mx-auto text-base sm:text-lg text-paper-muted dark:text-carbon-muted leading-relaxed mb-8" data-i18n="hero_subtitle">
-          Un editor de escritorio nativo construido en Rust con GTK 4, libadwaita y Poppler. Reúne tu código fuente, la compilación automática con <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-paper-border/70 dark:bg-carbon-card">pdfmom</code> al guardar y un visor PDF instantáneo en una sola ventana.
+          Un editor de escritorio construido en Rust con iced y render por software. Reúne tu código fuente, la compilación automática con <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-paper-border/70 dark:bg-carbon-card">pdfmom</code> al guardar y un visor PDF instantáneo en una sola ventana.
         </p>
 
         <!-- Botones CTA -->
         <div class="flex flex-wrap items-center justify-center gap-3.5">
-          <a href="#install" class="px-5 py-3 rounded-xl bg-shumil-blue hover:bg-shumil-light text-white font-medium text-sm shadow-sm transition-colors flex items-center gap-2">
+          <div class="dl-split">
+          <a id="dl-btn" href="https://github.com/MawCeron/myne/releases/latest" class="dl-main px-5 py-3 bg-shumil-blue hover:bg-shumil-light text-white font-medium text-sm shadow-sm transition-colors flex items-center gap-2">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>
+              <path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/>
             </svg>
-            <span data-i18n="cta_build">Compilar desde el código fuente</span>
+            <span data-i18n="cta_download">Descargar</span>
+            <span id="dl-file" class="font-mono text-xs opacity-80"></span>
           </a>
+          <button type="button" id="dl-more" class="dl-chev bg-shumil-blue hover:bg-shumil-light text-white shadow-sm transition-colors cursor-pointer" aria-haspopup="true" aria-expanded="false" aria-label="Download format">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div id="dl-menu" class="dl-menu" role="menu" hidden>
+            <a role="menuitem" href="https://github.com/MawCeron/myne/releases/download/v0.1.0/myne-0.1.0-1.x86_64.rpm" data-dl="myne-0.1.0-1.x86_64.rpm"><b>.rpm</b> <span>Fedora</span></a>
+            <a role="menuitem" href="https://github.com/MawCeron/myne/releases/download/v0.1.0/myne_0.1.0-1_amd64.deb" data-dl="myne_0.1.0-1_amd64.deb"><b>.deb</b> <span>Ubuntu, Debian</span></a>
+            <a role="menuitem" href="https://github.com/MawCeron/myne/releases/download/v0.1.0/myne-0.1.0-linux-x86_64.tar.gz" data-dl="myne-0.1.0-linux-x86_64.tar.gz"><b>.tar.gz</b> <span data-i18n="dl_other">Otras distribuciones</span></a>
+          </div>
+          </div>
           <a href="#lore" class="px-5 py-3 rounded-xl bg-paper-card dark:bg-carbon-card hover:border-shumil-blue dark:hover:border-shumil-light border border-paper-border dark:border-carbon-border font-medium text-sm transition-colors flex items-center gap-2">
             <span data-i18n="cta_lore">Conoce la historia</span>
             <svg class="w-4 h-4 text-paper-muted dark:text-carbon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -179,10 +208,9 @@
         <!-- Stack badges minimalistas -->
         <div class="mt-10 flex flex-wrap items-center justify-center gap-2 text-xs font-mono text-paper-muted dark:text-carbon-muted">
           <span class="px-2.5 py-1 rounded-md bg-paper-card dark:bg-carbon-card border border-paper-border dark:border-carbon-border">Rust 1.92+</span>
-          <span class="px-2.5 py-1 rounded-md bg-paper-card dark:bg-carbon-card border border-paper-border dark:border-carbon-border">GTK 4.14+</span>
-          <span class="px-2.5 py-1 rounded-md bg-paper-card dark:bg-carbon-card border border-paper-border dark:border-carbon-border">libadwaita 1.5</span>
-          <span class="px-2.5 py-1 rounded-md bg-paper-card dark:bg-carbon-card border border-paper-border dark:border-carbon-border">GtkSourceView 5</span>
-          <span class="px-2.5 py-1 rounded-md bg-paper-card dark:bg-carbon-card border border-paper-border dark:border-carbon-border">Poppler + Cairo</span>
+          <span class="px-2.5 py-1 rounded-md bg-paper-card dark:bg-carbon-card border border-paper-border dark:border-carbon-border">iced 0.14</span>
+          <span class="px-2.5 py-1 rounded-md bg-paper-card dark:bg-carbon-card border border-paper-border dark:border-carbon-border">tiny-skia</span>
+          <span class="px-2.5 py-1 rounded-md bg-paper-card dark:bg-carbon-card border border-paper-border dark:border-carbon-border">pdfium</span>
           <span class="px-2.5 py-1 rounded-md bg-paper-card dark:bg-carbon-card border border-paper-border dark:border-carbon-border">GNU groff</span>
         </div>
       </div>
@@ -197,10 +225,13 @@
         <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1" data-i18n="demo_title">Así se ve Myne</h2>
       </div>
       <figure>
-        <img src="main-window.webp" width="1600" height="1018" loading="lazy" decoding="async"
-             class="w-full h-auto rounded-2xl border border-paper-border dark:border-carbon-border shadow-xl"
+        <img src="main-window-light.webp" width="1100" height="700" loading="lazy" decoding="async"
+             class="shot-light w-full h-auto rounded-2xl border border-paper-border dark:border-carbon-border shadow-xl"
+             alt="" aria-hidden="true" />
+        <img src="main-window.webp" width="1100" height="700" loading="lazy" decoding="async"
+             class="shot-dark w-full h-auto rounded-2xl border border-paper-border dark:border-carbon-border shadow-xl"
              alt="Ventana principal de Myne: código mom a la izquierda y el PDF compilado a la derecha" data-i18n-alt="demo_alt" />
-        <figcaption class="text-xs text-paper-muted dark:text-carbon-muted mt-3 text-center" data-i18n="demo_note">Ventana principal: el archivo <code class="font-mono">.mom</code> a la izquierda y el PDF que generó groff, dibujado con Poppler, a la derecha.</figcaption>
+        <figcaption class="text-xs text-paper-muted dark:text-carbon-muted mt-3 text-center" data-i18n="demo_note">Ventana principal: el archivo <code class="font-mono">.mom</code> a la izquierda y el PDF que generó groff, dibujado con pdfium, a la derecha.</figcaption>
       </figure>
     </section>
 
@@ -254,7 +285,7 @@
             </div>
             <h3 class="font-semibold text-base mb-2" data-i18n="f3_title">Renderizado HiDPI bajo demanda</h3>
             <p class="text-sm text-paper-muted dark:text-carbon-muted leading-relaxed" data-i18n="f3_desc">
-              Dibuja páginas mediante Poppler y Cairo en tiempo inactivo únicamente para las páginas cercanas al área visible, conservando la página actual, el desplazamiento y el nivel de zoom al recargar.
+              Dibuja con pdfium solo las páginas cercanas al área visible. Una barra flotante de página y zoom se oculta al hacer scroll, <kbd class="border-paper-border dark:border-carbon-border">Ctrl</kbd>+rueda hace zoom y la recarga conserva la página y el zoom.
             </p>
           </div>
 
@@ -265,9 +296,9 @@
                 <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
               </svg>
             </div>
-            <h3 class="font-semibold text-base mb-2" data-i18n="f4_title">Pila nativa de Linux y Rust</h3>
+            <h3 class="font-semibold text-base mb-2" data-i18n="f4_title">Rust con iced y render por software</h3>
             <p class="text-sm text-paper-muted dark:text-carbon-muted leading-relaxed" data-i18n="f4_desc">
-              Un único proceso en Rust 1.92+ con interfaz declarativa Blueprint compilada en <code class="font-mono text-xs">GResource</code>. Sin hilos secundarios innecesarios ni dependencias pesadas de navegador.
+              Interfaz en Rust 1.92+ con iced 0.14 y render por software (tiny-skia). Myne es solo para Linux, con Wayland o X11.
             </p>
           </div>
 
@@ -291,9 +322,42 @@
                 <path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>
               </svg>
             </div>
-            <h3 class="font-semibold text-base mb-2" data-i18n="f6_title">Bilingüe y respetuoso del entorno</h3>
+            <h3 class="font-semibold text-base mb-2" data-i18n="f6_title">Tema claro u oscuro, en dos idiomas</h3>
             <p class="text-sm text-paper-muted dark:text-carbon-muted leading-relaxed" data-i18n="f6_desc">
-              Sigue automáticamente el estilo claro u oscuro del escritorio GNOME/Linux y habla el idioma del sistema: la interfaz está en inglés y traducida al español.
+              Sigue el tema claro u oscuro del sistema, o lo eliges a mano en Preferencias (Sistema, Claro, Oscuro). La interfaz está en inglés y en español.
+            </p>
+          </div>
+
+          <!-- Card 7 -->
+          <div class="p-6 rounded-2xl bg-paper-card dark:bg-carbon-card border border-paper-border dark:border-carbon-border">
+            <div class="w-10 h-10 rounded-xl bg-shumil-blue/10 dark:bg-shumil-blue/20 text-shumil-blue dark:text-blue-400 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h10M4 17h16"/></svg>
+            </div>
+            <h3 class="font-semibold text-base mb-2" data-i18n="f7_title">Editor con pestañas</h3>
+            <p class="text-sm text-paper-muted dark:text-carbon-muted leading-relaxed" data-i18n="f7_desc">
+              Varias pestañas, búsqueda (<kbd class="border-paper-border dark:border-carbon-border">Ctrl+F</kbd>), ir a línea (<kbd class="border-paper-border dark:border-carbon-border">Ctrl+G</kbd>), ajuste de línea configurable (<kbd class="border-paper-border dark:border-carbon-border">Alt+Z</kbd> lo alterna) y la fuente Fira Code con ligaduras incluida.
+            </p>
+          </div>
+
+          <!-- Card 8 -->
+          <div class="p-6 rounded-2xl bg-paper-card dark:bg-carbon-card border border-paper-border dark:border-carbon-border">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-paper-amber dark:text-carbon-amber flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+            </div>
+            <h3 class="font-semibold text-base mb-2" data-i18n="f8_title">Registro de compilación legible</h3>
+            <p class="text-sm text-paper-muted dark:text-carbon-muted leading-relaxed" data-i18n="f8_desc">
+              Avisos y errores en tonos distintos. Una fila sobre tu documento te lleva a su línea, el registro se abre solo cuando algo falla y se puede copiar.
+            </p>
+          </div>
+
+          <!-- Card 9 -->
+          <div class="p-6 rounded-2xl bg-paper-card dark:bg-carbon-card border border-paper-border dark:border-carbon-border">
+            <div class="w-10 h-10 rounded-xl bg-shumil-blue/10 dark:bg-shumil-blue/20 text-shumil-blue dark:text-blue-400 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16"/><path d="M6 20 12 4l6 16"/><path d="M8.5 14h7"/></svg>
+            </div>
+            <h3 class="font-semibold text-base mb-2" data-i18n="f9_title">Fuentes propias para groff</h3>
+            <p class="text-sm text-paper-muted dark:text-carbon-muted leading-relaxed" data-i18n="f9_desc">
+              Agrega carpetas de fuentes extra (<code class="font-mono text-xs">GROFF_FONT_PATH</code>) desde Preferencias con un selector de carpeta. También busca sola una carpeta <code class="font-mono text-xs">fonts</code> con <code class="font-mono text-xs">devpdf/</code> junto al documento o en las de arriba.
             </p>
           </div>
 
@@ -344,9 +408,9 @@
         <div class="lg:col-span-7 space-y-5">
           <div>
             <span class="text-xs font-mono uppercase tracking-wider text-shumil-blue dark:text-blue-400 font-semibold" data-i18n="inst_eyebrow">Primeros pasos</span>
-            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1" data-i18n="inst_title">Compilar desde el código fuente</h2>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1" data-i18n="inst_title">Instalar Myne</h2>
             <p class="text-sm text-paper-muted dark:text-carbon-muted mt-2" data-i18n="inst_desc">
-              Requiere Rust 1.92+, GTK 4.14, libadwaita 1.5, GtkSourceView 5.12 y Poppler 0.82. <code class="font-mono text-xs">groff</code> proviene de tu distribución.
+              Paquetes para Linux x86-64 con pdfium incluido, en la <a class="underline hover:text-shumil-blue" href="https://github.com/MawCeron/myne/releases/latest" target="_blank" rel="noreferrer">página de versiones</a>. groff suele venir con tu distribución; si no lo tienes, instálalo para compilar documentos.
             </p>
           </div>
 
@@ -355,10 +419,13 @@
             <div class="px-4 py-2.5 bg-paper-bg/70 dark:bg-carbon-header border-b border-paper-border dark:border-carbon-border flex items-center justify-between">
               <div class="flex items-center gap-2">
                 <button type="button" id="tab-fedora" onclick="selectDistro('fedora')" class="px-3 py-1 rounded-lg text-xs font-semibold bg-shumil-blue text-white transition-colors cursor-pointer">
-                  Fedora 45+
+                  Fedora
                 </button>
                 <button type="button" id="tab-ubuntu" onclick="selectDistro('ubuntu')" class="px-3 py-1 rounded-lg text-xs font-semibold text-paper-muted dark:text-carbon-muted hover:text-paper-ink dark:hover:text-carbon-ink transition-colors cursor-pointer">
-                  Ubuntu 24.04 / Debian
+                  Ubuntu / Debian
+                </button>
+                <button type="button" id="tab-other" onclick="selectDistro('other')" class="px-3 py-1 rounded-lg text-xs font-semibold text-paper-muted dark:text-carbon-muted hover:text-paper-ink dark:hover:text-carbon-ink transition-colors cursor-pointer" data-i18n="tab_other">
+                  Otras (.tar.gz)
                 </button>
               </div>
               <button type="button" onclick="copyInstallCommands()" class="text-xs font-mono text-shumil-blue dark:text-blue-400 hover:underline flex items-center gap-1 cursor-pointer">
@@ -371,20 +438,28 @@
 
             <div class="p-4 sm:p-5 font-mono text-xs leading-relaxed space-y-4 overflow-x-auto">
               <div>
-                <div class="text-paper-muted dark:text-carbon-muted mb-1" data-i18n="inst_step1"># 1. Instalar dependencias del sistema</div>
-                <pre id="distro-cmd" class="text-paper-ink dark:text-carbon-ink">sudo dnf install gtk4-devel libadwaita-devel gtksourceview5-devel poppler-glib-devel blueprint-compiler groff</pre>
+                <div class="text-paper-muted dark:text-carbon-muted mb-1" data-i18n="inst_step1"># Descarga el archivo de la última versión y ejecuta:</div>
+                <pre id="distro-cmd" class="text-paper-ink dark:text-carbon-ink">sudo dnf install groff ./myne-0.1.0-1.x86_64.rpm</pre>
               </div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-paper-card dark:bg-carbon-card border border-paper-border dark:border-carbon-border overflow-hidden">
+            <div class="p-4 sm:p-5 font-mono text-xs leading-relaxed overflow-x-auto">
               <div>
-                <div class="text-paper-muted dark:text-carbon-muted mb-1" data-i18n="inst_step2"># 2. Clonar y compilar en modo release</div>
+                <div class="text-paper-muted dark:text-carbon-muted mb-1" data-i18n="inst_step2"># O compila desde el código fuente (Rust 1.92+)</div>
                 <pre id="build-cmd" class="text-paper-ink dark:text-carbon-ink">git clone https://github.com/MawCeron/myne.git
 cd myne
-cargo run --release</pre>
+cargo build --release
+curl -L https://github.com/bblanchon/pdfium-binaries/releases/latest/download/pdfium-linux-x64.tgz | tar xz lib/libpdfium.so
+cp lib/libpdfium.so target/release/
+target/release/myne</pre>
               </div>
             </div>
           </div>
 
           <p class="text-xs text-paper-muted dark:text-carbon-muted" data-i18n="inst_note">
-            Consejo: Ejecuta <code class="font-mono">po/i18n.sh install</code> una vez para instalar las traducciones y ver la interfaz de Myne en español.
+            Cada archivo trae su suma en <code class="font-mono">SHA256SUMS</code>. Sin <code class="font-mono">libpdfium</code> el visor muestra el error y el resto del programa sigue funcionando. El idioma se elige en Preferencias.
           </p>
         </div>
 
@@ -394,7 +469,7 @@ cargo run --release</pre>
             <span class="text-xs font-mono uppercase tracking-wider text-paper-amber dark:text-carbon-amber font-semibold" data-i18n="keys_eyebrow">Productividad</span>
             <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1" data-i18n="keys_title">Atajos de teclado</h2>
             <p class="text-sm text-paper-muted dark:text-carbon-muted mt-2" data-i18n="keys_desc">
-              Pulsa <kbd class="border-paper-border dark:border-carbon-border">Ctrl+?</kbd> dentro de la aplicación para consultar la ventana de ayuda completa.
+              Pulsa <kbd class="border-paper-border dark:border-carbon-border">F1</kbd> dentro de la aplicación para consultar la ventana de ayuda completa.
             </p>
           </div>
 
@@ -418,6 +493,18 @@ cargo run --release</pre>
             <div class="px-4 py-2.5 flex items-center justify-between">
               <span data-i18n="k_fit">Ajustar página al ancho</span>
               <kbd class="border-paper-border dark:border-carbon-border">Ctrl+0</kbd>
+            </div>
+            <div class="px-4 py-2.5 flex items-center justify-between">
+              <span data-i18n="k_goto">Ir a línea</span>
+              <kbd class="border-paper-border dark:border-carbon-border">Ctrl+G</kbd>
+            </div>
+            <div class="px-4 py-2.5 flex items-center justify-between">
+              <span data-i18n="k_wrap">Alternar ajuste de línea</span>
+              <kbd class="border-paper-border dark:border-carbon-border">Alt+Z</kbd>
+            </div>
+            <div class="px-4 py-2.5 flex items-center justify-between">
+              <span data-i18n="k_find">Buscar</span>
+              <kbd class="border-paper-border dark:border-carbon-border">Ctrl+F</kbd>
             </div>
             <div class="px-4 py-2.5 flex items-center justify-between">
               <span data-i18n="k_prefs">Preferencias</span>
@@ -449,7 +536,7 @@ cargo run --release</pre>
             </div>
             <h3 class="font-semibold text-base mb-2" data-i18n="r1_title">Núcleo de edición y vista previa</h3>
             <p class="text-sm text-paper-muted dark:text-carbon-muted leading-relaxed" data-i18n="r1_desc">
-              Editor de texto, visor PDF con Poppler, registro estructurado de mensajes de groff y compilación asíncrona al guardar.
+              Editor con pestañas, búsqueda e ir a línea, visor PDF con pdfium, registro estructurado de mensajes de groff y compilación asíncrona al guardar.
             </p>
           </div>
 
@@ -525,12 +612,13 @@ cargo run --release</pre>
         theme_carbon: "Carbón",
         hero_badge: "v0.1.0 Desarrollo temprano • Linux (Wayland y X11)",
         hero_title: 'Escribe <code class="mom-tag text-[0.8em] px-2 py-0 rounded-lg bg-shumil-blue/10 dark:bg-shumil-blue/25 text-shumil-blue dark:text-blue-300">mom</code> a la izquierda.<br class="hidden sm:inline" /> Lee el PDF a la derecha.',
-        hero_subtitle: 'Un editor de escritorio nativo construido en Rust con GTK 4, libadwaita y Poppler. Reúne tu código fuente, la compilación automática con <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-paper-border/70 dark:bg-carbon-card">pdfmom</code> al guardar y un visor PDF instantáneo en una sola ventana.',
-        cta_build: "Compilar desde el código fuente",
+        hero_subtitle: 'Un editor de escritorio construido en Rust con iced y render por software. Reúne tu código fuente, la compilación automática con <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-paper-border/70 dark:bg-carbon-card">pdfmom</code> al guardar y un visor PDF instantáneo en una sola ventana.',
+        cta_download: "Descargar",
+        dl_other: "Otras distribuciones",
         cta_lore: "Conoce la historia",
         demo_eyebrow: "Captura real",
         demo_title: "Así se ve Myne",
-        demo_note: 'Ventana principal: el archivo <code class="font-mono">.mom</code> a la izquierda y el PDF que generó groff, dibujado con Poppler, a la derecha.',
+        demo_note: 'Ventana principal: el archivo <code class="font-mono">.mom</code> a la izquierda y el PDF que generó groff, dibujado con pdfium, a la derecha.',
         demo_alt: "Ventana principal de Myne: código mom a la izquierda y el PDF compilado a la derecha",
         feat_eyebrow: "Ingeniería nativa",
         feat_title: "Diseñado para escribir sin fricciones",
@@ -540,38 +628,48 @@ cargo run --release</pre>
         f2_title: "Actualizaciones atómicas del PDF",
         f2_desc: "Escribe primero en un archivo temporal oculto y solo reemplaza el PDF si no hubo errores. Si algo falla, el visor conserva intacto el último documento válido y despliega un aviso discreto.",
         f3_title: "Renderizado HiDPI bajo demanda",
-        f3_desc: "Dibuja páginas mediante Poppler y Cairo en tiempo inactivo únicamente para las páginas cercanas al área visible, conservando la página actual, el desplazamiento y el nivel de zoom al recargar.",
-        f4_title: "Pila nativa de Linux y Rust",
-        f4_desc: 'Un único proceso en Rust 1.92+ con interfaz declarativa Blueprint compilada en <code class="font-mono text-xs">GResource</code>. Sin hilos secundarios innecesarios ni dependencias pesadas de navegador.',
+        f3_desc: 'Dibuja con pdfium solo las páginas cercanas al área visible. Una barra flotante de página y zoom se oculta al hacer scroll, <kbd class="border-paper-border dark:border-carbon-border">Ctrl</kbd>+rueda hace zoom y la recarga conserva la página y el zoom.',
+        f4_title: "Rust con iced y render por software",
+        f4_desc: 'Interfaz en Rust 1.92+ con iced 0.14 y render por software (tiny-skia). Myne es solo para Linux, con Wayland o X11.',
         f5_title: "Preprocesadores configurables",
         f5_desc: 'Activa <code class="font-mono text-xs">tbl</code>, <code class="font-mono text-xs">eqn</code>, <code class="font-mono text-xs">pic</code> y <code class="font-mono text-xs">refer</code> directamente desde Preferencias (<code class="font-mono text-xs">~/.config/myne/config.toml</code>) o personaliza el comando de compilación.',
-        f6_title: "Bilingüe y respetuoso del entorno",
-        f6_desc: "Sigue automáticamente el estilo claro u oscuro del escritorio GNOME/Linux y habla el idioma del sistema: la interfaz está en inglés y traducida al español.",
+        f6_title: "Tema claro u oscuro, en dos idiomas",
+        f6_desc: "Sigue el tema claro u oscuro del sistema, o lo eliges a mano en Preferencias (Sistema, Claro, Oscuro). La interfaz está en inglés y en español.",
+        f7_title: "Editor con pestañas",
+        f7_desc: 'Varias pestañas, búsqueda (<kbd class="border-paper-border dark:border-carbon-border">Ctrl+F</kbd>), ir a línea (<kbd class="border-paper-border dark:border-carbon-border">Ctrl+G</kbd>), ajuste de línea configurable (<kbd class="border-paper-border dark:border-carbon-border">Alt+Z</kbd> lo alterna) y la fuente Fira Code con ligaduras incluida.',
+        f8_title: "Registro de compilación legible",
+        f8_desc: "Avisos y errores en tonos distintos. Una fila sobre tu documento te lleva a su línea, el registro se abre solo cuando algo falla y se puede copiar.",
+        f9_title: "Fuentes propias para groff",
+        f9_desc: 'Agrega carpetas de fuentes extra (<code class="font-mono text-xs">GROFF_FONT_PATH</code>) desde Preferencias con un selector de carpeta. También busca sola una carpeta <code class="font-mono text-xs">fonts</code> con <code class="font-mono text-xs">devpdf/</code> junto al documento o en las de arriba.',
         lore_eyebrow: "El nombre y el emblema",
         lore_title: "Hacer libros desde el papel hacia arriba",
         lore_p1: "<strong>Myne</strong> toma su nombre de la protagonista de <em>Ascendance of a Bookworm</em>, la serie de novelas ligeras de Miya Kazuki: una joven renacida en un mundo donde los libros son un lujo al alcance de muy pocos, que decide fabricarlos ella misma desde cero. Un editor dedicado a la composición tipográfica parecía el hogar natural para su nombre.",
         lore_p2: "El ícono representa un <strong>shumil</strong>, una pequeña bestia feérica similar a un conejo de los bosques de Ehrenfest. Suelen tener pelaje azul oscuro y ojos dorados —los mismos colores de Myne—, y en el emblema descansa sobre una hoja de papel pautado lista para la imprenta.",
         inst_eyebrow: "Primeros pasos",
-        inst_title: "Compilar desde el código fuente",
-        inst_desc: 'Requiere Rust 1.92+, GTK 4.14, libadwaita 1.5, GtkSourceView 5.12 y Poppler 0.82. <code class="font-mono text-xs">groff</code> proviene de tu distribución.',
+        inst_title: "Instalar Myne",
+        inst_desc: 'Paquetes para Linux x86-64 con pdfium incluido, en la <a class="underline hover:text-shumil-blue" href="https://github.com/MawCeron/myne/releases/latest" target="_blank" rel="noreferrer">página de versiones</a>. groff suele venir con tu distribución; si no lo tienes, instálalo para compilar documentos.',
         copy_btn: "Copiar",
-        inst_step1: "# 1. Instalar dependencias del sistema",
-        inst_step2: "# 2. Clonar y compilar en modo release",
-        inst_note: 'Consejo: Ejecuta <code class="font-mono">po/i18n.sh install</code> una vez para instalar las traducciones y ver la interfaz de Myne en español.',
+        inst_step1: "# Descarga el archivo de la última versión y ejecuta:",
+        tab_other: "Otras (.tar.gz)",
+        inst_step2: "# O compila desde el código fuente (Rust 1.92+)",
+        inst_note: 'Cada archivo trae su suma en <code class="font-mono">SHA256SUMS</code>. Sin <code class="font-mono">libpdfium</code> el visor muestra el error y el resto del programa sigue funcionando. El idioma se elige en Preferencias.',
         keys_eyebrow: "Productividad",
         keys_title: "Atajos de teclado",
-        keys_desc: 'Pulsa <kbd class="border-paper-border dark:border-carbon-border">Ctrl+?</kbd> dentro de la aplicación para consultar la ventana de ayuda completa.',
+        keys_desc: 'Pulsa <kbd class="border-paper-border dark:border-carbon-border">F1</kbd> dentro de la aplicación para consultar la ventana de ayuda completa.',
         k_open: "Abrir documento",
         k_save: "Guardar y compilar",
         k_compile: "Compilar sin volver a guardar",
         k_log: "Mostrar / ocultar registro",
         k_fit: "Ajustar página al ancho",
         k_prefs: "Preferencias",
+        k_find: "Buscar",
+        k_goto: "Ir a línea",
+        k_wrap: "Alternar ajuste de línea",
         road_eyebrow: "Evolución",
         road_title: "Hoja de ruta",
         r1_badge: "Actual",
         r1_title: "Núcleo de edición y vista previa",
-        r1_desc: "Editor de texto, visor PDF con Poppler, registro estructurado de mensajes de groff y compilación asíncrona al guardar.",
+        r1_desc: "Editor con pestañas, búsqueda e ir a línea, visor PDF con pdfium, registro estructurado de mensajes de groff y compilación asíncrona al guardar.",
         r2_badge: "Siguiente",
         r2_title: "Comodidad de escritura",
         r2_desc: 'Resaltado de sintaxis específico para macros <code class="font-mono text-xs">mom</code>, errores clicables que saltan a la línea, autocompletado de macros y archivos recientes.',
@@ -592,12 +690,13 @@ cargo run --release</pre>
         theme_carbon: "Carbon",
         hero_badge: "v0.1.0 Early Development • Linux (Wayland & X11)",
         hero_title: 'Write <code class="mom-tag text-[0.8em] px-2 py-0 rounded-lg bg-shumil-blue/10 dark:bg-shumil-blue/25 text-shumil-blue dark:text-blue-300">mom</code> on the left.<br class="hidden sm:inline" /> Read the PDF on the right.',
-        hero_subtitle: 'A native desktop editor written in Rust with GTK 4, libadwaita, and Poppler. Unifies your source markup, automatic <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-paper-border/70 dark:bg-carbon-card">pdfmom</code> compilation on save, and an instant PDF preview in one window.',
-        cta_build: "Build from Source",
+        hero_subtitle: 'A desktop editor written in Rust with iced and software rendering. Unifies your source markup, automatic <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-paper-border/70 dark:bg-carbon-card">pdfmom</code> compilation on save, and an instant PDF preview in one window.',
+        cta_download: "Download",
+        dl_other: "Other distributions",
         cta_lore: "Explore the Lore",
         demo_eyebrow: "Real screenshot",
         demo_title: "This is Myne",
-        demo_note: 'Main window: the <code class="font-mono">.mom</code> file on the left, and the PDF groff produced, drawn with Poppler, on the right.',
+        demo_note: 'Main window: the <code class="font-mono">.mom</code> file on the left, and the PDF groff produced, drawn with pdfium, on the right.',
         demo_alt: "Myne main window: mom source on the left and the compiled PDF on the right",
         feat_eyebrow: "Native Engineering",
         feat_title: "Built for frictionless typesetting",
@@ -607,38 +706,48 @@ cargo run --release</pre>
         f2_title: "Atomic PDF Updates",
         f2_desc: "Writes to a hidden temporary file beside the source and renames over the PDF only on success. If compilation fails, the viewer keeps the previous PDF intact with a non-intrusive banner.",
         f3_title: "Viewport-Only HiDPI Rendering",
-        f3_desc: "Draws pages via Poppler and Cairo during idle time strictly for pages near the viewport, preserving page number, scroll position, and zoom level across reloads.",
-        f4_title: "Native Rust & Linux Stack",
-        f4_desc: 'A single Rust 1.92+ process with declarative Blueprint UI compiled into a <code class="font-mono text-xs">GResource</code>. No background threads or heavy web runtimes.',
+        f3_desc: 'Draws only the pages near the viewport with pdfium. A floating page and zoom bar hides while you scroll, <kbd class="border-paper-border dark:border-carbon-border">Ctrl</kbd>+wheel zooms, and reloading keeps your page and zoom.',
+        f4_title: "Rust with iced and Software Rendering",
+        f4_desc: 'Rust 1.92+ UI with iced 0.14 and software rendering (tiny-skia). Myne is for Linux only, on Wayland or X11.',
         f5_title: "Preprocessor Toggles",
         f5_desc: 'Toggle <code class="font-mono text-xs">tbl</code>, <code class="font-mono text-xs">eqn</code>, <code class="font-mono text-xs">pic</code>, and <code class="font-mono text-xs">refer</code> right from Preferences (<code class="font-mono text-xs">~/.config/myne/config.toml</code>) or customize the build command.',
-        f6_title: "Bilingual & System-Aware",
-        f6_desc: "Automatically follows your GNOME/Linux light or dark color scheme and speaks your system language: the interface is in English, translated into Spanish.",
+        f6_title: "Light or Dark, in Two Languages",
+        f6_desc: "Follows the system light or dark theme, or pick one by hand in Preferences (System, Light, Dark). The interface is in English and Spanish.",
+        f7_title: "Tabbed Editor",
+        f7_desc: 'Multiple tabs, search (<kbd class="border-paper-border dark:border-carbon-border">Ctrl+F</kbd>), go to line (<kbd class="border-paper-border dark:border-carbon-border">Ctrl+G</kbd>), configurable line wrap (<kbd class="border-paper-border dark:border-carbon-border">Alt+Z</kbd> toggles it), and the Fira Code font with ligatures built in.',
+        f8_title: "Readable Compile Log",
+        f8_desc: "Warnings and errors in different tones. A row about your document jumps to its line, the log opens by itself when something fails, and it can be copied.",
+        f9_title: "Your Own groff Fonts",
+        f9_desc: 'Add extra font folders (<code class="font-mono text-xs">GROFF_FONT_PATH</code>) from Preferences with a folder picker. A <code class="font-mono text-xs">fonts</code> folder holding <code class="font-mono text-xs">devpdf/</code> next to the document or above it is found on its own.',
         lore_eyebrow: "The Name & The Mascot",
         lore_title: "Making books from the paper up",
         lore_p1: "<strong>Myne</strong> is named after the protagonist of <em>Ascendance of a Bookworm</em>, Miya Kazuki's light novel series: a girl reborn in a world where books are a luxury few can afford, who sets out to make them herself from scratch. An editor for typesetting documents seemed a fitting home for her name.",
         lore_p2: "The icon depicts a <strong>shumil</strong>, a small, rabbit-like feybeast from the forests of Ehrenfest. They are most often dark blue with golden eyes—matching Myne's own colors—resting here on a sheet of ruled paper.",
         inst_eyebrow: "Getting Started",
-        inst_title: "Build from source",
-        inst_desc: 'Requires Rust 1.92+, GTK 4.14, libadwaita 1.5, GtkSourceView 5.12, and Poppler 0.82. <code class="font-mono text-xs">groff</code> comes from your distribution.',
+        inst_title: "Install Myne",
+        inst_desc: 'Packages for x86-64 Linux with pdfium inside, on the <a class="underline hover:text-shumil-blue" href="https://github.com/MawCeron/myne/releases/latest" target="_blank" rel="noreferrer">releases page</a>. groff usually comes with your distribution; if not, install it to compile documents.',
         copy_btn: "Copy",
-        inst_step1: "# 1. Install build dependencies",
-        inst_step2: "# 2. Clone and build release binary",
-        inst_note: 'Tip: Run <code class="font-mono">po/i18n.sh install</code> once to install localization files for Spanish.',
+        inst_step1: "# Download the file from the latest release and run:",
+        tab_other: "Other (.tar.gz)",
+        inst_step2: "# Or build from source (Rust 1.92+)",
+        inst_note: 'Each file has its checksum in <code class="font-mono">SHA256SUMS</code>. Without <code class="font-mono">libpdfium</code> the viewer shows the error and the rest of the program keeps working. Pick the language in Preferences.',
         keys_eyebrow: "Productivity",
         keys_title: "Keyboard shortcuts",
-        keys_desc: 'Press <kbd class="border-paper-border dark:border-carbon-border">Ctrl+?</kbd> inside the app to view the full shortcuts dialog.',
+        keys_desc: 'Press <kbd class="border-paper-border dark:border-carbon-border">F1</kbd> inside the app to view the full shortcuts dialog.',
         k_open: "Open a document",
         k_save: "Save and compile",
         k_compile: "Compile without saving again",
         k_log: "Show or hide compilation log",
         k_fit: "Fit page to width",
         k_prefs: "Preferences",
+        k_find: "Find",
+        k_goto: "Go to line",
+        k_wrap: "Toggle line wrap",
         road_eyebrow: "Evolution",
         road_title: "Roadmap",
         r1_badge: "Current",
         r1_title: "Core Editor, Preview & Log",
-        r1_desc: "Source editor, Poppler PDF preview, structured groff message log, and asynchronous compilation on save.",
+        r1_desc: "Tabbed editor with search and go to line, pdfium PDF preview, structured groff message log, and asynchronous compilation on save.",
         r2_badge: "Next",
         r2_title: "Writing Comfort",
         r2_desc: 'Dedicated <code class="font-mono text-xs">mom</code> macro syntax highlighting, clickable errors jumping to line, macro completion, and recent files.',
@@ -724,30 +833,53 @@ cargo run --release</pre>
     // 5. Selector de Distribución e Instalación + Copiar al Portapapeles
     // -----------------------------------------------------------------------
     const distroCommands = {
-      fedora: "sudo dnf install gtk4-devel libadwaita-devel gtksourceview5-devel poppler-glib-devel blueprint-compiler groff",
-      ubuntu: "sudo apt install libgtk-4-dev libadwaita-1-dev libgtksourceview-5-dev libpoppler-glib-dev blueprint-compiler groff"
+      fedora: "sudo dnf install groff ./myne-0.1.0-1.x86_64.rpm",
+      ubuntu: "sudo apt install groff ./myne_0.1.0-1_amd64.deb",
+      other: "tar xzf myne-0.1.0-linux-x86_64.tar.gz"
     };
 
     function selectDistro(distro) {
       document.getElementById('distro-cmd').textContent = distroCommands[distro];
-      const fedBtn = document.getElementById('tab-fedora');
-      const ubuBtn = document.getElementById('tab-ubuntu');
-
-      if (distro === 'fedora') {
-        fedBtn.classList.add('bg-shumil-blue', 'text-white');
-        fedBtn.classList.remove('text-paper-muted', 'dark:text-carbon-muted');
-        ubuBtn.classList.remove('bg-shumil-blue', 'text-white');
-        ubuBtn.classList.add('text-paper-muted', 'dark:text-carbon-muted');
-      } else {
-        ubuBtn.classList.add('bg-shumil-blue', 'text-white');
-        ubuBtn.classList.remove('text-paper-muted', 'dark:text-carbon-muted');
-        fedBtn.classList.remove('bg-shumil-blue', 'text-white');
-        fedBtn.classList.add('text-paper-muted', 'dark:text-carbon-muted');
+      for (const d of Object.keys(distroCommands)) {
+        const on = d === distro;
+        const b = document.getElementById('tab-' + d);
+        b.classList.toggle('bg-shumil-blue', on);
+        b.classList.toggle('text-white', on);
+        b.classList.toggle('text-paper-muted', !on);
+        b.classList.toggle('dark:text-carbon-muted', !on);
       }
     }
 
+    // Botón de descarga con menú: el navegador no declara la distribución, así que se
+    // adivina y el visitante puede elegir otro formato (se recuerda).
+    (function () {
+      const base = 'https://github.com/MawCeron/myne/releases/download/v0.1.0/';
+      const btn = document.getElementById('dl-btn'), label = document.getElementById('dl-file');
+      const more = document.getElementById('dl-more'), menu = document.getElementById('dl-menu');
+      const opts = [...menu.querySelectorAll('a')];
+      const valid = opts.map(o => o.dataset.dl);
+      function pick(file) {
+        btn.href = base + file;
+        label.textContent = '· ' + (file.endsWith('.tar.gz') ? 'tar.gz' : file.split('.').pop());
+        opts.forEach(o => o.classList.toggle('on', o.dataset.dl === file));
+      }
+      function toggle(open) { menu.hidden = !open; more.setAttribute('aria-expanded', open); }
+      more.addEventListener('click', e => { e.stopPropagation(); toggle(menu.hidden); });
+      document.addEventListener('click', () => toggle(false));
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') toggle(false); });
+      opts.forEach(o => o.addEventListener('click', () => {
+        pick(o.dataset.dl); toggle(false); // el enlace sigue su curso y descarga
+        try { localStorage.setItem('myne-dl', o.dataset.dl); } catch (err) {}
+      }));
+      let saved; try { saved = localStorage.getItem('myne-dl'); } catch (err) {}
+      const ua = navigator.userAgent;
+      if (valid.includes(saved)) pick(saved);
+      else if (/Linux/i.test(ua) && !/Android/i.test(ua))
+        pick(/Fedora|Red Hat|CentOS|SUSE/i.test(ua) ? valid[0] : /Ubuntu|Debian|Mint/i.test(ua) ? valid[1] : valid[2]);
+    })();
+
     function copyInstallCommands() {
-      const text = `${document.getElementById('distro-cmd').textContent}\n\n${document.getElementById('build-cmd').textContent}`;
+      const text = document.getElementById('distro-cmd').textContent;
       const tempArea = document.createElement('textarea');
       tempArea.value = text;
       document.body.appendChild(tempArea);

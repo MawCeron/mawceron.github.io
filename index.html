@@ -325,14 +325,14 @@
               <span class="version-tag" data-repo="MawCeron/myne">v0.1.0</span>
             </div>
             <p class="slide-kind">groff/mom typesetting editor</p>
-            <p class="proj-desc">Desktop editor for groff and the mom macros: source on the left, live PDF preview on the right, recompiled on every save, with the compile log alongside.</p>
+            <p class="proj-desc">Desktop editor for groff and the mom macros: source on the left, live PDF preview on the right, recompiled on every save, with the compile log alongside. Light and dark themes follow the system.</p>
 
             <div class="diagram-box">
               <span class="diagram-label">TYPESETTING LOOP</span>
               <svg viewBox="0 0 320 74" width="100%" style="font-family: 'JetBrains Mono', monospace; font-size: 9.5px;">
                           <rect x="4" y="16" width="90" height="42" rx="4" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
                           <text x="49" y="34" text-anchor="middle" fill="var(--ink)" font-weight="600">groff / mom</text>
-                          <text x="49" y="48" text-anchor="middle" fill="var(--muted)">GtkSourceView</text>
+                          <text x="49" y="48" text-anchor="middle" fill="var(--muted)">iced editor</text>
                           <line x1="94" y1="37" x2="118" y2="37" stroke="var(--accent)" stroke-width="1.8"/>
                           <polygon points="118,33 124,37 118,41" fill="var(--accent)"/>
                           <rect x="124" y="16" width="84" height="42" rx="4" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
@@ -342,7 +342,7 @@
                           <polygon points="230,33 236,37 230,41" fill="var(--accent)"/>
                           <rect x="236" y="16" width="80" height="42" rx="4" fill="var(--surface)" stroke="var(--teal)" stroke-width="1.5"/>
                           <text x="276" y="34" text-anchor="middle" fill="var(--teal)" font-weight="700">Live PDF</text>
-                          <text x="276" y="48" text-anchor="middle" fill="var(--muted)">Poppler + Log</text>
+                          <text x="276" y="48" text-anchor="middle" fill="var(--muted)">pdfium + Log</text>
                         </svg>
             </div>
 
@@ -353,15 +353,15 @@
               </button>
               <div class="notes-drawer">
                 <ul>
-                              <li>Built in Rust with GTK 4, libadwaita, GtkSourceView, and Poppler for crisp vector PDF rendering.</li>
-                              <li>Runs natively on both Wayland and X11, with an interface localized to Spanish.</li>
+                              <li>Built in Rust with the iced 0.14 toolkit and software rendering (tiny-skia); PDF pages drawn with pdfium.</li>
+                              <li>Runs on Linux (Wayland and X11), with the interface in English and Spanish. Linux only.</li>
                               <li>Built specifically to author technical documents and CVs in <code>groff/mom</code> efficiently.</li>
                             </ul>
               </div>
             </div>
 
             <div class="card-foot">
-              <span>Rust · GTK 4 · libadwaita · Poppler · GPL-3.0</span>
+              <span>Rust · iced · pdfium · GPL-3.0</span>
               <span class="slide-links"><a class="repo-link" href="myne/?lang=en">Project page →</a> <a class="repo-link" href="https://github.com/MawCeron/myne" target="_blank" rel="noreferrer">GitHub ↗</a></span>
             </div>
           </div>

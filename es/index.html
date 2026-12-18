@@ -325,14 +325,14 @@
               <span class="version-tag" data-repo="MawCeron/myne">v0.1.0</span>
             </div>
             <p class="slide-kind">Editor de composición groff/mom</p>
-            <p class="proj-desc">Editor de escritorio para groff y las macros mom: código a la izquierda, vista previa del PDF a la derecha, recompilado en cada guardado y con la bitácora de compilación al lado.</p>
+            <p class="proj-desc">Editor de escritorio para groff y las macros mom: código a la izquierda, vista previa del PDF a la derecha, recompilado en cada guardado y con la bitácora de compilación al lado. Los temas claro y oscuro siguen al sistema.</p>
 
             <div class="diagram-box">
               <span class="diagram-label">CICLO DE COMPOSICIÓN</span>
               <svg viewBox="0 0 320 74" width="100%" style="font-family: 'JetBrains Mono', monospace; font-size: 9.5px;">
                           <rect x="4" y="16" width="90" height="42" rx="4" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
                           <text x="49" y="34" text-anchor="middle" fill="var(--ink)" font-weight="600">groff / mom</text>
-                          <text x="49" y="48" text-anchor="middle" fill="var(--muted)">GtkSourceView</text>
+                          <text x="49" y="48" text-anchor="middle" fill="var(--muted)">editor iced</text>
                           <line x1="94" y1="37" x2="118" y2="37" stroke="var(--accent)" stroke-width="1.8"/>
                           <polygon points="118,33 124,37 118,41" fill="var(--accent)"/>
                           <rect x="124" y="16" width="84" height="42" rx="4" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
@@ -342,7 +342,7 @@
                           <polygon points="230,33 236,37 230,41" fill="var(--accent)"/>
                           <rect x="236" y="16" width="80" height="42" rx="4" fill="var(--surface)" stroke="var(--teal)" stroke-width="1.5"/>
                           <text x="276" y="34" text-anchor="middle" fill="var(--teal)" font-weight="700">PDF en vivo</text>
-                          <text x="276" y="48" text-anchor="middle" fill="var(--muted)">Poppler + log</text>
+                          <text x="276" y="48" text-anchor="middle" fill="var(--muted)">pdfium + log</text>
                         </svg>
             </div>
 
@@ -353,15 +353,15 @@
               </button>
               <div class="notes-drawer">
                 <ul>
-                              <li>Rust con GTK 4, libadwaita, GtkSourceView y Poppler para un renderizado vectorial nítido del PDF.</li>
-                              <li>Funciona en Wayland y X11, con interfaz traducida al español.</li>
+                              <li>Rust con el toolkit iced 0.14 y render por software (tiny-skia); las páginas del PDF se dibujan con pdfium.</li>
+                              <li>Funciona en Linux (Wayland y X11), con interfaz en inglés y español. Solo para Linux.</li>
                               <li>Hecho para escribir documentos técnicos y CVs en <code>groff/mom</code> de forma eficiente.</li>
                             </ul>
               </div>
             </div>
 
             <div class="card-foot">
-              <span>Rust · GTK 4 · libadwaita · Poppler · GPL-3.0</span>
+              <span>Rust · iced · pdfium · GPL-3.0</span>
               <span class="slide-links"><a class="repo-link" href="../myne/?lang=es">Página del proyecto →</a> <a class="repo-link" href="https://github.com/MawCeron/myne" target="_blank" rel="noreferrer">GitHub ↗</a></span>
             </div>
           </div>
