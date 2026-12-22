@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="default">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connecting · lazyftp docs</title>
+  <meta name="description" content="How to connect to a server with FTP, FTPS or SFTP, and how to reconnect to it later without typing everything again.">
+  <meta name="theme-color" content="#1E1E1E">
+  <link rel="canonical" href="https://mawceron.dev/lazyftp/docs/connecting.html">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="docs.css">
+  <script>try{var t=localStorage.getItem("lazyftp-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+
+<header class="bar">
+  <div class="bar-in">
+    <button class="btn menu-btn" id="menu-btn" aria-expanded="false" aria-controls="side">☰</button>
+    <a class="brand" href="../" aria-label="lazyftp"><span class="wordmark"><span class="wm-lazy">lazy</span><span class="wm-ftp">ftp</span></span><span style="color:var(--text-muted);font-weight:600">/docs</span></a>
+    <span class="sp"></span>
+    <button class="btn search" id="search" type="button"><span>Search the docs</span><kbd>/</kbd></button>
+    <select class="btn" id="theme" aria-label="Theme">
+      <option value="default">default</option>
+      <option value="catppuccin-mocha">catppuccin-mocha</option>
+      <option value="catppuccin-latte">catppuccin-latte</option>
+      <option value="borland">borland</option>
+    </select>
+    <a class="btn" href="https://github.com/MawCeron/lazyftp" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <nav class="box side" id="side" aria-label="Documentation">
+    <span class="t">docs</span>
+    <div class="side-in">
+    <h4>Start</h4>
+    <a href="getting-started.html">Getting started</a>
+    <a href="./">Your first transfer</a>
+    <h4>Guides</h4>
+    <a href="connecting.html" aria-current="page">Connecting</a>
+    <a href="files.html">Working with files</a>
+    <a href="transfers.html">Transfers</a>
+    <h4>Reference</h4>
+    <a href="keybindings.html">Keybindings</a>
+    <a href="configuration.html">Configuration</a>
+    <a href="theming.html">Themes</a>
+    <a href="troubleshooting.html">Troubleshooting</a>
+    <h4>Contributors</h4>
+    <a href="architecture.html">Architecture</a>
+    <a href="style.html">Style</a>
+    <a href="contributing.html">Contributing</a>
+    <a href="security.html">Security</a>
+    </div>
+  </nav>
+
+  <main class="box active doc">
+    <span class="t">~/docs/connecting</span>
+    <span class="tr">v0.5.0</span>
+    <article class="prose" id="article">
+<h1>Connecting</h1>
+<p>How to connect to a server with FTP, FTPS or SFTP, and how to reconnect to it later without typing everything again.</p>
+<h2 id="open-the-connection-dialog">Open the connection dialog</h2>
+<p>Press <code>Ctrl+L</code>, or run <code>lazyftp</code> with no destination.</p>
+<table><thead><tr><th>Field</th><th>What to enter</th></tr></thead><tbody><tr><td>Proto</td><td><code>FTP</code>, <code>FTPS</code> or <code>SFTP</code>. Change it with <code>←</code>, <code>→</code> or <code>Space</code></td></tr><tr><td>Host</td><td>The server's name or IP address</td></tr><tr><td>User</td><td>Your user name</td></tr><tr><td>Pass</td><td>Your password</td></tr><tr><td>Port</td><td>Leave it empty to use the protocol's default: <code>21</code> for FTP and FTPS, <code>22</code> for SFTP</td></tr><tr><td>Key</td><td>SFTP only. The path to a private key (<code>~</code> works)</td></tr></tbody></table>
+<p><code>Tab</code> and <code>Shift+Tab</code> move between fields. <code>Enter</code> connects. <code>Esc</code> closes the dialog, or gives up on an attempt that is taking too long.</p>
+<p>Changing the host, the user or the protocol empties the Pass field, so a password you typed for one server is never sent to another.</p>
+<p>Once connected, the status line shows the protocol, user, host and state. The Remote panel opens in the directory the server puts you in, usually your home. If the server cannot say, it opens <code>/</code> and the Log explains why.</p>
+<h2 id="connect-from-the-command-line">Connect from the command line</h2>
+<pre><code>lazyftp                              # opens the connection dialog
+lazyftp nas                          # a favorite, or a Host from ~/.ssh/config
+lazyftp ana@nas.lan                  # user@host, FTP unless the port or scheme says otherwise
+lazyftp ana@nas.lan:22               # port 22 means SFTP, 990 means FTPS
+lazyftp sftp://ana@nas.lan:2222      # the scheme is explicit: ftp, ftps or sftp
+lazyftp -i ~/.ssh/work sftp://nas    # a private key for this connection</code></pre>
+<p>lazyftp connects at once when nothing more is needed: a stored password, or SFTP with an agent or key. Otherwise the dialog opens filled in, on the Pass field. A saved name wins over a host of the same name.</p>
+<p>The password is never accepted on the command line, so it stays out of your shell history. <code>user:pass@host</code> is refused. Flags go before the destination. The flags are listed in <a href="configuration.html">Configuration</a>.</p>
+<h2 id="connect-with-sftp">Connect with SFTP</h2>
+<p>lazyftp tries these, in order:</p>
+<ol><li>The key named in the Key field. If it cannot be used, lazyftp says so, because you asked for it.</li><li>The keys held by your ssh-agent, and the default keys <code>id_ed25519</code>, <code>id_ecdsa</code> and <code>id_rsa</code> under <code>~/.ssh</code>.</li><li>The password, if you typed one.</li></ol>
+<p>If a key is encrypted, type its passphrase in the Pass field. The Log records which method worked, for example <code>Authenticated with …</code>. On Windows the ssh-agent is not used, so name a key file instead.</p>
+<p>The first time you connect to a host, lazyftp shows its key type and fingerprint and waits for <code>y</code> or <code>n</code>. Accepting adds the key to <code>~/.ssh/known_hosts</code>, the same file <code>ssh</code> and <code>scp</code> use. If a known host presents a different key, the connection is refused and the message names the line in <code>known_hosts</code> that disagrees.</p>
+<p>If the server drops the session, lazyftp reopens it and writes a line in the Log. If it cannot, the dialog comes back with what you typed, and <code>Enter</code> is all it takes to reconnect.</p>
+<h2 id="connect-with-ftps">Connect with FTPS</h2>
+<p>FTPS certificates are verified, so a server with a self-signed certificate is refused. Port <code>990</code> is implicit FTPS: TLS starts as soon as the connection opens. On any other port, <code>21</code> included, lazyftp connects in plaintext and asks for TLS with <code>AUTH TLS</code>. If the server does not offer TLS, connect with FTP instead.</p>
+<h2 id="connect-with-plain-ftp">Connect with plain FTP</h2>
+<p>Plain FTP sends your user name, your password and every file unencrypted, so anyone on the network path can read them. The dialog starts on it, and any port other than 22 or 990 selects it. lazyftp warns about it in the dialog, in the status line while it connects, and in the Log.</p>
+<p>Use it only when the server offers nothing else, as some older hosting plans and network devices do. On a network you trust, such as a home LAN, the risk is smaller. Prefer SFTP or FTPS whenever you can.</p>
+<h2 id="reuse-a-connection">Reuse a connection</h2>
+<h3 id="servers-from-sshconfig">Servers from <code>~/.ssh/config</code></h3>
+<p>Every concrete <code>Host</code> entry in <code>~/.ssh/config</code> appears in the <code>Ctrl+O</code> list after your favorites, tagged <code>ssh</code>, with its <code>HostName</code>, <code>User</code>, <code>Port</code> and <code>IdentityFile</code> filled in. <code>Include</code> is followed, and wildcard blocks such as <code>Host *</code> apply the way <code>ssh</code> applies them. lazyftp only reads the file, and a missing or broken one is ignored. You cannot delete these entries from lazyftp, but <code>Ctrl+S</code> after filling one saves your own copy. <code>ProxyJump</code>, <code>ProxyCommand</code> and <code>Match</code> are not supported.</p>
+<h3 id="recent-connections">Recent connections</h3>
+<p>Every successful connection is remembered: protocol, host, port and user, never the password. In the dialog, <code>Ctrl+R</code> lists the last ten, most recent first. <code>Enter</code> connects and <code>e</code> fills the form so you can edit it first. They are kept in <code>history.toml</code> next to <code>config.toml</code>. A server that is also a favorite gets its keyring password filled in too.</p>
+<h3 id="favorites">Favorites</h3>
+<p>In the dialog, <code>Ctrl+S</code> saves the current host, user, port and protocol under a name. The suggested name never collides with an existing one. If you type a name that exists, lazyftp asks before replacing it and shows the old favorite next to the new one. <code>Ctrl+O</code> lists your favorites: <code>Enter</code> connects, <code>e</code> fills the form to edit it first, and <code>d</code> deletes one. Favorites live in <code>config.toml</code> under your config directory, <code>~/.config/lazyftp/</code> on Linux.</p>
+<p>The password is never written to that file. While saving, <code>Tab</code> toggles "remember password", which stores it in the system keyring (Secret Service, Keychain or Credential Manager) so the favorite connects without asking. Saving with it off removes the stored password, unless another favorite uses the same server. <code>Enter</code> on a favorite with no stored password opens the form on the Pass field, except for SFTP, which tries the agent and your keys first. Without a keyring the favorite is still saved and the password is asked each time, and the Log says so.</p>
+      <nav class="pn" aria-label="Pager">
+        <a href="./"><small>Previous</small>← Your first transfer</a>
+        <a href="files.html"><small>Next</small>Working with files →</a>
+      </nav>
+      <p class="edit"><a href="https://github.com/MawCeron/lazyftp/blob/main/docs/connecting.md" target="_blank" rel="noopener noreferrer">Edit this page on GitHub ↗</a></p>
+    </article>
+  </main>
+
+  <aside class="toc" aria-label="On this page">
+    <h4>On this page</h4>
+    <div id="toc"></div>
+  </aside>
+</div>
+
+<footer class="foot"><div>
+  <span><b>/</b> <span>search</span></span>
+  <span><b>t</b> <span>theme</span></span>
+  <span><b>?</b> <span>keys</span></span>
+</div></footer>
+
+<script>
+const root = document.documentElement;
+const themeSel = document.getElementById('theme');
+function setTheme(t) {
+  root.setAttribute('data-theme', t); themeSel.value = t;
+  try { localStorage.setItem('lazyftp-theme', t); } catch (e) {}
+  if (window.redrawDiagrams) requestAnimationFrame(window.redrawDiagrams);
+  requestAnimationFrame(() => document.querySelector('meta[name=theme-color]').content = getComputedStyle(root).getPropertyValue('--bar-bg').trim());
+}
+themeSel.value = root.getAttribute('data-theme');
+themeSel.onchange = () => setTheme(themeSel.value);
+
+// "On this page" is built from the h2 headings, so generated pages get it for free
+const toc = document.getElementById('toc');
+const heads = [...document.querySelectorAll('#article h2')];
+heads.forEach(h => { const a = document.createElement('a'); a.href = '#' + h.id; a.textContent = h.textContent; toc.appendChild(a); });
+const links = [...toc.children];
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id));
+}), { rootMargin: '-10% 0px -75% 0px' });
+heads.forEach(h => io.observe(h));
+
+const side = document.getElementById('side'), mb = document.getElementById('menu-btn');
+mb.onclick = () => mb.setAttribute('aria-expanded', side.classList.toggle('open'));
+
+// Mermaid diagrams: loaded only on pages that have them, colored from the active theme
+const diagrams = [...document.querySelectorAll('pre.mermaid')];
+if (diagrams.length) {
+  diagrams.forEach(d => { d.dataset.src = d.textContent; });
+  // Self-hosted Mermaid + ELK layout (see tools/mermaid-elk/README.md): no CDN needed
+  new Promise((ok, fail) => {
+    const s = document.createElement('script');
+    s.src = 'vendor/mermaid-11.17.2-elk.min.js'; s.onload = ok; s.onerror = fail;
+    document.head.appendChild(s);
+  }).then(() => {
+    const mermaid = window.mermaid;
+    // Draws are queued one after another: two at once (a theme change while the first draw
+    // is still running) made Mermaid read a half-replaced node and print "Syntax error".
+    let queue = Promise.resolve();
+    const draw = () => (queue = queue.then(async () => {
+      // mermaid can't parse color-mix() or var(); resolve every color to #rrggbb through a canvas
+      const cx = document.createElement('canvas').getContext('2d'), probe = document.createElement('span');
+      document.body.appendChild(probe);
+      const v = c => { probe.style.color = `var(${c})`; cx.fillStyle = '#000'; cx.fillStyle = getComputedStyle(probe).color; return cx.fillStyle; };
+      mermaid.initialize({ startOnLoad: false, layout: 'elk', theme: 'base', fontFamily: 'JetBrains Mono, monospace', themeVariables: {
+        background: v('--bg-mantle'), primaryColor: v('--bg-surface0'), primaryTextColor: v('--text-main'),
+        primaryBorderColor: v('--accent-primary'), lineColor: v('--text-muted'), secondaryColor: v('--bg-surface1'),
+        tertiaryColor: v('--bg-crust'), noteBkgColor: v('--bg-surface0'), noteTextColor: v('--text-main'),
+        actorBkg: v('--bg-surface0'), actorBorder: v('--accent-primary'), actorTextColor: v('--text-main'), signalColor: v('--text-main') } });
+      probe.remove();
+      for (const d of diagrams) {
+        d.removeAttribute('data-processed'); d.textContent = d.dataset.src;
+        try { await mermaid.run({ nodes: [d] }); d.classList.remove('failed'); }
+        catch (e) {
+          // In some browsers the very first ELK render fails and the next ones work: retry ELK
+          // once, and only then fall back to the plain layout.
+          console.warn('lazyftp docs: first ELK attempt failed, retrying', e);
+          d.removeAttribute('data-processed'); d.textContent = d.dataset.src;
+          try { await mermaid.run({ nodes: [d] }); d.classList.remove('failed'); continue; } catch (e1) { e = e1; }
+          console.error('lazyftp docs: ELK layout failed, falling back', e);
+          try {
+            d.removeAttribute('data-processed'); d.textContent = '%%{init: {"layout": "dagre"}}%%\n' + d.dataset.src;
+            await mermaid.run({ nodes: [d] }); d.classList.remove('failed');
+          } catch (e2) { console.error('lazyftp docs: diagram failed', e2); d.classList.add('failed'); d.textContent = d.dataset.src; }
+        }
+      }
+    }));
+    window.redrawDiagrams = draw;
+    // wait for the web fonts so text is measured with the final font
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(draw);
+  }).catch(e => { console.error('lazyftp docs: Mermaid did not load', e); diagrams.forEach(d => d.classList.add('failed')); });
+}
+
+// keys, like the app: / search (not wired yet), t cycles the theme
+addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey || /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  if (e.key === 't') { const o = [...themeSel.options]; setTheme(o[(themeSel.selectedIndex + 1) % o.length].value); }
+});
+</script>
+</body>
+</html>

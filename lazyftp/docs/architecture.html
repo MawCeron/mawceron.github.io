@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="default">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Architecture · lazyftp docs</title>
+  <meta name="description" content="How lazyftp is put together, for anyone changing it.">
+  <meta name="theme-color" content="#1E1E1E">
+  <link rel="canonical" href="https://mawceron.dev/lazyftp/docs/architecture.html">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="docs.css">
+  <script>try{var t=localStorage.getItem("lazyftp-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+
+<header class="bar">
+  <div class="bar-in">
+    <button class="btn menu-btn" id="menu-btn" aria-expanded="false" aria-controls="side">☰</button>
+    <a class="brand" href="../" aria-label="lazyftp"><span class="wordmark"><span class="wm-lazy">lazy</span><span class="wm-ftp">ftp</span></span><span style="color:var(--text-muted);font-weight:600">/docs</span></a>
+    <span class="sp"></span>
+    <button class="btn search" id="search" type="button"><span>Search the docs</span><kbd>/</kbd></button>
+    <select class="btn" id="theme" aria-label="Theme">
+      <option value="default">default</option>
+      <option value="catppuccin-mocha">catppuccin-mocha</option>
+      <option value="catppuccin-latte">catppuccin-latte</option>
+      <option value="borland">borland</option>
+    </select>
+    <a class="btn" href="https://github.com/MawCeron/lazyftp" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <nav class="box side" id="side" aria-label="Documentation">
+    <span class="t">docs</span>
+    <div class="side-in">
+    <h4>Start</h4>
+    <a href="getting-started.html">Getting started</a>
+    <a href="./">Your first transfer</a>
+    <h4>Guides</h4>
+    <a href="connecting.html">Connecting</a>
+    <a href="files.html">Working with files</a>
+    <a href="transfers.html">Transfers</a>
+    <h4>Reference</h4>
+    <a href="keybindings.html">Keybindings</a>
+    <a href="configuration.html">Configuration</a>
+    <a href="theming.html">Themes</a>
+    <a href="troubleshooting.html">Troubleshooting</a>
+    <h4>Contributors</h4>
+    <a href="architecture.html" aria-current="page">Architecture</a>
+    <a href="style.html">Style</a>
+    <a href="contributing.html">Contributing</a>
+    <a href="security.html">Security</a>
+    </div>
+  </nav>
+
+  <main class="box active doc">
+    <span class="t">~/docs/architecture</span>
+    <span class="tr">v0.5.0</span>
+    <article class="prose" id="article">
+<h1>Architecture</h1>
+<p>How lazyftp is put together, for anyone changing it.</p>
+<p>The first two sections are the map and are worth reading before any change. The last one says how to build and test it. The three in between (the client package, the rules, the traps) matter once you touch the network or the update loop, and can wait until you do.</p>
+<p><a href="style.html">style.md</a> is the companion to this one: it covers what the patch itself should look like, where this covers where it goes.</p>
+<h2 id="the-shape-of-the-program">The shape of the program</h2>
+<p>lazyftp moves files between the local machine and a server, from the keyboard. It is a single binary with no daemon. What it keeps on disk is small and all optional: <code>config.toml</code> (favorites and the theme name), <code>history.toml</code>, <code>pending.toml</code>, the themes directory, and the user's own <code>~/.ssh/known_hosts</code>. Passwords are never among it; they live in the operating system keyring. Everything else lives in memory for as long as it runs.</p>
+<p>Eight packages, all under <code>internal/</code> because none of them is meant to be imported by anything else:</p>
+<table><thead><tr><th>Package</th><th>Holds</th><th>Depends on</th></tr></thead><tbody><tr><td><code>ui</code></td><td>The screen and every keystroke. The <code>App</code> model, the panels, the connection bar</td><td><code>client</code>, <code>transfer</code>, <code>model</code>, <code>shared</code>, <code>config</code>, <code>theme</code></td></tr><tr><td><code>client</code></td><td>Reaching servers. The <code>Client</code> interface and its FTP/FTPS and SFTP implementations</td><td><code>model</code>, <code>shared</code></td></tr><tr><td><code>transfer</code></td><td>Running uploads and downloads in the background, reporting progress</td><td><code>client</code>, <code>model</code>, <code>shared</code></td></tr><tr><td><code>config</code></td><td>Everything persisted between runs: <code>config.toml</code>, the history, themes by name, the keyring</td><td><code>theme</code></td></tr><tr><td><code>theme</code></td><td>The theme file format, its validation, and the themes shipped in the binary</td><td>nothing</td></tr><tr><td><code>sshconfig</code></td><td>Reading the <code>Host</code> entries of <code>~/.ssh/config</code> as connections</td><td><code>config</code></td></tr><tr><td><code>model</code></td><td><code>FileInfo</code>, one entry in a listing, local or remote, with the same shape either way</td><td>nothing</td></tr><tr><td><code>shared</code></td><td>Types that would otherwise cause an import cycle: messages, the progress wrappers, <code>LineBuffer</code></td><td>nothing</td></tr></tbody></table>
+<pre class="mermaid">flowchart TD
+    ui --&gt; client
+    ui --&gt; transfer
+    ui --&gt; config
+    ui --&gt; theme
+    ui --&gt; model
+    ui --&gt; shared
+    transfer --&gt; client
+    transfer --&gt; model
+    transfer --&gt; shared
+    client --&gt; model
+    client --&gt; shared
+    config --&gt; theme
+    sshconfig --&gt; config</pre>
+<p><code>shared</code> is not a utility drawer. It exists because <code>transfer</code> sends messages that <code>ui</code> consumes, and <code>ui</code> starts transfers: putting the messages in either package makes the two import each other. If something belongs to one package, it goes in that package.</p>
+<h3 id="where-things-are">Where things are</h3>
+<p><code>main.go</code> parses the flags and the destination, loads the configuration, the history, the <code>~/.ssh/config</code> servers and the theme, opens the log file if asked, and starts the program. It only wires those together; the parsing of a destination lives in <code>config.ParseTarget</code>.</p>
+<p>Inside <code>ui</code>, <code>app.go</code> is the largest file in the project and the one to read first: it holds the model, the message dispatch, the layout arithmetic and the handlers. <code>panel.go</code> is the file browser used for both sides. <code>connectionbar.go</code> is the form at the top. <code>processes.go</code> and <code>log.go</code> are the two bottom panels. <code>canceldialog.go</code> is the list <code>c</code> opens, which reads <code>Manager.Jobs</code> and cancels through <code>Manager.Cancel</code>. <code>conflictdialog.go</code> holds the two questions about files that already exist: the one asked before a batch is queued, and the one a running job asks. <code>quitdialog.go</code> asks before quitting with transfers in flight. <code>helpers.go</code> draws the borders everything else sits inside.</p>
+<p><code>q</code> and <code>Ctrl+C</code> both go through <code>App.askToQuit</code>: with <code>Manager.Active()</code> at zero it quits at once, and otherwise it opens the quit dialog. Confirming runs <code>Manager.Stop</code> in a command, never in <code>Update</code>, since it blocks. <code>Stop</code> cancels every job and waits up to five seconds for them to delete their parts; the client disconnects only afterwards, because removing a remote part needs the connection. <code>Manager.Leftovers</code> lists what may remain: the parts of transfers still in progress, which <code>run</code> tracks until its cleanup ends, and the part of an upload kept because it could not be moved into place. <code>main</code> reads it from the final model and prints it to stderr, because the Log disappears with the screen. A second <code>Ctrl+C</code> skips the wait.</p>
+<p>Quitting also records what was unfinished. <code>Manager.Pending</code> lists the jobs that were enqueued and have not ended, a folder counting as one, and <code>App.recordPending</code> appends them to <code>pending.toml</code> before <code>Stop</code> runs, because <code>Stop</code> cancels every job and the manager forgets them. <code>quitNow</code> records them too when the confirmation did not, as with a second <code>Ctrl+C</code>, and <code>pendingRecorded</code> keeps a quit from writing them twice. Each entry carries the server it belongs to. On connecting, <code>offerPending</code> keeps the entries whose server matches by <code>Connection.SameServer</code> and opens <code>pendingDialog</code>. <code>Enter</code> and <code>d</code> remove that server's entries from the file, <code>Esc</code> leaves them, and entries of other servers are never touched. Re-queued jobs go through <code>App.enqueue</code> as new jobs with no resume state.</p>
+<pre class="mermaid">flowchart TD
+    Q(["q or Ctrl+C"]) --&gt; A{"Manager.Active()&lt;br/&gt;is zero?"}
+    A --&gt;|yes| N["quitNow"]
+    A --&gt;|no| D["quit dialog"]
+    D --&gt;|Enter| R["App.recordPending"]
+    D --&gt;|Esc| B(["back to the app"])
+    D --&gt;|"second Ctrl+C"| N
+    R --&gt; S["Manager.Stop&lt;br/&gt;cancel jobs, wait up to 5 s"]
+    S --&gt; X["disconnect the client"]
+    N --&gt;|"not yet recorded"| R2["App.recordPending"]
+    N --&gt; E(["quit, print Manager.Leftovers"])
+    R2 --&gt; E
+    X --&gt; E</pre>
+<p>Inside <code>client</code>, <code>client.go</code> declares the interface and the dial timeout, <code>protocol.go</code> holds the protocol type and the factory, and <code>ftp.go</code> and <code>sftp.go</code> are the two implementations. <code>sftp.go</code> also owns session recovery, with <code>sshauth.go</code> (how to authenticate) and <code>hostkey.go</code> (who to trust) beside it.</p>
+<h3 id="where-to-make-a-change">Where to make a change</h3>
+<ul><li><strong>A key binding or something on screen</strong> → <code>internal/ui</code>, usually <code>panel.go</code> or <code>app.go</code>.</li><li><strong>Something a server must do that it cannot do today</strong> → add it to the <code>Client</code> interface in <code>client.go</code> and implement it twice, in <code>ftp.go</code> and <code>sftp.go</code>. The compiler will find every caller; there is no dynamic dispatch to chase.</li><li><strong>How a transfer runs</strong> → <code>internal/transfer/manager.go</code>.</li><li><strong>A new field on a listed file</strong> → <code>internal/model/file.go</code>, then populate it in both clients and in <code>ui/local.go</code> for the local side.</li></ul>
+<h3 id="one-thing-that-is-not-obvious">One thing that is not obvious</h3>
+<p>There is no separate model layer between the UI and the network. <code>App</code> holds a <code>client.Client</code> directly and calls it. For a program of this size that is deliberate: the interface is the seam that keeps them apart, and adding a layer between them would buy indirection rather than isolation.</p>
+<h2 id="from-a-keystroke-to-a-transfer">From a keystroke to a transfer</h2>
+<p>lazyftp is a Bubble Tea program, which means the whole application is one value. <code>App</code> in <code>internal/ui/app.go</code> is the only <code>tea.Model</code>: it holds every piece of state, <code>Update</code> returns a new <code>App</code> for each message that arrives, and <code>View</code> draws the screen from whatever <code>App</code> currently holds. Nothing draws itself and nothing mutates in place.</p>
+<p>The panels (<code>Panel</code>, <code>ConnectionBar</code>, <code>ProcessesPanel</code>, <code>LogPanel</code>) look like models and have <code>Update</code> and <code>View</code> methods, but they are not registered with Bubble Tea and never receive a message on their own. <code>App</code> passes messages down to them and stores what they return. They are a way of splitting one large <code>Update</code> into readable pieces, not independent components.</p>
+<p><code>ProcessesPanel</code> keeps a <code>pace</code> for each running row and refreshes it from <code>paceTickMsg</code>, a one-second tick. <code>App</code> schedules the tick when the first row goes in progress and stops re-arming it when none is, so an idle app has no timer; <code>App.pacing</code> records whether one is scheduled. The rate is the bytes since the last tick, smoothed with a weight of 0.3 for the newest sample. The time left shows after 3 ticks, and 5 seconds without a byte reads as stalled. The title's counts come from the rows at draw time, so they cannot drift from the panel.</p>
+<pre class="mermaid">flowchart TD
+    K([keystroke]) --&gt; U["App.Update"]
+    U --&gt;|"the focused panel"| P["Panel.Update"]
+    P --&gt;|"NavigateMsg / TransferMsg&lt;br/&gt;returned as a Cmd"| Q(["message queue"])
+    U --&gt;|"tea.Cmd: connect, list,&lt;br/&gt;load a directory"| Q
+    T["transfer goroutine&lt;br/&gt;outside Bubble Tea"] --&gt;|"p.Send"| Q
+    Q --&gt; U
+    U --&gt; V["App.View"]</pre>
+<p><code>App.Update</code> reads a message in two passes. First a type switch handles the messages that concern the application as a whole (window resizes, global keys, connection results, directory listings) and returns early. Whatever survives that switch falls through to the bottom, where it is handed to the panel that currently has focus. A key that means something globally is therefore handled before any panel can see it, which is why <code>Ctrl+L</code> works from anywhere.</p>
+<p><strong>Panels do not act, they state an intention.</strong> When you press <code>Enter</code> on a directory, <code>Panel.Update</code> does not list anything: it returns a command that produces a <code>NavigateMsg</code> naming the panel and the path. <code>App</code> receives that message and decides what it means: a local navigation reads the filesystem, a remote one calls the client, and neither happens if there is no connection. The panel does not know which side it is on beyond a <code>local</code> flag, and knows nothing about clients at all. <code>TransferMsg</code> is the same shape: marking files and pressing the transfer key produces a message naming the source panel and the files, which <code>App</code> hands to the transfer manager.</p>
+<p>Messages that cross a package boundary live in <code>internal/shared/messages.go</code>; the transfer manager runs in its own package and needs to reach the UI, so its messages live there. Everything else is declared where it is produced: <code>ConnectMsg</code> in <code>connectionbar.go</code>, <code>NavigateMsg</code> in <code>panel.go</code>. The export status of the UI's own messages carries no meaning: <code>connectedMsg</code> is unexported and <code>NavigateMsg</code> is exported, yet neither is used outside <code>internal/ui</code>. That inconsistency is historical. New UI-only messages should be unexported.</p>
+<h3 id="two-ways-to-leave-the-update-loop">Two ways to leave the update loop</h3>
+<p>Anything slow has to run somewhere else, and there are two mechanisms with different rules:</p>
+<table><thead><tr><th></th><th><code>tea.Cmd</code></th><th>bare goroutine</th></tr></thead><tbody><tr><td>Started by</td><td>returning it from <code>Update</code></td><td><code>go</code> in <code>transfer.Manager</code></td></tr><tr><td>Owned by</td><td>Bubble Tea</td><td>us</td></tr><tr><td>On panic</td><td>recovered, terminal restored</td><td>kills the process unless we recover</td></tr><tr><td>Delivers by</td><td>returning a <code>Msg</code></td><td>calling <code>p.Send</code></td></tr><tr><td>Used for</td><td>connecting, listing, loading a directory</td><td>file transfers</td></tr></tbody></table>
+<p>A command is the default and the safer one. Transfers are the exception: they report progress many times over a long period rather than returning a single result, so they run as goroutines and push messages in. That is also why <code>transfer.Manager</code> installs its own <code>recover</code>, because Bubble Tea's does not reach code it did not start. Several commands can be started at once with <code>tea.Batch</code>.</p>
+<h3 id="the-things-that-bite">The things that bite</h3>
+<p><strong><code>p.Send</code> blocks.</strong> Bubble Tea's message channel is created with <code>make(chan Msg)</code>, with no buffer, so a send waits until the loop is free to receive. Send a message from inside <code>Update</code> and it waits for an <code>Update</code> that cannot finish.</p>
+<p>That is not hypothetical: goftp writes its control dialogue while a call is in progress, and those calls used to happen inside <code>Update</code>. Turning each log line into a message would have deadlocked the program. <code>shared.LineBuffer</code> exists for that: an <code>io.Writer</code> that parks complete lines under a mutex until someone collects them. <code>App.drainProtoLog</code> collects them at the top of every <code>Update</code>, where sending is safe.</p>
+<p>Which raises the second point: <strong>the drain only runs when a message arrives.</strong> During a connection attempt nothing would arrive for ten seconds, and the dialogue would appear all at once at the end. The spinner's tick is what keeps <code>Update</code> running while an attempt is in flight, so the log fills as it happens. The spinner is not only decoration.</p>
+<p><strong><code>program</code> is a function, not a <code>*tea.Program</code>.</strong> <code>App</code> needs the program to push messages from transfer goroutines, but the program is built from the model, so neither exists before the other. <code>main.go</code> closes over a variable that is filled in immediately afterwards:</p>
+<pre><code>var p *tea.Program
+app := ui.NewApp(func() *tea.Program { return p }, *verbose, logWriter, version, *highlightDiff)
+p = tea.NewProgram(app)</code></pre>
+<p>Callers must therefore expect <code>nil</code> until the program is running, which is what the <code>p == nil</code> guards in <code>transfer.Manager</code> are for, and they are what lets tests construct an <code>App</code> with no program at all.</p>
+<h3 id="where-state-lives">Where state lives</h3>
+<p><code>App</code> holds the client, the transfer manager, the focus and the connection status. The current directory of each side lives in <code>Panel.path</code>, not in the client. The client is told which path to list on every call and keeps no notion of where the user is. Selection and marks live in the panel that owns them.</p>
+<p>Connection attempts carry a number. <code>App.connectSeq</code> is incremented when an attempt starts and again when <code>Esc</code> abandons one, and the result carries the number it was started with. A result whose number no longer matches is dropped and its connection closed, which is what stops an abandoned attempt from connecting the application after the user has moved on.</p>
+<p><code>Client.Getwd</code> is on the interface because all three clients can answer it, so none can lack it unnoticed. The connect command calls <code>remoteStartDir</code> once <code>Connect</code> succeeds and carries the directory, and a note when it had to fall back to <code>/</code>, in <code>connectedMsg</code>. <code>handleConnected</code> logs the note and opens the directory. A directory that answers but cannot be listed is not retried at <code>/</code>: the usual listing error names it.</p>
+<h3 id="when-the-destination-exists">When the destination exists</h3>
+<p>A <code>transfer.Job</code> carries what to do when its destination exists. <code>OnExisting</code> is <code>Ask</code>, <code>Overwrite</code> or <code>Skip</code>, and <code>DestName</code> is the name to write under when it differs from the source's. The zero value is <code>Ask</code>, so a job built without a decision never overwrites.</p>
+<p>The first question is plain UI state. <code>handleTransfer</code> compares the batch with the destination panel's <code>files</code>, hidden files included, and if anything collides it opens a <code>conflictDialog</code> and queues nothing. The answers set <code>OnExisting</code> and <code>DestName</code> on each job, and a skipped file is left out of the batch.</p>
+<p>The second question comes from a job goroutine. Before writing each file, <code>Manager.settle</code> looks for it at the destination: one <code>List</code> per remote directory level, <code>os.Lstat</code> on the local side. This also catches a file the panel did not show because its listing was old. When the policy is <code>Ask</code>, the job sends a <code>ConflictMsg</code> with a buffered <code>Reply</code> channel and waits on that channel or on its context. <code>App</code> keeps the questions in <code>conflicts</code> and shows the oldest; answering sends on <code>Reply</code>, which never blocks <code>Update</code>. A question whose job has ended is dropped on the next <code>Update</code>, since nothing reads its channel any more. With <code>Reply.All</code>, an overwrite or a skip becomes the policy for the rest of the folder: the files of one folder job share the policy through a pointer, so the answer reaches every level below. A rename always answers one file.</p>
+<p>Downloads compare names through <code>transfer.Fold</code>, which lowercases them on Windows and macOS and leaves them as they are elsewhere. The conflict dialog, the level listing a folder download reads and <code>lookup</code> all key their maps by the folded name, and <code>settle</code> adds each file it lets through to that listing, so a later name that folds to the same one asks. It can ask when a case-sensitive volume would not need it, and it never overwrites unasked. Uploads keep exact names, because the server's filesystem decides.</p>
+<p>Whatever the answer, a job writes to <code>partPath()</code>, a hidden <code>.&lt;destName&gt;.part</code> in the destination directory. <code>place</code> moves it to <code>destPath()</code> once the client returns without an error and the last count the progress callback reported matches <code>expectedSize</code>. An upload stats the local file at that moment, through any link, and a lone download lists its directory again, since the panel's listing may be old; a folder walk's files use the walk's own listing. A symlink a server listed is not checked, because its size is the link's. Locally <code>place</code> uses <code>os.Rename</code>, after copying the replaced file's permission bits. Remotely it first calls <code>KeepMode</code>, which gives the part the replaced file's permissions (only SFTP can), then uses <code>Rename</code>, and when the server will not rename over a file it deletes the file and renames again. By then the part is complete, so if the second rename fails the part is kept and the Log says where it is. On a cancel or any other failure, <code>discardPartial</code> removes the part and leaves the destination alone. <code>Rename</code> does not use <code>posix-rename</code>, because F2 uses the same method and must not overwrite.</p>
+<pre class="mermaid">flowchart TD
+    E["Manager.Enqueue"] --&gt; W["queue"]
+    W --&gt;|"a slot is free"| G["guard, then run"]
+    G --&gt; T["settle: does the destination exist?"]
+    T --&gt;|"policy Ask"| C["ConflictMsg to App,&lt;br/&gt;wait for Reply"]
+    C --&gt; T2["answer: overwrite, skip or rename"]
+    T --&gt;|"no conflict"| P
+    T2 --&gt;|"skip"| Z(["job ends"])
+    T2 --&gt;|"overwrite or rename"| P["upload or download&lt;br/&gt;to the .part file"]
+    P --&gt;|"error or cancel"| F["discardPartial"]
+    P --&gt;|"size matches"| L["place: rename the part&lt;br/&gt;to the destination"]
+    F --&gt; Z
+    L --&gt; Z</pre>
+<p>A folder job also carries a <code>walk</code>, shared by pointer like the policy, which counts the entries and listed bytes seen so far; each subjob carries its depth, the top folder being 1. <code>runDir</code> and <code>runDirDownload</code> check the depth when they enter a folder and count each entry before handling it. Past a limit the walk is marked stopped and logs one line, and every level returns at its next check, so nothing starts after that line. The subjobs run one after another on the job's goroutine, so the walk needs no lock. <code>run</code> also checks a download's listed size against <code>Manager.freeSpace</code> (<code>statfs</code>, or <code>GetDiskFreeSpaceEx</code> on Windows) before calling the client. A file that does not fit fails alone, and free space that cannot be read lets the download go on.</p>
+<p>The walk also keeps what the folder's summary line reports: files done, failed and skipped, the bytes moved and the start time. <code>run</code> and <code>settle</code> add to it through the job's walk pointer, which is nil for a file outside a folder, so the calls are nil-safe. The top folder's function, at depth 1, defers <code>finish</code> once its listing is read. A cancelled folder logs no summary, and one stopped by a limit logs it after the <code>Stopped</code> line.</p>
+<h3 id="adding-to-the-loop">Adding to the loop</h3>
+<ul><li><strong>A key that only affects one panel</strong> goes in that panel's <code>Update</code>. If it needs the application to do something, return a command producing a message rather than reaching outward.</li><li><strong>A global key</strong> goes in the type switch in <code>App.Update</code>, before the fall-through.</li><li><strong>A new message</strong> goes in the file that produces it, unexported, unless it has to cross a package boundary, and then it belongs in <code>internal/shared</code>.</li></ul>
+<h2 id="talking-to-servers">Talking to servers</h2>
+<p>Everything that reaches a server goes through one interface, <code>client.Client</code> in <code>internal/client/client.go</code>. It declares what lazyftp needs a server to do: connect and disconnect, list a directory, upload, download, make a directory, rename, change permissions and delete, and nothing else. Paths are plain strings, listings come back as <code>[]model.FileInfo</code>, and progress is reported through a <code>func(int64)</code> callback that fires as bytes move.</p>
+<p>Two types implement it. <code>FTPClient</code> speaks FTP and FTPS, which are the same protocol with TLS negotiated on top, so one type covers both with a <code>tls</code> field deciding whether to negotiate. The port decides how: on 990 TLS starts with the connection (implicit FTPS), on any other port it is asked for with <code>AUTH TLS</code> (explicit FTPS). <code>SFTPClient</code> speaks SFTP, which is not FTP at all: it is a subsystem running over an SSH connection, and it needs two libraries stacked to get there.</p>
+<pre class="mermaid">flowchart TD
+    UI["internal/ui + internal/transfer"] --&gt; C{{"client.Client&lt;br/&gt;interface"}}
+    C --&gt; F["FTPClient"]
+    C --&gt; S["SFTPClient"]
+    F --&gt; G["MawCeron/goftp"]
+    S --&gt; P["pkg/sftp"]
+    P --&gt; X["x/crypto/ssh"]
+    G --&gt; N(["network"])
+    X --&gt; N</pre>
+<p><code>client.New(protocol, logger)</code> maps a protocol to an implementation and returns the interface, so the application holds a <code>Client</code> and never a concrete type. The individual constructors are exported as well, but going through <code>New</code> is what keeps the choice in one place. The protocol comes from the user's choice in the connection bar, never from the port: a server is free to sit on a non-standard port, and guessing from the port is what made plain FTP unreachable before v0.1.2. The one exception is a destination typed on the command line, where nothing was chosen: <code>config.ParseTarget</code> takes the scheme, then <code>--protocol</code>, and only then the port (22 is SFTP, 990 is FTPS, else FTP). Adding a fourth protocol means a constant in <code>Protocol</code>, an entry in <code>protocolNames</code>, a case in <code>New</code>, and a default port. The connection bar picks it up on its own.</p>
+<p>That interface is also what makes the rest of the program testable. A struct returning canned values stands in for a server, so the transfer manager and the update loop can be exercised without a network; see <code>stubClient</code> in <code>internal/ui/app_test.go</code>.</p>
+<p>Errors are wrapped with <code>%w</code> and name the address they failed against. The package returns errors and never logs. What the user sees is the UI's decision.</p>
+<h3 id="what-goftp-already-does-so-you-dont">What goftp already does, so you don't</h3>
+<p>Reading the library before writing code has repeatedly turned planned work into no work. These are worth knowing before touching the FTP path.</p>
+<p><strong>Dialling connects to nothing.</strong> <code>goftp.DialConfig</code> builds a connection pool and returns; the first real command is what opens a connection. Taken at face value it means every <code>Connect</code> succeeds, and the true failure (wrong host, refused login, no TLS) surfaces later as a failed listing over an interface already claiming to be connected. <code>FTPClient.Connect</code> therefore issues one round trip of its own so the failure lands where it happened.</p>
+<p><strong>The pool heals itself.</strong> Connections flagged as broken are dropped and replaced on the next call, so plain FTP survives an idle timeout with nothing on our side to handle. SFTP holds a single SSH connection and one session, and has no equivalent, which is why reconnection work is scoped to SFTP alone, in <code>SFTPClient</code> itself (see "A dropped SFTP session" below).</p>
+<p><strong>Uploads resume, conditionally.</strong> goftp restarts an interrupted upload with <code>REST STREAM</code>, but only after asserting the source to an <code>io.Seeker</code>. <code>shared.ProgressReader</code> consequently wraps an <code>io.ReadSeeker</code> and forwards <code>Seek</code>; wrapping a file in something that cannot seek disables resuming silently, with no error to notice.</p>
+<p><strong>Listing degrades on its own.</strong> <code>MLSD</code> is tried first and <code>LIST</code> used when the server rejects it. Nothing to detect or configure. What goftp does <em>not</em> handle is a server's <code>LIST</code> output using DOS/IIS format instead of Unix. goftp's parser only understands the latter and returns an error for the former. <code>FTPClient.readDir</code> catches that specific parse error and falls back to <code>readDirDOS</code>, which reissues <code>LIST</code> over a raw connection outside the pool and parses it itself; Unix-style listings never take this path, so the fallback costs nothing when it isn't needed. (<a href="https://github.com/MawCeron/lazyftp/issues/86">#86</a>)</p>
+<p><strong>There is no chmod.</strong> <code>SITE CHMOD</code> sits outside the FTP standard and goftp does not implement it, so changing permissions is an SFTP-only feature rather than one with an FTP gap.</p>
+<p><strong>One fallback that is narrower than it looks.</strong> goftp tries EPSV and drops to PASV when the server <em>rejects the command or answers something unparseable</em>. It does not drop to PASV when EPSV is accepted and the data connection then fails to open. That case hangs, and it is the reason the library exposes <code>DisableEPSV</code> at all. A hung transfer is not evidence that the fallback is broken; it may be a fallback that was never going to run.</p>
+<p><strong>PASV connects to the host you logged in to.</strong> The address in a PASV reply is the server's word for where to connect: a server behind NAT announces a private one, and a hostile one can name any host and port. EPSV never had the problem, because it reuses the control connection's host. <code>FTPClient.Connect</code> sets <code>IgnorePASVHost</code>, which the fork described below adds, so PASV does the same.</p>
+<p>The FTP client was originally <code>jlaffaye/ftp</code>, replaced by <code>secsy/goftp</code> for its handling of connections through NAT. That library has had no commit since 2020, so lazyftp now depends on <a href="https://github.com/MawCeron/goftp">MawCeron/goftp</a>, a fork that keeps its API and adds what lazyftp needs. It is an ordinary module with its own path, not a <code>replace</code> directive, which <code>go install</code> refuses.</p>
+<h3 id="what-ssh-does-not-do-for-you">What SSH does not do for you</h3>
+<p><code>ssh.Dial</code> passes <code>ClientConfig.Timeout</code> to the TCP dial and nowhere else. The handshake that follows has no deadline, so a host that accepts the connection and never announces itself as SSH waits forever, and an FTP server sharing port 22 does exactly that. Worse, a host that completes the SSH handshake but never answers the <code>sftp</code> subsystem request would hang the same way one layer up. <code>SFTPClient.Connect</code> consequently dials by hand, sets a deadline, and only clears it once <code>sftp.NewClient</code> has actually finished negotiating the subsystem. That covers both handshakes, not just the first, and left in place any longer it would expire in the middle of a transfer.</p>
+<p>Addresses are assembled with <code>net.JoinHostPort</code>. <code>fmt.Sprintf("%s:%d", …)</code> produces something unusable for IPv6 hosts, and <code>go vet</code> will tell you so.</p>
+<h3 id="a-dropped-sftp-session">A dropped SFTP session</h3>
+<p><code>SFTPClient</code> gives itself what FTP's pool gives for free. Two things find a dead session: a <code>keepalive@openssh.com</code> request every 30 seconds, which also keeps idle timeouts away, and any operation failing with a connection-lost error (<code>sftp.ErrSSHFxConnectionLost</code>, EOF, a closed or reset socket). Either one calls <code>reconnect</code>, which dials again from the host, user and credentials kept in the client, so nothing is asked twice, and swaps the session in.</p>
+<p>Operations run through <code>do</code>. One that is safe to repeat (a listing, a transfer that starts over, <code>MkdirAll</code>) runs again on the new session. One that is not (a rename or a delete, which the server may have finished before the drop) reports the loss instead and leaves the session ready for the next try. Remote paths are absolute, so the panel's current directory survives untouched.</p>
+<pre class="mermaid">flowchart TD
+    O["SFTPClient.do"] --&gt; F["run the operation"]
+    F --&gt;|"no connection-lost error"| OK(["return the result"])
+    F --&gt;|"connection lost"| R["reconnect: dial again, swap the session in"]
+    R --&gt;|"failed"| OFF(["report it: the app goes offline"])
+    R --&gt;|"reopened"| Q{"safe to repeat?"}
+    Q --&gt;|"yes"| F2["run it again on the new session"]
+    Q --&gt;|"no"| LOST(["report the loss,&lt;br/&gt;session ready for the next try"])
+    F2 --&gt; OK</pre>
+<p><code>Client.Chmod</code> is on the interface, and <code>FileInfo.Mode</code> carries the permission bits an SFTP listing reports. FTP has no standard command for it, so <code>FTPClient.Chmod</code> returns an error, and the Remote panel opens the permissions input only when the App has marked the connection as SFTP. Applying a mode is safe to repeat, so <code>SFTPClient.Chmod</code> runs again on a new session after a drop. The command tries every target and returns one result per target, so one refusal does not hide the others.</p>
+<p>Several goroutines usually see the same failure, since every transfer is its own goroutine. <code>recMu</code> lets the first dial while the rest wait and then find the new session already installed; a session is told apart by its <code>*ssh.Client</code>. <code>Disconnect</code> sets <code>closed</code>, so a keepalive that fires afterwards does not dial.</p>
+<p>The client never logs, so <code>SetSessionNotifier</code> reports each outcome. Reopened is a line in the Log. Not reopened takes the app offline and puts the connection dialog up with what was typed still in it: Enter is the whole recovery. FTP is not touched.</p>
+<h3 id="how-sftp-authenticates-and-who-it-trusts">How SFTP authenticates and who it trusts</h3>
+<p><strong>Authentication</strong> (<code>internal/client/sshauth.go</code>) offers a key the user named in the Key field first, and reports it when it cannot be used, since that was a choice and not a default that happens to be missing. Then come the ssh-agent and the default keys (<code>id_ed25519</code>, <code>id_ecdsa</code>, <code>id_rsa</code> under <code>~/.ssh</code>), and last the password if one was typed. <code>ssh</code> tries one <code>publickey</code> method per connection, so the agent's signers and the key files are handed over together. It reports which methods failed but never which one succeeded, so <code>sshAuth</code> records what it offered and the UI logs it as "Authenticated with …". The password field doubles as the passphrase for encrypted keys: the connection form has no second secret, and a key that stays locked is named in the error. The Windows agent's named pipe is not reached.</p>
+<p><strong>Host keys</strong> (<code>internal/client/hostkey.go</code>) are checked against the user's own <code>~/.ssh/known_hosts</code>, the file <code>ssh</code> and <code>scp</code> already share. A changed key refuses the connection and names the line that disagrees. An unknown host is never trusted silently: the client calls a <code>HostKeyPrompt</code>, the UI shows the fingerprint and blocks the handshake until <code>y</code> or <code>n</code>, and accepting appends the key to the file. With no prompt installed an unknown host is refused. The handshake deadline is lifted while the question is open, because the user is reading, not stalling.</p>
+<p><strong><code>~/.ssh/config</code></strong> (<code>internal/sshconfig</code>) is read with <code>kevinburke/ssh_config</code>, which resolves wildcards and first-value-wins. It resolves values through <code>Include</code> but does not list the hosts an included file defines, so <code>aliases</code> reads those files again to enumerate them. Only concrete <code>Host</code> names become entries; patterns with <code>*</code>, <code>?</code> or <code>!</code> are not servers.</p>
+<h3 id="choices-that-look-arbitrary">Choices that look arbitrary</h3>
+<ul><li><strong><code>dialTimeout</code> is a constant.</strong> Anything a user must configure before they can connect is a bug, not an option. Nothing lazyftp accepts on the command line is required to connect: <code>--verbose</code> and <code>--log-file</code> are diagnostic, <code>--no-nerd-fonts</code> and <code>--highlight-diff</code> change what's drawn but never what a server needs, and <code>--version</code> prints and exits.</li><li><strong>FTPS certificates are verified.</strong> The absence of <code>InsecureSkipVerify</code> is deliberate: a self-signed certificate fails loudly rather than being waved through.</li><li><strong>A refused FTPS connection names two causes.</strong> Servers without TLS refuse <code>AUTH TLS</code> with a <code>530</code>, the same reply they give a bad login, and the two cannot be told apart from the reply. Naming only one would send people to check a password that was never wrong.</li><li><strong>The control dialogue goes to an injected <code>io.Writer</code></strong>, which <code>--verbose</code> points at a <code>shared.LineBuffer</code>. SFTP has no control dialogue to capture, so <code>SFTPClient</code> writes one line per request to the same writer (<code>&gt; READDIR /x</code>, then <code>&lt; READDIR /x ok</code> or <code>failed: …</code>): verbose is request-level there, wire-level for FTP. The UI drains both as <code>LogVerbose</code>, shown as <code>DEBUG</code> and dimmed, so neither reads like the app's own entries.</li></ul>
+<h2 id="configuration-and-secrets">Configuration and secrets</h2>
+<p><code>internal/config</code> owns everything persisted between runs.</p>
+<ul><li><strong>Location:</strong> <code>config.toml</code> under <code>os.UserConfigDir()/lazyftp/</code>, so <code>$XDG_CONFIG_HOME</code> or <code>~/.config</code> on Linux, <code>%AppData%</code> on Windows, <code>~/Library/Application Support</code> on macOS.</li><li><strong>Format:</strong> TOML, hand-editable. A missing file is the first run and a malformed one yields the defaults plus an error for the Log; neither stops startup.</li><li><strong><code>max_transfers</code> caps simultaneous transfers.</strong> Default 5, at most 10. <code>Config.TransferLimit</code> corrects a negative or oversized value and returns a note, which <code>App.WithConfig</code> writes to the Log; zero is the default, since an integer cannot be told from a missing key. The same number sizes the transfer queue and, for FTP, the connection pool (plus one, so browsing never waits).</li><li><strong>Folder limits.</strong> <code>max_transfer_depth</code> (64), <code>max_transfer_entries</code> (100000) and <code>max_transfer_bytes</code> (0, no limit) bound one folder job. <code>Config.WalkLimits</code> corrects a negative value to its default and returns a note per correction, which <code>App.WithConfig</code> logs; <code>handleConnected</code> passes the limits to <code>Manager.SetLimits</code>.</li><li><strong>History is a separate file.</strong> <code>history.toml</code> holds the last ten connections, rewritten after every successful connect; <code>config.toml</code> is the one people edit, and an app rewriting it that often would fight them. Both use the same <code>Config</code> type.</li><li><strong>Secrets never touch the file.</strong> <code>Connection</code> has no password field. Passwords live in the operating system keyring (Secret Service, Keychain, Credential Manager), keyed by <code>protocol://user@host:port</code>, so a favorite connects without asking. With no keyring available, <code>Secret</code> returns <code>ErrNoSecret</code> and the caller asks for the password as it does today.</li><li><strong>A password lasts as long as something remembers it.</strong> Saving a favorite with "remember" off removes the keyring entry, unless another favorite names the same server, since they share it. The connection form empties its password field when the host, the user or the protocol changes, so a password typed or loaded for one server is never sent to another.</li></ul>
+<h2 id="themes">Themes</h2>
+<p>Colors are semantic tokens in <code>internal/ui/theme.go</code>, resolved against the terminal's light or dark background by <code>SetTheme</code>. A user theme (<code>internal/theme</code>, loaded by <code>config.LoadTheme</code>) is laid over that result token by token, so nothing a theme leaves out is lost, and every theme file is data: adding one touches no code. <code>LoadTheme</code> looks for <code>&lt;config dir&gt;/lazyftp/themes/&lt;name&gt;.toml</code> first and then at the themes embedded in the binary (<code>internal/theme/builtin</code>), so a user's file replaces a shipped one of the same name.</p>
+<p><code>Parse</code> rejects what would otherwise do nothing silently: an unknown key, a color that is not <code>#RGB</code> or <code>#RRGGBB</code>, a theme with no colors. A theme name becomes a file name, so <code>ThemePath</code> refuses anything but letters, digits, <code>.</code>, <code>_</code> and <code>-</code>, and a leading dot, which keeps <code>theme = "../config"</code> inside the directory.</p>
+<p><code>background</code> is applied through <code>tea.View.BackgroundColor</code>, which asks the terminal to change its own background: the app still paints no background, and a terminal that ignores the request is not an error. Two things depend on it. Light/dark detection re-asks the terminal on a 200 ms poll, and a theme that changes the background would answer its own question, so a palette that names one stops the detection (<code>themeFixed</code>); a theme naming a background in both palettes asks once to choose (<code>themeOnce</code>), never again, so it cannot flip. And <code>NO_COLOR</code> is checked in <code>terminalBackground</code>, because the renderer strips color escapes for it but the background is a terminal setting that would slip past that.</p>
+<p><code>internal/theme/shipped_test.go</code> parses every shipped theme, the embedded ones and <code>docs/themes/</code>, and holds <code>default.toml</code> to the contrast rule the built-in palette was chosen by: 4.5:1 for text, also on the status bar, and 3:1 for borders. A ui test keeps that file identical to the palette in <code>theme.go</code>, which makes the rule the palette's. Other themes are not held to it: a custom theme is the user's taste, and Catppuccin Latte keeps its own pastels.</p>
+<h2 id="rules-that-are-easy-to-break">Rules that are easy to break</h2>
+<p>Each of these was learned by breaking it. Some restate, as a rule you can scan, what earlier sections explain at length. The code holds to all of them today.</p>
+<p><strong>Nothing slow runs inside <code>Update</code>.</strong> A network call in the update loop freezes the whole interface for as long as the server takes, drawing nothing and accepting no keys, and a dial against an unreachable host takes ten seconds. Return a <code>tea.Cmd</code> instead. The same applies to <code>View</code>, which should only read state and never compute anything expensive.</p>
+<p><strong>Never call <code>p.Send</code> from inside <code>Update</code>.</strong> The channel is unbuffered, so it waits for a loop that is waiting for you. If you need to hand data to the loop from code that runs inside it, park it. <code>shared.LineBuffer</code> is the existing example.</p>
+<p><strong>Recover in any goroutine you start yourself.</strong> Bubble Tea recovers panics in the update loop and in the goroutines it starts for commands, and restores the terminal on the way out. It knows nothing about a goroutine started with <code>go</code>, and a panic there kills the process with the terminal still in raw mode, leaving the user with an unusable shell. <code>transfer.Manager.guard</code> is the pattern: it recovers, sends a <code>TransferErrorMsg</code> so the row stops reading as in progress, and logs which file failed.</p>
+<p><strong>Local and remote paths do not share code.</strong> Remote paths are POSIX regardless of the machine lazyftp runs on; local paths follow the host, which on Windows means backslashes and a <code>C:\</code> root with no leading separator. <code>Panel</code> carries a <code>local</code> flag and picks <code>path/filepath</code> or <code>path</code> accordingly. Using one for the other crashes on Windows the moment someone presses <code>-</code> in the home directory.</p>
+<p><strong>Every derived width and height can go negative.</strong> The layout divides the terminal and subtracts for borders and titles, so a narrow enough window produces negative numbers that reach <code>strings.Repeat</code>, which panics, and slice expressions, which panic differently. Clamp at the point of derivation. The current code does, and <code>TestRenderingSurvivesAnyTerminalSize</code> is what keeps it that way.</p>
+<p><strong>The <code>client</code> package returns errors and never prints.</strong> What the user is told, and whether it reaches the log panel or a file, is the UI's decision.</p>
+<p><strong><code>Update</code> returns a new <code>App</code>.</strong> The model is a value; the panels are values inside it. Storing a pointer to a panel or mutating one in place will appear to work and then lose changes, because the loop keeps whatever <code>Update</code> returned rather than whatever you modified.</p>
+<p><strong>Text from a server is never drawn as it came.</strong> Lipgloss and the terminal act on the escape sequences they find in a string, so a file name with one in it can retitle the window, write to the clipboard or redraw the screen. Names, paths and messages go through <code>printable</code> (<code>internal/ui/helpers.go</code>) before they are rendered or logged. <code>LogPanel.Add</code> applies it to every message, which covers the Log panel and <code>--log-file</code> at once; the file rows, the path line, the file info box and the Processes rows call it where they draw a name. The names themselves are not changed, so a file with such a name can still be transferred.</p>
+<p><strong>A name from a server is one path component.</strong> A download builds its local path with <code>filepath.Join</code>, and Join cleans <code>..</code> instead of refusing it, so a listing entry called <code>../../outside</code> writes outside the download directory. <code>safeName</code> in <code>internal/transfer/manager.go</code> has to accept a name before any path is built from it; a refused entry is logged and skipped.</p>
+<p><strong>An FTP path cannot hold a line break or a NUL.</strong> goftp ends each command with CRLF but does not look inside the path, so a name with a line break in it becomes two commands. <code>checkPath</code> in <code>internal/client/ftp.go</code> refuses such a path in every <code>FTPClient</code> method before anything is sent. SFTP is binary and has no such problem.</p>
+<h2 id="known-traps">Known traps</h2>
+<p>Defects that exist today, listed because building on top of one is expensive to undo. Each has an issue; when it is fixed, its entry here goes with it.</p>
+<p>None at present.</p>
+<h2 id="running-and-testing-it">Running and testing it</h2>
+<pre><code>go build -o lazyftp . &amp;&amp; ./lazyftp
+go build ./... &amp;&amp; go vet ./... &amp;&amp; go test ./...</code></pre>
+<p>CI runs those three on Linux and Windows for every pull request and for pushes to <code>main</code> and <code>develop</code>, plus <code>go test -race</code> and a <code>gofmt</code> check on Linux. The race detector needs cgo, which is not available on every runner. Windows is in the matrix deliberately: path handling differs there, and the crash that put it in the matrix was reachable on the first keystroke of a fresh install.</p>
+<p>A second workflow runs <code>govulncheck</code> on the same events and every Monday, and fails when a vulnerability is reachable from the code. The Go version is the one <code>go.mod</code> names, so it names a release whose standard library is already patched. Pushing a tag builds the release with GoReleaser, and Dependabot opens weekly pull requests for the modules and the actions.</p>
+<p><code>--verbose</code> puts the FTP control dialogue, or SFTP's request lines, in the Log panel, and <code>--log-file &lt;path&gt;</code> writes everything the panel shows to a file as well. Together they are how a connection problem becomes something readable, including one against a server you cannot reach yourself.</p>
+<h3 id="what-the-tests-cover-and-how">What the tests cover, and how</h3>
+<p>There is no mocking framework and no fixtures. Three patterns carry almost everything:</p>
+<p><strong>A stub for the <code>Client</code> interface.</strong> <code>stubClient</code> in <code>internal/ui/app_test.go</code> implements the interface with canned returns, which makes the update loop and the transfer manager testable with no network. Whatever you add to the interface, add it there too.</p>
+<p><strong>Driving the model with messages.</strong> An <code>App</code> is a value, so a test constructs one, sends messages through <code>Update</code>, and asserts on what comes back, with no terminal and no program required. The connection tests work this way: they send an <code>Esc</code> key, then a <code>connectedMsg</code> carrying a stale sequence number, and assert that the application did not connect.</p>
+<p>Some tests are worth knowing about before changing what they guard:</p>
+<ul><li><code>TestRenderingSurvivesAnyTerminalSize</code> renders the whole application at every size from 0×0 to 24×24. It asserts nothing about appearance, and reaching the end without a panic is the assertion. Layout changes should be run against it first.</li><li><code>TestTabbingReachesEveryFieldAndWrapsAround</code> walks the connection bar's focus cycle. The protocol field has no text input behind it, and focusing the empty slot standing in for one panics.</li><li><code>protocol_test.go</code> and <code>progress_test.go</code> cover pure logic: default ports, cycling, and the progress wrapper's seeking.</li></ul>
+<p><strong>A fake server, where the protocol itself is the subject.</strong> <code>fakeFTP</code> in <code>internal/client/ftpserver_test.go</code> is a small FTP server that records every command line it receives, serves a chosen <code>LIST</code> and can announce another address in a PASV reply, so a test can say which commands did and did not reach the wire. The SFTP side has <code>testServer</code> in <code>sftp_recover_test.go</code>, which can also cut its connections on demand.</p>
+<p>Tests are worth writing where logic is pure or reachable by message. Anything that needs a real server is verified by hand against one, and said plainly when it has not been.</p>
+      <nav class="pn" aria-label="Pager">
+        <a href="troubleshooting.html"><small>Previous</small>← Troubleshooting</a>
+        <a href="style.html"><small>Next</small>Style →</a>
+      </nav>
+      <p class="edit"><a href="https://github.com/MawCeron/lazyftp/blob/main/docs/architecture.md" target="_blank" rel="noopener noreferrer">Edit this page on GitHub ↗</a></p>
+    </article>
+  </main>
+
+  <aside class="toc" aria-label="On this page">
+    <h4>On this page</h4>
+    <div id="toc"></div>
+  </aside>
+</div>
+
+<footer class="foot"><div>
+  <span><b>/</b> <span>search</span></span>
+  <span><b>t</b> <span>theme</span></span>
+  <span><b>?</b> <span>keys</span></span>
+</div></footer>
+
+<script>
+const root = document.documentElement;
+const themeSel = document.getElementById('theme');
+function setTheme(t) {
+  root.setAttribute('data-theme', t); themeSel.value = t;
+  try { localStorage.setItem('lazyftp-theme', t); } catch (e) {}
+  if (window.redrawDiagrams) requestAnimationFrame(window.redrawDiagrams);
+  requestAnimationFrame(() => document.querySelector('meta[name=theme-color]').content = getComputedStyle(root).getPropertyValue('--bar-bg').trim());
+}
+themeSel.value = root.getAttribute('data-theme');
+themeSel.onchange = () => setTheme(themeSel.value);
+
+// "On this page" is built from the h2 headings, so generated pages get it for free
+const toc = document.getElementById('toc');
+const heads = [...document.querySelectorAll('#article h2')];
+heads.forEach(h => { const a = document.createElement('a'); a.href = '#' + h.id; a.textContent = h.textContent; toc.appendChild(a); });
+const links = [...toc.children];
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id));
+}), { rootMargin: '-10% 0px -75% 0px' });
+heads.forEach(h => io.observe(h));
+
+const side = document.getElementById('side'), mb = document.getElementById('menu-btn');
+mb.onclick = () => mb.setAttribute('aria-expanded', side.classList.toggle('open'));
+
+// Mermaid diagrams: loaded only on pages that have them, colored from the active theme
+const diagrams = [...document.querySelectorAll('pre.mermaid')];
+if (diagrams.length) {
+  diagrams.forEach(d => { d.dataset.src = d.textContent; });
+  // Self-hosted Mermaid + ELK layout (see tools/mermaid-elk/README.md): no CDN needed
+  new Promise((ok, fail) => {
+    const s = document.createElement('script');
+    s.src = 'vendor/mermaid-11.17.2-elk.min.js'; s.onload = ok; s.onerror = fail;
+    document.head.appendChild(s);
+  }).then(() => {
+    const mermaid = window.mermaid;
+    // Draws are queued one after another: two at once (a theme change while the first draw
+    // is still running) made Mermaid read a half-replaced node and print "Syntax error".
+    let queue = Promise.resolve();
+    const draw = () => (queue = queue.then(async () => {
+      // mermaid can't parse color-mix() or var(); resolve every color to #rrggbb through a canvas
+      const cx = document.createElement('canvas').getContext('2d'), probe = document.createElement('span');
+      document.body.appendChild(probe);
+      const v = c => { probe.style.color = `var(${c})`; cx.fillStyle = '#000'; cx.fillStyle = getComputedStyle(probe).color; return cx.fillStyle; };
+      mermaid.initialize({ startOnLoad: false, layout: 'elk', theme: 'base', fontFamily: 'JetBrains Mono, monospace', themeVariables: {
+        background: v('--bg-mantle'), primaryColor: v('--bg-surface0'), primaryTextColor: v('--text-main'),
+        primaryBorderColor: v('--accent-primary'), lineColor: v('--text-muted'), secondaryColor: v('--bg-surface1'),
+        tertiaryColor: v('--bg-crust'), noteBkgColor: v('--bg-surface0'), noteTextColor: v('--text-main'),
+        actorBkg: v('--bg-surface0'), actorBorder: v('--accent-primary'), actorTextColor: v('--text-main'), signalColor: v('--text-main') } });
+      probe.remove();
+      for (const d of diagrams) {
+        d.removeAttribute('data-processed'); d.textContent = d.dataset.src;
+        try { await mermaid.run({ nodes: [d] }); d.classList.remove('failed'); }
+        catch (e) {
+          // In some browsers the very first ELK render fails and the next ones work: retry ELK
+          // once, and only then fall back to the plain layout.
+          console.warn('lazyftp docs: first ELK attempt failed, retrying', e);
+          d.removeAttribute('data-processed'); d.textContent = d.dataset.src;
+          try { await mermaid.run({ nodes: [d] }); d.classList.remove('failed'); continue; } catch (e1) { e = e1; }
+          console.error('lazyftp docs: ELK layout failed, falling back', e);
+          try {
+            d.removeAttribute('data-processed'); d.textContent = '%%{init: {"layout": "dagre"}}%%\n' + d.dataset.src;
+            await mermaid.run({ nodes: [d] }); d.classList.remove('failed');
+          } catch (e2) { console.error('lazyftp docs: diagram failed', e2); d.classList.add('failed'); d.textContent = d.dataset.src; }
+        }
+      }
+    }));
+    window.redrawDiagrams = draw;
+    // wait for the web fonts so text is measured with the final font
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(draw);
+  }).catch(e => { console.error('lazyftp docs: Mermaid did not load', e); diagrams.forEach(d => d.classList.add('failed')); });
+}
+
+// keys, like the app: / search (not wired yet), t cycles the theme
+addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey || /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  if (e.key === 't') { const o = [...themeSel.options]; setTheme(o[(themeSel.selectedIndex + 1) % o.length].value); }
+});
+</script>
+</body>
+</html>

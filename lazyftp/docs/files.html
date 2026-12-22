@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="default">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Working with files · lazyftp docs</title>
+  <meta name="description" content="How to move around the Local and Remote panels, find a file, select several, and create, rename, delete or change files. The keys are the same in both panels, except where a step says otherwise.">
+  <meta name="theme-color" content="#1E1E1E">
+  <link rel="canonical" href="https://mawceron.dev/lazyftp/docs/files.html">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="docs.css">
+  <script>try{var t=localStorage.getItem("lazyftp-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+
+<header class="bar">
+  <div class="bar-in">
+    <button class="btn menu-btn" id="menu-btn" aria-expanded="false" aria-controls="side">☰</button>
+    <a class="brand" href="../" aria-label="lazyftp"><span class="wordmark"><span class="wm-lazy">lazy</span><span class="wm-ftp">ftp</span></span><span style="color:var(--text-muted);font-weight:600">/docs</span></a>
+    <span class="sp"></span>
+    <button class="btn search" id="search" type="button"><span>Search the docs</span><kbd>/</kbd></button>
+    <select class="btn" id="theme" aria-label="Theme">
+      <option value="default">default</option>
+      <option value="catppuccin-mocha">catppuccin-mocha</option>
+      <option value="catppuccin-latte">catppuccin-latte</option>
+      <option value="borland">borland</option>
+    </select>
+    <a class="btn" href="https://github.com/MawCeron/lazyftp" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <nav class="box side" id="side" aria-label="Documentation">
+    <span class="t">docs</span>
+    <div class="side-in">
+    <h4>Start</h4>
+    <a href="getting-started.html">Getting started</a>
+    <a href="./">Your first transfer</a>
+    <h4>Guides</h4>
+    <a href="connecting.html">Connecting</a>
+    <a href="files.html" aria-current="page">Working with files</a>
+    <a href="transfers.html">Transfers</a>
+    <h4>Reference</h4>
+    <a href="keybindings.html">Keybindings</a>
+    <a href="configuration.html">Configuration</a>
+    <a href="theming.html">Themes</a>
+    <a href="troubleshooting.html">Troubleshooting</a>
+    <h4>Contributors</h4>
+    <a href="architecture.html">Architecture</a>
+    <a href="style.html">Style</a>
+    <a href="contributing.html">Contributing</a>
+    <a href="security.html">Security</a>
+    </div>
+  </nav>
+
+  <main class="box active doc">
+    <span class="t">~/docs/files</span>
+    <span class="tr">v0.5.0</span>
+    <article class="prose" id="article">
+<h1>Working with files</h1>
+<p>How to move around the Local and Remote panels, find a file, select several, and create, rename, delete or change files. The keys are the same in both panels, except where a step says otherwise.</p>
+<h2 id="move-around">Move around</h2>
+<table><thead><tr><th>To</th><th>Press</th></tr></thead><tbody><tr><td>Move the cursor</td><td><code>j</code> and <code>k</code>, or <code>↓</code> and <code>↑</code></td></tr><tr><td>Open a folder</td><td><code>l</code> or <code>Enter</code></td></tr><tr><td>Go up one level</td><td><code>h</code>, <code>-</code> or <code>Backspace</code></td></tr><tr><td>Switch between the Local and Remote panels</td><td><code>Tab</code></td></tr><tr><td>Read the folder again</td><td><code>r</code></td></tr></tbody></table>
+<p>The Local panel starts in the directory you ran lazyftp from. The Remote panel starts where the server puts you after login.</p>
+<p>To go straight to a path, press <code>:</code>, type it and press <code>Enter</code>. <code>Esc</code> cancels. A path that starts with <code>/</code> is taken as it is, and anything else is relative to the folder you are in. In the Local panel, <code>~</code> stands for your home directory.</p>
+<p>Pressing <code>Enter</code> on a file shows its exact size and full timestamp.</p>
+<h2 id="find-a-file">Find a file</h2>
+<p>Press <code>/</code> and type part of a name. The listing narrows to fuzzy matches and a counter such as <code>12/340</code> shows how many of the files match. <code>Esc</code> clears the filter.</p>
+<p>Press <code>s</code> to cycle the sort column between Name, Size and Date, and <code>S</code> to reverse the direction. The current column and its direction (<code>▲</code> or <code>▼</code>) are on the path line. Folders always come first, whatever the column.</p>
+<p>Hidden files, the ones whose names start with a dot, are not shown. <code>Ctrl+H</code> shows or hides them, one panel at a time.</p>
+<p>To see what differs between the two sides, start lazyftp with <code>--highlight-diff</code>. It marks files that are on only one side, or that have a different size.</p>
+<h2 id="select-several-files">Select several files</h2>
+<p>Press <code>Space</code> on a file or folder to mark it, and again to unmark it. Transfer (<code>t</code>), delete (<code>d</code>) and permissions (<code>m</code>) act on the marked files, or on the file under the cursor when none is marked. Rename (<code>F2</code>) always acts on the file under the cursor.</p>
+<p>Marks are cleared when the folder is listed again, for example when you change folder or press <code>r</code>.</p>
+<h2 id="create-a-folder">Create a folder</h2>
+<p>Press <code>Ctrl+N</code>, type the name and press <code>Enter</code>. The folder is created in the folder the panel shows. <code>Esc</code> cancels.</p>
+<h2 id="rename-a-file-or-folder">Rename a file or folder</h2>
+<p>Put the cursor on it and press <code>F2</code>. The name appears in an input, ready to edit. Press <code>Enter</code> to rename, or <code>Esc</code> to cancel. Nothing happens if the name is empty or unchanged.</p>
+<h2 id="delete-files">Delete files</h2>
+<p>Select or mark what you want to remove and press <code>d</code>. The path line asks <code>Delete "name"?</code> for one item or <code>Delete 3 items?</code> for several. <code>Enter</code> confirms and <code>Esc</code> cancels.</p>
+<p>Deleting a folder removes everything inside it, and there is no trash: a deleted file is gone. If some items cannot be deleted, the Log names them, and the rest are still removed.</p>
+<h2 id="change-permissions">Change permissions</h2>
+<p>This works on the Remote panel over SFTP. With FTP or FTPS, lazyftp reports that permissions can only be changed over SFTP.</p>
+<ol><li>Select or mark the remote files and press <code>m</code>.</li><li>The input on the path line starts with the current permissions in octal, such as <code>644</code>. On a symbolic link, and on a file with mode <code>000</code>, it starts empty, because the listing does not report a usable mode.</li><li>Type the new mode as 3 or 4 octal digits, up to <code>0777</code>, such as <code>644</code> or <code>0644</code>. Anything else is refused with <code>Invalid mode</code>.</li><li>Press <code>Enter</code> to apply it, or <code>Esc</code> to cancel.</li></ol>
+<p>The setuid, setgid and sticky bits a file already has are kept. The Log shows one line per file, for example <code>Changed permissions of report.pdf to 644</code>, and a line with the error for any that failed. The panel reloads afterwards.</p>
+      <nav class="pn" aria-label="Pager">
+        <a href="connecting.html"><small>Previous</small>← Connecting</a>
+        <a href="transfers.html"><small>Next</small>Transfers →</a>
+      </nav>
+      <p class="edit"><a href="https://github.com/MawCeron/lazyftp/blob/main/docs/files.md" target="_blank" rel="noopener noreferrer">Edit this page on GitHub ↗</a></p>
+    </article>
+  </main>
+
+  <aside class="toc" aria-label="On this page">
+    <h4>On this page</h4>
+    <div id="toc"></div>
+  </aside>
+</div>
+
+<footer class="foot"><div>
+  <span><b>/</b> <span>search</span></span>
+  <span><b>t</b> <span>theme</span></span>
+  <span><b>?</b> <span>keys</span></span>
+</div></footer>
+
+<script>
+const root = document.documentElement;
+const themeSel = document.getElementById('theme');
+function setTheme(t) {
+  root.setAttribute('data-theme', t); themeSel.value = t;
+  try { localStorage.setItem('lazyftp-theme', t); } catch (e) {}
+  if (window.redrawDiagrams) requestAnimationFrame(window.redrawDiagrams);
+  requestAnimationFrame(() => document.querySelector('meta[name=theme-color]').content = getComputedStyle(root).getPropertyValue('--bar-bg').trim());
+}
+themeSel.value = root.getAttribute('data-theme');
+themeSel.onchange = () => setTheme(themeSel.value);
+
+// "On this page" is built from the h2 headings, so generated pages get it for free
+const toc = document.getElementById('toc');
+const heads = [...document.querySelectorAll('#article h2')];
+heads.forEach(h => { const a = document.createElement('a'); a.href = '#' + h.id; a.textContent = h.textContent; toc.appendChild(a); });
+const links = [...toc.children];
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id));
+}), { rootMargin: '-10% 0px -75% 0px' });
+heads.forEach(h => io.observe(h));
+
+const side = document.getElementById('side'), mb = document.getElementById('menu-btn');
+mb.onclick = () => mb.setAttribute('aria-expanded', side.classList.toggle('open'));
+
+// Mermaid diagrams: loaded only on pages that have them, colored from the active theme
+const diagrams = [...document.querySelectorAll('pre.mermaid')];
+if (diagrams.length) {
+  diagrams.forEach(d => { d.dataset.src = d.textContent; });
+  // Self-hosted Mermaid + ELK layout (see tools/mermaid-elk/README.md): no CDN needed
+  new Promise((ok, fail) => {
+    const s = document.createElement('script');
+    s.src = 'vendor/mermaid-11.17.2-elk.min.js'; s.onload = ok; s.onerror = fail;
+    document.head.appendChild(s);
+  }).then(() => {
+    const mermaid = window.mermaid;
+    // Draws are queued one after another: two at once (a theme change while the first draw
+    // is still running) made Mermaid read a half-replaced node and print "Syntax error".
+    let queue = Promise.resolve();
+    const draw = () => (queue = queue.then(async () => {
+      // mermaid can't parse color-mix() or var(); resolve every color to #rrggbb through a canvas
+      const cx = document.createElement('canvas').getContext('2d'), probe = document.createElement('span');
+      document.body.appendChild(probe);
+      const v = c => { probe.style.color = `var(${c})`; cx.fillStyle = '#000'; cx.fillStyle = getComputedStyle(probe).color; return cx.fillStyle; };
+      mermaid.initialize({ startOnLoad: false, layout: 'elk', theme: 'base', fontFamily: 'JetBrains Mono, monospace', themeVariables: {
+        background: v('--bg-mantle'), primaryColor: v('--bg-surface0'), primaryTextColor: v('--text-main'),
+        primaryBorderColor: v('--accent-primary'), lineColor: v('--text-muted'), secondaryColor: v('--bg-surface1'),
+        tertiaryColor: v('--bg-crust'), noteBkgColor: v('--bg-surface0'), noteTextColor: v('--text-main'),
+        actorBkg: v('--bg-surface0'), actorBorder: v('--accent-primary'), actorTextColor: v('--text-main'), signalColor: v('--text-main') } });
+      probe.remove();
+      for (const d of diagrams) {
+        d.removeAttribute('data-processed'); d.textContent = d.dataset.src;
+        try { await mermaid.run({ nodes: [d] }); d.classList.remove('failed'); }
+        catch (e) {
+          // In some browsers the very first ELK render fails and the next ones work: retry ELK
+          // once, and only then fall back to the plain layout.
+          console.warn('lazyftp docs: first ELK attempt failed, retrying', e);
+          d.removeAttribute('data-processed'); d.textContent = d.dataset.src;
+          try { await mermaid.run({ nodes: [d] }); d.classList.remove('failed'); continue; } catch (e1) { e = e1; }
+          console.error('lazyftp docs: ELK layout failed, falling back', e);
+          try {
+            d.removeAttribute('data-processed'); d.textContent = '%%{init: {"layout": "dagre"}}%%\n' + d.dataset.src;
+            await mermaid.run({ nodes: [d] }); d.classList.remove('failed');
+          } catch (e2) { console.error('lazyftp docs: diagram failed', e2); d.classList.add('failed'); d.textContent = d.dataset.src; }
+        }
+      }
+    }));
+    window.redrawDiagrams = draw;
+    // wait for the web fonts so text is measured with the final font
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(draw);
+  }).catch(e => { console.error('lazyftp docs: Mermaid did not load', e); diagrams.forEach(d => d.classList.add('failed')); });
+}
+
+// keys, like the app: / search (not wired yet), t cycles the theme
+addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey || /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  if (e.key === 't') { const o = [...themeSel.options]; setTheme(o[(themeSel.selectedIndex + 1) % o.length].value); }
+});
+</script>
+</body>
+</html>

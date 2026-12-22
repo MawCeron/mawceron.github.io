@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="default">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transfers · lazyftp docs</title>
+  <meta name="description" content="How to upload and download files, follow their progress, answer questions about files that already exist, cancel a transfer, and quit or reconnect with transfers unfinished.">
+  <meta name="theme-color" content="#1E1E1E">
+  <link rel="canonical" href="https://mawceron.dev/lazyftp/docs/transfers.html">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="docs.css">
+  <script>try{var t=localStorage.getItem("lazyftp-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+
+<header class="bar">
+  <div class="bar-in">
+    <button class="btn menu-btn" id="menu-btn" aria-expanded="false" aria-controls="side">☰</button>
+    <a class="brand" href="../" aria-label="lazyftp"><span class="wordmark"><span class="wm-lazy">lazy</span><span class="wm-ftp">ftp</span></span><span style="color:var(--text-muted);font-weight:600">/docs</span></a>
+    <span class="sp"></span>
+    <button class="btn search" id="search" type="button"><span>Search the docs</span><kbd>/</kbd></button>
+    <select class="btn" id="theme" aria-label="Theme">
+      <option value="default">default</option>
+      <option value="catppuccin-mocha">catppuccin-mocha</option>
+      <option value="catppuccin-latte">catppuccin-latte</option>
+      <option value="borland">borland</option>
+    </select>
+    <a class="btn" href="https://github.com/MawCeron/lazyftp" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <nav class="box side" id="side" aria-label="Documentation">
+    <span class="t">docs</span>
+    <div class="side-in">
+    <h4>Start</h4>
+    <a href="getting-started.html">Getting started</a>
+    <a href="./">Your first transfer</a>
+    <h4>Guides</h4>
+    <a href="connecting.html">Connecting</a>
+    <a href="files.html">Working with files</a>
+    <a href="transfers.html" aria-current="page">Transfers</a>
+    <h4>Reference</h4>
+    <a href="keybindings.html">Keybindings</a>
+    <a href="configuration.html">Configuration</a>
+    <a href="theming.html">Themes</a>
+    <a href="troubleshooting.html">Troubleshooting</a>
+    <h4>Contributors</h4>
+    <a href="architecture.html">Architecture</a>
+    <a href="style.html">Style</a>
+    <a href="contributing.html">Contributing</a>
+    <a href="security.html">Security</a>
+    </div>
+  </nav>
+
+  <main class="box active doc">
+    <span class="t">~/docs/transfers</span>
+    <span class="tr">v0.5.0</span>
+    <article class="prose" id="article">
+<h1>Transfers</h1>
+<p>How to upload and download files, follow their progress, answer questions about files that already exist, cancel a transfer, and quit or reconnect with transfers unfinished.</p>
+<h2 id="upload-and-download">Upload and download</h2>
+<ol><li>Put the cursor on the file or folder you want to send, or press <code>Space</code> on several to mark them.</li><li>Press <code>t</code>. In the Local panel, the files are uploaded to the folder the Remote panel shows. In the Remote panel, they are downloaded to the folder the Local panel shows.</li></ol>
+<p><code>U</code> and <code>D</code> do the same from either panel: <code>U</code> uploads and <code>D</code> downloads whichever side has marked files, whatever panel has the focus. A folder is transferred with everything inside it.</p>
+<p>Every transfer is written to a hidden <code>.&lt;name&gt;.part</code> file next to its destination and renamed when it is complete. If a transfer fails or is cancelled, the file it was replacing stays as it was.</p>
+<h2 id="follow-the-progress">Follow the progress</h2>
+<p>The Processes panel has one row per file. A running transfer shows its speed and, after a few seconds, the time left, for example <code>4.2 MB/s  1m 20s</code>. Both update once a second. A transfer that has moved no data for 5 seconds shows <code>stalled</code>.</p>
+<p>The panel's title counts the transfers it lists, for example <code>Processes · 31/38 done</code>, plus <code>· 2 failed</code> when some failed. Cancelled transfers are left out.</p>
+<p>The Log records the result. A file ends with a line such as <code>Uploaded report.pdf: 45.2 MB in 3.2s</code>. A folder ends with one line for the whole tree, such as <code>Uploaded photos: 42 files, 1.2 GB in 3m 10s</code>, with <code>, 2 failed</code> and <code>, 1 skipped</code> added when there are any. Queueing more than one file or folder at once logs how many, as in <code>Queued 12 files and 1 folder</code>.</p>
+<h2 id="run-several-transfers-at-once">Run several transfers at once</h2>
+<p>At most 5 transfers run at the same time. The rest wait their turn, in the order they were queued, and show as <code>queued</code> in the Processes panel. A folder counts as one transfer. You can raise the limit to 10 in <code>config.toml</code>; see <a href="configuration.html">Configuration</a>.</p>
+<h2 id="answer-questions-about-existing-files">Answer questions about existing files</h2>
+<p>When a file you transfer already exists at the destination, lazyftp asks before it writes anything. Nothing is queued until you answer.</p>
+<table><thead><tr><th>Key</th><th>What it does</th></tr></thead><tbody><tr><td><code>o</code></td><td>Overwrite the file</td></tr><tr><td><code>s</code></td><td>Skip it</td></tr><tr><td><code>r</code></td><td>Transfer it under the first free numbered name: <code>report.pdf.1</code>, then <code>report.pdf.2</code></td></tr><tr><td><code>a</code></td><td>Give the same answer to every file in the batch that exists</td></tr><tr><td><code>Esc</code></td><td>Abandon the batch. Nothing is queued</td></tr></tbody></table>
+<p>A folder that already exists gets one question: overwrite or skip the files that exist inside it, press <code>f</code> to be asked about them one by one, or rename the whole folder (<code>photos.1</code>). Subfolders that exist are merged into.</p>
+<p>In one-by-one mode the transfer pauses at each file that exists while the other transfers keep running. There <code>Esc</code> skips the file, <code>a</code> applies the answer to the rest of the folder, and <code>c</code> cancels the transfer. A file that appeared after the panel was listed is asked about in the same way.</p>
+<p>A file never replaces a folder of the same name, or the reverse, so only skip and rename are offered. Skipped and renamed files are written to the Log.</p>
+<p>When you download on Windows and macOS, names that differ only in case count as the same file. So do two remote files, such as <code>a.txt</code> and <code>A.txt</code>, that would land on one local name.</p>
+<h2 id="cancel-a-transfer">Cancel a transfer</h2>
+<ol><li>Press <code>c</code>. A list opens with the transfers that are running or queued.</li><li>Choose one and press <code>Enter</code>. lazyftp asks you to confirm.</li><li>Press <code>Enter</code> again to cancel it, or <code>Esc</code> to go back.</li></ol>
+<p>Cancelling a folder stops it at its next file and keeps the files already done. A cancelled transfer deletes the partial file it left behind and shows as cancelled in the Processes panel, not as an error.</p>
+<h2 id="stop-a-folder-that-is-too-large">Stop a folder that is too large</h2>
+<p>A folder transfer stops when it goes deeper than 64 folder levels or past 100,000 files and folders, so a server that lists a folder inside itself cannot keep it running forever. It can also stop past a total size, which has no limit unless you set one. Files already transferred stay, and the Log names the limit, for example <code>Stopped photos: more than 64 folder levels (max_transfer_depth)</code>. You set the limits in <a href="configuration.html">Configuration</a>.</p>
+<p>Before each download, lazyftp checks the free space on the local disk. A file that does not fit fails with <code>Not enough space for &lt;name&gt;</code>, and the rest of a folder goes on.</p>
+<h2 id="quit-with-transfers-running">Quit with transfers running</h2>
+<p>Press <code>q</code> or <code>Ctrl+C</code>. If transfers are running or queued, lazyftp says how many and asks first.</p>
+<ul><li><code>Enter</code> cancels them, waits up to 5 seconds for each to delete its partial file, and quits.</li><li><code>Esc</code> goes back.</li><li>A second <code>Ctrl+C</code> quits at once.</li></ul>
+<p>If a partial file may remain, because it could not be deleted in time or an upload could not be moved into place, lazyftp prints its path when the screen closes. With nothing in flight, <code>q</code> quits immediately.</p>
+<h2 id="resume-after-a-restart">Resume after a restart</h2>
+<p>Transfers that were still queued or running when you quit are written to <code>pending.toml</code>, next to <code>history.toml</code> in the config directory. The next time you connect to the same server, lazyftp lists them:</p>
+<ul><li><code>Enter</code> queues them again as new transfers. A file that already exists is asked about as usual.</li><li><code>d</code> discards them.</li><li><code>Esc</code> keeps them for the next connection.</li></ul>
+<p>To disconnect without quitting, press <code>Ctrl+X</code>. It is refused while a transfer is running, and nothing is written when you disconnect that way. A missing or unreadable file never stops lazyftp from starting.</p>
+<h2 id="unsafe-names">Unsafe names</h2>
+<p>A name the server sends that is not a single file name, such as <code>..</code> or one with a slash in it, is skipped and written to the Log, and the rest of the folder goes on. Control characters and bidirectional overrides in names, paths and messages are shown as <code>?</code>.</p>
+      <nav class="pn" aria-label="Pager">
+        <a href="files.html"><small>Previous</small>← Working with files</a>
+        <a href="keybindings.html"><small>Next</small>Keybindings →</a>
+      </nav>
+      <p class="edit"><a href="https://github.com/MawCeron/lazyftp/blob/main/docs/transfers.md" target="_blank" rel="noopener noreferrer">Edit this page on GitHub ↗</a></p>
+    </article>
+  </main>
+
+  <aside class="toc" aria-label="On this page">
+    <h4>On this page</h4>
+    <div id="toc"></div>
+  </aside>
+</div>
+
+<footer class="foot"><div>
+  <span><b>/</b> <span>search</span></span>
+  <span><b>t</b> <span>theme</span></span>
+  <span><b>?</b> <span>keys</span></span>
+</div></footer>
+
+<script>
+const root = document.documentElement;
+const themeSel = document.getElementById('theme');
+function setTheme(t) {
+  root.setAttribute('data-theme', t); themeSel.value = t;
+  try { localStorage.setItem('lazyftp-theme', t); } catch (e) {}
+  if (window.redrawDiagrams) requestAnimationFrame(window.redrawDiagrams);
+  requestAnimationFrame(() => document.querySelector('meta[name=theme-color]').content = getComputedStyle(root).getPropertyValue('--bar-bg').trim());
+}
+themeSel.value = root.getAttribute('data-theme');
+themeSel.onchange = () => setTheme(themeSel.value);
+
+// "On this page" is built from the h2 headings, so generated pages get it for free
+const toc = document.getElementById('toc');
+const heads = [...document.querySelectorAll('#article h2')];
+heads.forEach(h => { const a = document.createElement('a'); a.href = '#' + h.id; a.textContent = h.textContent; toc.appendChild(a); });
+const links = [...toc.children];
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id));
+}), { rootMargin: '-10% 0px -75% 0px' });
+heads.forEach(h => io.observe(h));
+
+const side = document.getElementById('side'), mb = document.getElementById('menu-btn');
+mb.onclick = () => mb.setAttribute('aria-expanded', side.classList.toggle('open'));
+
+// Mermaid diagrams: loaded only on pages that have them, colored from the active theme
+const diagrams = [...document.querySelectorAll('pre.mermaid')];
+if (diagrams.length) {
+  diagrams.forEach(d => { d.dataset.src = d.textContent; });
+  // Self-hosted Mermaid + ELK layout (see tools/mermaid-elk/README.md): no CDN needed
+  new Promise((ok, fail) => {
+    const s = document.createElement('script');
+    s.src = 'vendor/mermaid-11.17.2-elk.min.js'; s.onload = ok; s.onerror = fail;
+    document.head.appendChild(s);
+  }).then(() => {
+    const mermaid = window.mermaid;
+    // Draws are queued one after another: two at once (a theme change while the first draw
+    // is still running) made Mermaid read a half-replaced node and print "Syntax error".
+    let queue = Promise.resolve();
+    const draw = () => (queue = queue.then(async () => {
+      // mermaid can't parse color-mix() or var(); resolve every color to #rrggbb through a canvas
+      const cx = document.createElement('canvas').getContext('2d'), probe = document.createElement('span');
+      document.body.appendChild(probe);
+      const v = c => { probe.style.color = `var(${c})`; cx.fillStyle = '#000'; cx.fillStyle = getComputedStyle(probe).color; return cx.fillStyle; };
+      mermaid.initialize({ startOnLoad: false, layout: 'elk', theme: 'base', fontFamily: 'JetBrains Mono, monospace', themeVariables: {
+        background: v('--bg-mantle'), primaryColor: v('--bg-surface0'), primaryTextColor: v('--text-main'),
+        primaryBorderColor: v('--accent-primary'), lineColor: v('--text-muted'), secondaryColor: v('--bg-surface1'),
+        tertiaryColor: v('--bg-crust'), noteBkgColor: v('--bg-surface0'), noteTextColor: v('--text-main'),
+        actorBkg: v('--bg-surface0'), actorBorder: v('--accent-primary'), actorTextColor: v('--text-main'), signalColor: v('--text-main') } });
+      probe.remove();
+      for (const d of diagrams) {
+        d.removeAttribute('data-processed'); d.textContent = d.dataset.src;
+        try { await mermaid.run({ nodes: [d] }); d.classList.remove('failed'); }
+        catch (e) {
+          // In some browsers the very first ELK render fails and the next ones work: retry ELK
+          // once, and only then fall back to the plain layout.
+          console.warn('lazyftp docs: first ELK attempt failed, retrying', e);
+          d.removeAttribute('data-processed'); d.textContent = d.dataset.src;
+          try { await mermaid.run({ nodes: [d] }); d.classList.remove('failed'); continue; } catch (e1) { e = e1; }
+          console.error('lazyftp docs: ELK layout failed, falling back', e);
+          try {
+            d.removeAttribute('data-processed'); d.textContent = '%%{init: {"layout": "dagre"}}%%\n' + d.dataset.src;
+            await mermaid.run({ nodes: [d] }); d.classList.remove('failed');
+          } catch (e2) { console.error('lazyftp docs: diagram failed', e2); d.classList.add('failed'); d.textContent = d.dataset.src; }
+        }
+      }
+    }));
+    window.redrawDiagrams = draw;
+    // wait for the web fonts so text is measured with the final font
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(draw);
+  }).catch(e => { console.error('lazyftp docs: Mermaid did not load', e); diagrams.forEach(d => d.classList.add('failed')); });
+}
+
+// keys, like the app: / search (not wired yet), t cycles the theme
+addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey || /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  if (e.key === 't') { const o = [...themeSel.options]; setTheme(o[(themeSel.selectedIndex + 1) % o.length].value); }
+});
+</script>
+</body>
+</html>

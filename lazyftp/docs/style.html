@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="default">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Code style · lazyftp docs</title>
+  <meta name="description" content="What a patch is expected to look like. gofmt settles most of it; this covers the rest, and every rule here is one the current code already follows.">
+  <meta name="theme-color" content="#1E1E1E">
+  <link rel="canonical" href="https://mawceron.dev/lazyftp/docs/style.html">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="docs.css">
+  <script>try{var t=localStorage.getItem("lazyftp-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+
+<header class="bar">
+  <div class="bar-in">
+    <button class="btn menu-btn" id="menu-btn" aria-expanded="false" aria-controls="side">☰</button>
+    <a class="brand" href="../" aria-label="lazyftp"><span class="wordmark"><span class="wm-lazy">lazy</span><span class="wm-ftp">ftp</span></span><span style="color:var(--text-muted);font-weight:600">/docs</span></a>
+    <span class="sp"></span>
+    <button class="btn search" id="search" type="button"><span>Search the docs</span><kbd>/</kbd></button>
+    <select class="btn" id="theme" aria-label="Theme">
+      <option value="default">default</option>
+      <option value="catppuccin-mocha">catppuccin-mocha</option>
+      <option value="catppuccin-latte">catppuccin-latte</option>
+      <option value="borland">borland</option>
+    </select>
+    <a class="btn" href="https://github.com/MawCeron/lazyftp" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <nav class="box side" id="side" aria-label="Documentation">
+    <span class="t">docs</span>
+    <div class="side-in">
+    <h4>Start</h4>
+    <a href="getting-started.html">Getting started</a>
+    <a href="./">Your first transfer</a>
+    <h4>Guides</h4>
+    <a href="connecting.html">Connecting</a>
+    <a href="files.html">Working with files</a>
+    <a href="transfers.html">Transfers</a>
+    <h4>Reference</h4>
+    <a href="keybindings.html">Keybindings</a>
+    <a href="configuration.html">Configuration</a>
+    <a href="theming.html">Themes</a>
+    <a href="troubleshooting.html">Troubleshooting</a>
+    <h4>Contributors</h4>
+    <a href="architecture.html">Architecture</a>
+    <a href="style.html" aria-current="page">Style</a>
+    <a href="contributing.html">Contributing</a>
+    <a href="security.html">Security</a>
+    </div>
+  </nav>
+
+  <main class="box active doc">
+    <span class="t">~/docs/style</span>
+    <span class="tr">v0.5.0</span>
+    <article class="prose" id="article">
+<h1>Code style</h1>
+<p>What a patch is expected to look like. <code>gofmt</code> settles most of it; this covers the rest, and every rule here is one the current code already follows.</p>
+<p>None of it is checked by a linter. There is no <code>.golangci.yml</code> and no plan for one. The project is small enough that review catches these, and a linter that has to be configured is another file to keep current.</p>
+<h2 id="formatting">Formatting</h2>
+<p><code>gofmt</code> decides. Tabs, its brace placement, its alignment, no arguments.</p>
+<p>There is no line-length limit. The long lines are mostly error messages and format strings. If a line is long because of nesting rather than because of a string, the nesting is the problem.</p>
+<p><code>go vet</code> runs in CI and its findings are not suggestions. It has already caught a real defect here: <code>fmt.Sprintf("%s:%d", host, port)</code> produces an address unusable for IPv6, which is why <code>SFTPClient.Connect</code> uses <code>net.JoinHostPort</code>.</p>
+<h2 id="comments">Comments</h2>
+<p><strong>Code is not explained or justified in comments. It explains itself.</strong> A comment exists to record what the code <em>cannot</em> say. Rename the variable, split the function, drop the clever line, and when none of that is enough, write the comment.</p>
+<p>What earns one:</p>
+<ul><li><strong>Library behaviour that is invisible at the call site.</strong> <code>// Must be a seeker: goftp resumes an upload only when the source is one.</code></li><li><strong>A deliberate absence</strong>: no buffer, no <code>InsecureSkipVerify</code>, no next tick asked for. Nothing in the code shows a thing that isn't there. <code>// Ticking stops by not asking for the next one.</code></li><li><strong>A constraint the type does not enforce.</strong> <code>// It is called once the update loop is free, never from inside a blocking call.</code></li><li><strong>Why the long way instead of the obvious one.</strong> <code>// Neither client takes a context, so the attempt is let go of rather than cancelled: it ends on its own timeout.</code></li></ul>
+<p>What does not:</p>
+<ul><li>Repeating the function's name in a sentence.</li><li>Narrating what the next line does.</li><li>Comparing the code to whatever was there before. That is what the commit is for.</li></ul>
+<p>Comments are about a tenth of the code by line, mostly doc comments and the kinds above. They are not there to fill space: <code>internal/model</code> has two lines of them and needs no more.</p>
+<p>Exported identifiers get a doc comment when what they are for is not obvious from the name. <code>LineBuffer</code> has a long one because nothing about the name explains why it exists. <code>Drain</code> has a one-liner. <code>Protocol.Next</code> has none.</p>
+<h2 id="naming">Naming</h2>
+<p><strong>Receivers are one letter, matching the type</strong>: <code>a App</code>, <code>c *FTPClient</code>, <code>p Panel</code>, <code>m *Manager</code>, <code>b *LineBuffer</code>. When two types in a package would collide, the newer one gives way.</p>
+<p><strong>Message handlers on <code>App</code> are <code>handleX(msg XMsg)</code></strong>, one per message type. The type switch in <code>Update</code> stays a dispatch table and the logic lives in the handler: <code>handleConnect</code>, <code>handleNavigate</code>, <code>handleTransfer</code>.</p>
+<p><strong>Test names are sentences about behaviour</strong>, not the name of the function under test:</p>
+<pre><code>func TestAnAbandonedAttemptDoesNotConnect(t *testing.T)
+func TestRemotePathsStayPOSIX(t *testing.T)
+func TestAPanickingTransferDoesNotTakeTheProcessDown(t *testing.T)</code></pre>
+<p>A failing test should say what broke from its name alone, before anyone reads the assertion.</p>
+<p><strong>Messages are unexported</strong> unless they cross a package boundary, in which case they belong in <code>internal/shared</code>. Some existing UI messages are exported and shouldn't be; don't take that as precedent.</p>
+<h2 id="values-and-pointers">Values and pointers</h2>
+<p>The split is not a preference, and picking the wrong side produces bugs that look like something else.</p>
+<p><strong>UI types are values.</strong> <code>App</code>, <code>Panel</code>, <code>ConnectionBar</code>, <code>ProcessesPanel</code>, <code>LogPanel</code> all take value receivers, and a method that changes one returns a new one: <code>WithFiles</code>, <code>SetSize</code>, <code>AddTransfer</code>, <code>MarkError</code>. Bubble Tea keeps whatever <code>Update</code> returned; a pointer receiver here mutates a copy the loop is about to discard, or a value the loop has already replaced. Either way the change appears to work and then vanishes.</p>
+<p><strong>Types holding a live resource are pointers.</strong> <code>FTPClient</code>, <code>SFTPClient</code>, <code>Manager</code>, <code>LineBuffer</code>, <code>ProgressReader</code> own a connection, a mutex or a running count, and copying one is either meaningless or a race.</p>
+<p>A new type that doesn't clearly belong to the second group belongs to the first.</p>
+<h2 id="errors">Errors</h2>
+<p>Lowercase, no trailing punctuation, wrapped with <code>%w</code>, and naming the thing that failed:</p>
+<pre><code>return fmt.Errorf("unable to connect to %s: %w", c.host, err)
+return nil, fmt.Errorf("error listing %s: %w", path, err)</code></pre>
+<p>A path, a host, a filename: an error that says only <code>permission denied</code> sends the reader back to the code to find out which file.</p>
+<p>Name the operation, without an <code>error</code> prefix. Much of the existing code starts its messages with <code>error …</code>, which reads badly once wrapping stacks them up, as in <code>error listing /pub: error opening local file: …</code>, so new code says <code>listing /pub: %w</code>.</p>
+<p><strong>The <code>client</code> package returns errors and never prints.</strong> What the user is told, and whether it reaches the log panel or a file, is the UI's decision.</p>
+<h2 id="tests">Tests</h2>
+<p>No framework and no fixtures. <code>testify</code> appears in <code>go.sum</code> as an indirect dependency of something else; no file in this project imports it, and none should.</p>
+<p>Leave a test behind for anything with real logic: a branch, a loop, a parser. One test that fails if the logic breaks is enough. Trivial code needs none.</p>
+<p>Three patterns cover almost everything:</p>
+<p><strong><code>stubClient</code></strong> in <code>internal/ui/app_test.go</code> implements <code>client.Client</code> with canned returns, so the update loop and the transfer manager can be exercised with no network. Anything added to the interface goes there too, or the package stops compiling.</p>
+<p><strong>Driving the model with messages.</strong> An <code>App</code> is a value: construct one, send messages through <code>Update</code>, assert on what comes back. No terminal and no <code>tea.Program</code> required.</p>
+<p><strong>A small fake server, when the protocol itself is the subject.</strong> <code>fakeFTP</code> in <code>internal/client/ftpserver_test.go</code> records every command line it receives, which is how a test says that a command did not reach the wire. It is not a framework: a loopback listener and a <code>switch</code>.</p>
+<p>Anything that needs a real server is verified by hand against one, and said plainly when it has not been.</p>
+<h2 id="dependencies">Dependencies</h2>
+<p>Eleven direct dependencies, three of them Charm's. Another needs to be something the standard library cannot do and a few lines here cannot either.</p>
+<p>Replacing one is a decision with a reason: the FTP client moved from <code>jlaffaye/ftp</code> to <code>secsy/goftp</code> because connections through NAT did not work, and from there to the <code>MawCeron/goftp</code> fork because upstream has had no commit since 2020 and the PASV address could not be fixed without changing it. The commits say so.</p>
+<h2 id="what-is-not-here">What is not here</h2>
+<p><a href="architecture.html">architecture.md</a> has the rules that break things rather than merely reading badly: what may not run inside <code>Update</code>, where paths must not share code, which goroutines need their own <code>recover</code>. Read those before a first patch; this file can wait until review.</p>
+<p><a href="contributing.html">CONTRIBUTING.md</a> covers picking up an issue, branching, commit messages and what is in scope for the project at all.</p>
+      <nav class="pn" aria-label="Pager">
+        <a href="architecture.html"><small>Previous</small>← Architecture</a>
+        <a href="contributing.html"><small>Next</small>Contributing →</a>
+      </nav>
+      <p class="edit"><a href="https://github.com/MawCeron/lazyftp/blob/main/docs/style.md" target="_blank" rel="noopener noreferrer">Edit this page on GitHub ↗</a></p>
+    </article>
+  </main>
+
+  <aside class="toc" aria-label="On this page">
+    <h4>On this page</h4>
+    <div id="toc"></div>
+  </aside>
+</div>
+
+<footer class="foot"><div>
+  <span><b>/</b> <span>search</span></span>
+  <span><b>t</b> <span>theme</span></span>
+  <span><b>?</b> <span>keys</span></span>
+</div></footer>
+
+<script>
+const root = document.documentElement;
+const themeSel = document.getElementById('theme');
+function setTheme(t) {
+  root.setAttribute('data-theme', t); themeSel.value = t;
+  try { localStorage.setItem('lazyftp-theme', t); } catch (e) {}
+  if (window.redrawDiagrams) requestAnimationFrame(window.redrawDiagrams);
+  requestAnimationFrame(() => document.querySelector('meta[name=theme-color]').content = getComputedStyle(root).getPropertyValue('--bar-bg').trim());
+}
+themeSel.value = root.getAttribute('data-theme');
+themeSel.onchange = () => setTheme(themeSel.value);
+
+// "On this page" is built from the h2 headings, so generated pages get it for free
+const toc = document.getElementById('toc');
+const heads = [...document.querySelectorAll('#article h2')];
+heads.forEach(h => { const a = document.createElement('a'); a.href = '#' + h.id; a.textContent = h.textContent; toc.appendChild(a); });
+const links = [...toc.children];
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id));
+}), { rootMargin: '-10% 0px -75% 0px' });
+heads.forEach(h => io.observe(h));
+
+const side = document.getElementById('side'), mb = document.getElementById('menu-btn');
+mb.onclick = () => mb.setAttribute('aria-expanded', side.classList.toggle('open'));
+
+// Mermaid diagrams: loaded only on pages that have them, colored from the active theme
+const diagrams = [...document.querySelectorAll('pre.mermaid')];
+if (diagrams.length) {
+  diagrams.forEach(d => { d.dataset.src = d.textContent; });
+  // Self-hosted Mermaid + ELK layout (see tools/mermaid-elk/README.md): no CDN needed
+  new Promise((ok, fail) => {
+    const s = document.createElement('script');
+    s.src = 'vendor/mermaid-11.17.2-elk.min.js'; s.onload = ok; s.onerror = fail;
+    document.head.appendChild(s);
+  }).then(() => {
+    const mermaid = window.mermaid;
+    // Draws are queued one after another: two at once (a theme change while the first draw
+    // is still running) made Mermaid read a half-replaced node and print "Syntax error".
+    let queue = Promise.resolve();
+    const draw = () => (queue = queue.then(async () => {
+      // mermaid can't parse color-mix() or var(); resolve every color to #rrggbb through a canvas
+      const cx = document.createElement('canvas').getContext('2d'), probe = document.createElement('span');
+      document.body.appendChild(probe);
+      const v = c => { probe.style.color = `var(${c})`; cx.fillStyle = '#000'; cx.fillStyle = getComputedStyle(probe).color; return cx.fillStyle; };
+      mermaid.initialize({ startOnLoad: false, layout: 'elk', theme: 'base', fontFamily: 'JetBrains Mono, monospace', themeVariables: {
+        background: v('--bg-mantle'), primaryColor: v('--bg-surface0'), primaryTextColor: v('--text-main'),
+        primaryBorderColor: v('--accent-primary'), lineColor: v('--text-muted'), secondaryColor: v('--bg-surface1'),
+        tertiaryColor: v('--bg-crust'), noteBkgColor: v('--bg-surface0'), noteTextColor: v('--text-main'),
+        actorBkg: v('--bg-surface0'), actorBorder: v('--accent-primary'), actorTextColor: v('--text-main'), signalColor: v('--text-main') } });
+      probe.remove();
+      for (const d of diagrams) {
+        d.removeAttribute('data-processed'); d.textContent = d.dataset.src;
+        try { await mermaid.run({ nodes: [d] }); d.classList.remove('failed'); }
+        catch (e) {
+          // In some browsers the very first ELK render fails and the next ones work: retry ELK
+          // once, and only then fall back to the plain layout.
+          console.warn('lazyftp docs: first ELK attempt failed, retrying', e);
+          d.removeAttribute('data-processed'); d.textContent = d.dataset.src;
+          try { await mermaid.run({ nodes: [d] }); d.classList.remove('failed'); continue; } catch (e1) { e = e1; }
+          console.error('lazyftp docs: ELK layout failed, falling back', e);
+          try {
+            d.removeAttribute('data-processed'); d.textContent = '%%{init: {"layout": "dagre"}}%%\n' + d.dataset.src;
+            await mermaid.run({ nodes: [d] }); d.classList.remove('failed');
+          } catch (e2) { console.error('lazyftp docs: diagram failed', e2); d.classList.add('failed'); d.textContent = d.dataset.src; }
+        }
+      }
+    }));
+    window.redrawDiagrams = draw;
+    // wait for the web fonts so text is measured with the final font
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(draw);
+  }).catch(e => { console.error('lazyftp docs: Mermaid did not load', e); diagrams.forEach(d => d.classList.add('failed')); });
+}
+
+// keys, like the app: / search (not wired yet), t cycles the theme
+addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey || /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  if (e.key === 't') { const o = [...themeSel.options]; setTheme(o[(themeSel.selectedIndex + 1) % o.length].value); }
+});
+</script>
+</body>
+</html>

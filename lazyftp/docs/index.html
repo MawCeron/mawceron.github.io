@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="default">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>lazyftp documentation · lazyftp docs</title>
+  <meta name="description" content="lazyftp is a terminal client for FTP, FTPS and SFTP. It shows your local files and the server&#x27;s side by side, and you move files between them with the keyboard.">
+  <meta name="theme-color" content="#1E1E1E">
+  <link rel="canonical" href="https://mawceron.dev/lazyftp/docs/">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="docs.css">
+  <script>try{var t=localStorage.getItem("lazyftp-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+
+<header class="bar">
+  <div class="bar-in">
+    <button class="btn menu-btn" id="menu-btn" aria-expanded="false" aria-controls="side">☰</button>
+    <a class="brand" href="../" aria-label="lazyftp"><span class="wordmark"><span class="wm-lazy">lazy</span><span class="wm-ftp">ftp</span></span><span style="color:var(--text-muted);font-weight:600">/docs</span></a>
+    <span class="sp"></span>
+    <button class="btn search" id="search" type="button"><span>Search the docs</span><kbd>/</kbd></button>
+    <select class="btn" id="theme" aria-label="Theme">
+      <option value="default">default</option>
+      <option value="catppuccin-mocha">catppuccin-mocha</option>
+      <option value="catppuccin-latte">catppuccin-latte</option>
+      <option value="borland">borland</option>
+    </select>
+    <a class="btn" href="https://github.com/MawCeron/lazyftp" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <nav class="box side" id="side" aria-label="Documentation">
+    <span class="t">docs</span>
+    <div class="side-in">
+    <h4>Start</h4>
+    <a href="getting-started.html">Getting started</a>
+    <a href="./" aria-current="page">Your first transfer</a>
+    <h4>Guides</h4>
+    <a href="connecting.html">Connecting</a>
+    <a href="files.html">Working with files</a>
+    <a href="transfers.html">Transfers</a>
+    <h4>Reference</h4>
+    <a href="keybindings.html">Keybindings</a>
+    <a href="configuration.html">Configuration</a>
+    <a href="theming.html">Themes</a>
+    <a href="troubleshooting.html">Troubleshooting</a>
+    <h4>Contributors</h4>
+    <a href="architecture.html">Architecture</a>
+    <a href="style.html">Style</a>
+    <a href="contributing.html">Contributing</a>
+    <a href="security.html">Security</a>
+    </div>
+  </nav>
+
+  <main class="box active doc">
+    <span class="t">~/docs/index</span>
+    <span class="tr">v0.5.0</span>
+    <article class="prose" id="article">
+<h1>lazyftp documentation</h1>
+<p>lazyftp is a terminal client for FTP, FTPS and SFTP. It shows your local files and the server's side by side, and you move files between them with the keyboard.</p>
+<h2 id="your-first-transfer">Your first transfer</h2>
+<p>This takes about five minutes. You need lazyftp installed (see <a href="getting-started.html">Getting started</a>) and an account on a server.</p>
+<ol><li>Run <code>lazyftp</code>. The connection dialog opens.</li><li>Pick the protocol with <code>←</code> and <code>→</code>, then fill in Host, User and Pass. Leave Port empty to use the protocol's default. Press <code>Enter</code>. You can also name the server on the command line, as in <code>lazyftp ana@nas.lan:22</code>. lazyftp then opens the dialog already filled in, or connects at once if a saved password or an SSH key is enough.</li><li>When the status line shows the connection, the Local panel holds your files and the Remote panel holds the server's, starting in the directory the server puts you in.</li><li>Move around with <code>j</code> and <code>k</code>. <code>l</code> or <code>Enter</code> opens a folder and <code>h</code> goes up. <code>Tab</code> switches between the Local and Remote panels.</li><li>In the Local panel, put the cursor on a file and press <code>t</code>. The file is uploaded to the folder the Remote panel shows. To send several files together, press <code>Space</code> on each one first, then <code>t</code>.</li><li>Watch the Processes panel at the bottom: each transfer has a row with its progress, speed and time left. The Log panel records the result, for example <code>Uploaded report.pdf: 45.2 MB in 3.2s</code>.</li><li>To download, press <code>Tab</code> to move to the Remote panel, put the cursor on a file and press <code>t</code>. It lands in the folder the Local panel shows.</li><li>Press <code>q</code> to quit. If transfers are still running, lazyftp asks first.</li></ol>
+<p>If a file with the same name already exists at the destination, lazyftp asks before it replaces anything. Press <code>?</code> at any time for the list of keys.</p>
+<h2 id="guides-and-reference">Guides and reference</h2>
+<table><thead><tr><th>Page</th><th>Use it to</th></tr></thead><tbody><tr><td><a href="getting-started.html">Getting started</a></td><td>Install lazyftp, open it and check that it works</td></tr><tr><td><a href="connecting.html">Connecting</a></td><td>Connect with FTP, FTPS or SFTP, save favorites, and use the servers in <code>~/.ssh/config</code></td></tr><tr><td><a href="files.html">Working with files</a></td><td>Move around the panels, sort, filter, create, rename, delete and change permissions</td></tr><tr><td><a href="transfers.html">Transfers</a></td><td>Upload and download, answer questions about existing files, cancel, and quit with transfers running</td></tr><tr><td><a href="keybindings.html">Keybindings</a></td><td>Look up any key</td></tr><tr><td><a href="configuration.html">Configuration</a></td><td>Set <code>config.toml</code> options and command line flags, and find where lazyftp keeps its files</td></tr><tr><td><a href="theming.html">Themes</a></td><td>Change the colors</td></tr><tr><td><a href="troubleshooting.html">Troubleshooting</a></td><td>Find out why a connection fails</td></tr></tbody></table>
+<h2 id="for-contributors">For contributors</h2>
+<ul><li><a href="architecture.html">Architecture</a>: where things live and the rules that are easy to break.</li><li><a href="style.html">Style</a>: what a patch is expected to look like.</li><li><a href="contributing.html">Contributing</a>: picking up an issue, branching and commits.</li><li><a href="security.html">Security</a>: how to report a vulnerability privately.</li></ul>
+      <nav class="pn" aria-label="Pager">
+        <a href="getting-started.html"><small>Previous</small>← Getting started</a>
+        <a href="connecting.html"><small>Next</small>Connecting →</a>
+      </nav>
+      <p class="edit"><a href="https://github.com/MawCeron/lazyftp/blob/main/docs/index.md" target="_blank" rel="noopener noreferrer">Edit this page on GitHub ↗</a></p>
+    </article>
+  </main>
+
+  <aside class="toc" aria-label="On this page">
+    <h4>On this page</h4>
+    <div id="toc"></div>
+  </aside>
+</div>
+
+<footer class="foot"><div>
+  <span><b>/</b> <span>search</span></span>
+  <span><b>t</b> <span>theme</span></span>
+  <span><b>?</b> <span>keys</span></span>
+</div></footer>
+
+<script>
+const root = document.documentElement;
+const themeSel = document.getElementById('theme');
+function setTheme(t) {
+  root.setAttribute('data-theme', t); themeSel.value = t;
+  try { localStorage.setItem('lazyftp-theme', t); } catch (e) {}
+  if (window.redrawDiagrams) requestAnimationFrame(window.redrawDiagrams);
+  requestAnimationFrame(() => document.querySelector('meta[name=theme-color]').content = getComputedStyle(root).getPropertyValue('--bar-bg').trim());
+}
+themeSel.value = root.getAttribute('data-theme');
+themeSel.onchange = () => setTheme(themeSel.value);
+
+// "On this page" is built from the h2 headings, so generated pages get it for free
+const toc = document.getElementById('toc');
+const heads = [...document.querySelectorAll('#article h2')];
+heads.forEach(h => { const a = document.createElement('a'); a.href = '#' + h.id; a.textContent = h.textContent; toc.appendChild(a); });
+const links = [...toc.children];
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id));
+}), { rootMargin: '-10% 0px -75% 0px' });
+heads.forEach(h => io.observe(h));
+
+const side = document.getElementById('side'), mb = document.getElementById('menu-btn');
+mb.onclick = () => mb.setAttribute('aria-expanded', side.classList.toggle('open'));
+
+// Mermaid diagrams: loaded only on pages that have them, colored from the active theme
+const diagrams = [...document.querySelectorAll('pre.mermaid')];
+if (diagrams.length) {
+  diagrams.forEach(d => { d.dataset.src = d.textContent; });
+  // Self-hosted Mermaid + ELK layout (see tools/mermaid-elk/README.md): no CDN needed
+  new Promise((ok, fail) => {
+    const s = document.createElement('script');
+    s.src = 'vendor/mermaid-11.17.2-elk.min.js'; s.onload = ok; s.onerror = fail;
+    document.head.appendChild(s);
+  }).then(() => {
+    const mermaid = window.mermaid;
+    // Draws are queued one after another: two at once (a theme change while the first draw
+    // is still running) made Mermaid read a half-replaced node and print "Syntax error".
+    let queue = Promise.resolve();
+    const draw = () => (queue = queue.then(async () => {
+      // mermaid can't parse color-mix() or var(); resolve every color to #rrggbb through a canvas
+      const cx = document.createElement('canvas').getContext('2d'), probe = document.createElement('span');
+      document.body.appendChild(probe);
+      const v = c => { probe.style.color = `var(${c})`; cx.fillStyle = '#000'; cx.fillStyle = getComputedStyle(probe).color; return cx.fillStyle; };
+      mermaid.initialize({ startOnLoad: false, layout: 'elk', theme: 'base', fontFamily: 'JetBrains Mono, monospace', themeVariables: {
+        background: v('--bg-mantle'), primaryColor: v('--bg-surface0'), primaryTextColor: v('--text-main'),
+        primaryBorderColor: v('--accent-primary'), lineColor: v('--text-muted'), secondaryColor: v('--bg-surface1'),
+        tertiaryColor: v('--bg-crust'), noteBkgColor: v('--bg-surface0'), noteTextColor: v('--text-main'),
+        actorBkg: v('--bg-surface0'), actorBorder: v('--accent-primary'), actorTextColor: v('--text-main'), signalColor: v('--text-main') } });
+      probe.remove();
+      for (const d of diagrams) {
+        d.removeAttribute('data-processed'); d.textContent = d.dataset.src;
+        try { await mermaid.run({ nodes: [d] }); d.classList.remove('failed'); }
+        catch (e) {
+          // In some browsers the very first ELK render fails and the next ones work: retry ELK
+          // once, and only then fall back to the plain layout.
+          console.warn('lazyftp docs: first ELK attempt failed, retrying', e);
+          d.removeAttribute('data-processed'); d.textContent = d.dataset.src;
+          try { await mermaid.run({ nodes: [d] }); d.classList.remove('failed'); continue; } catch (e1) { e = e1; }
+          console.error('lazyftp docs: ELK layout failed, falling back', e);
+          try {
+            d.removeAttribute('data-processed'); d.textContent = '%%{init: {"layout": "dagre"}}%%\n' + d.dataset.src;
+            await mermaid.run({ nodes: [d] }); d.classList.remove('failed');
+          } catch (e2) { console.error('lazyftp docs: diagram failed', e2); d.classList.add('failed'); d.textContent = d.dataset.src; }
+        }
+      }
+    }));
+    window.redrawDiagrams = draw;
+    // wait for the web fonts so text is measured with the final font
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(draw);
+  }).catch(e => { console.error('lazyftp docs: Mermaid did not load', e); diagrams.forEach(d => d.classList.add('failed')); });
+}
+
+// keys, like the app: / search (not wired yet), t cycles the theme
+addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey || /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  if (e.key === 't') { const o = [...themeSel.options]; setTheme(o[(themeSel.selectedIndex + 1) % o.length].value); }
+});
+</script>
+</body>
+</html>
