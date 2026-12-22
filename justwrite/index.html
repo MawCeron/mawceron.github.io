@@ -123,7 +123,9 @@ sudo install justwrite /usr/local/bin/</p>
 
   <p data-i18n="d0"><strong>Saving is atomic.</strong> Writes go to a temporary file beside the document and are renamed into place, so a failed save leaves the previous draft intact.</p>
 
-  <p data-i18n="d1"><strong>Unsaved changes survive a crash.</strong> A hidden swap file is written every few seconds while there is something unsaved. If it is newer on the next open, justwrite offers to recover it.</p>
+  <p data-i18n="d1"><strong>Unsaved changes survive a crash.</strong> Once you pause typing for two seconds, or every thirty while you never do, a hidden swap file is written beside the document, and only when something changed. If it is still there and differs on the next open, justwrite offers to recover it.</p>
+
+  <p data-i18n="d7"><strong>A slow disk never freezes the page.</strong> Saving, opening, reloading and listing a directory happen in the background, so a network share or a USB stick that stops answering does not take the editor with it.</p>
 
   <p data-i18n="d2"><strong>Text is measured in terminal cells.</strong> CJK text, emoji and combining marks stay inside the page, and the cursor, selection and Backspace step over whole characters, never half of one.</p>
 
@@ -142,7 +144,7 @@ sudo install justwrite /usr/local/bin/</p>
 </main>
 
 <div class="statusline">
-  <div class="left"><a class="badge ver" href="https://github.com/MawCeron/justwrite/releases/latest">v1.0.1</a><span class="file">justwrite.md</span></div>
+  <div class="left"><a class="badge ver" href="https://github.com/MawCeron/justwrite/releases/latest">v1.0.3</a><span class="file">justwrite.md</span></div>
   <a class="badge chip" href="#keys">F1 Help</a>
 </div>
 
@@ -178,7 +180,8 @@ window.JW_ES = {
  "undo": "Deshacer funciona por ráfagas: un Ctrl+Z deshace una palabra, no una letra.",
  "details": "Detalles que vale la pena conocer",
  "d0": "<strong>Guardar es atómico.</strong> Lo escrito va a un archivo temporal junto al documento y luego se renombra en su lugar, así que un guardado fallido deja intacto el borrador anterior.",
- "d1": "<strong>Los cambios sin guardar sobreviven a un fallo.</strong> Mientras haya algo sin guardar, cada pocos segundos se escribe un archivo de respaldo oculto. Si es más reciente la próxima vez que abres el documento, justwrite ofrece recuperarlo.",
+ "d1": "<strong>Los cambios sin guardar sobreviven a un fallo.</strong> Cuando haces una pausa de dos segundos al escribir, o cada treinta si nunca la haces, se escribe un archivo de respaldo oculto junto al documento, y solo si algo cambió. Si sigue ahí y difiere la próxima vez que abres el documento, justwrite ofrece recuperarlo.",
+ "d7": "<strong>Un disco lento nunca congela la página.</strong> Guardar, abrir, recargar y listar un directorio ocurren en segundo plano, así que una carpeta de red o una memoria USB que deja de responder no arrastra al editor.",
  "d2": "<strong>El texto se mide en celdas de terminal.</strong> El texto CJK, los emoji y los signos combinantes se quedan dentro de la página, y el cursor, la selección y Retroceso avanzan por caracteres completos, nunca por la mitad de uno.",
  "d3": "<strong>Guardar sigue los enlaces simbólicos.</strong> Un documento abierto a través de un enlace se escribe en el archivo al que apunta, y el enlace se queda.",
  "d4": "<strong>Solo se abren archivos UTF-8.</strong> Cualquier otro, como Latin-1 o Windows-1252, se rechaza explicando el motivo, en lugar de reescribirse con caracteres de reemplazo en el siguiente guardado.",
