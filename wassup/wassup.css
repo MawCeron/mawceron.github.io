@@ -24,6 +24,7 @@
   --warning-fg: #6b4c00;
   --warning-border: #e5a50a;
   --code-bg: rgb(0 0 6 / 6%);
+  --map-land: #ece8dd; --map-water: #a9d3f0; --map-road: #ffffff; --map-block: #d9d4c4;
   --shadow: 0 1px 2px rgb(0 0 0 / 10%);
   --sans: "Inter", "Adwaita Sans", "Cantarell", system-ui, sans-serif;
   --mono: "JetBrains Mono", "Adwaita Mono", ui-monospace, monospace;
@@ -31,6 +32,7 @@
 
 :root.dark {
   color-scheme: dark;
+  --map-land: #34342f; --map-water: #1f4a66; --map-road: #55554d; --map-block: #2a2a26;
   --accent-fg: #78e9ab;
   --window-bg: #222226;
   --view-bg: #1d1d20;
@@ -244,3 +246,32 @@ button { font: inherit; color: inherit; }
   .bubble-enter, .typing i { animation: none; }
   .chat { scroll-behavior: auto; }
 }
+
+/* simulated messages: poll, contact, location, sticker with sound, quote, deleted */
+.poll { min-width: min(320px, 78vw); }
+.poll-hint { font-size: .8em; color: var(--dim); margin: 2px 0 6px; }
+.poll-opts { display: grid; gap: 6px; }
+.poll-opt { display: grid; grid-template-columns: 20px 1fr auto; gap: 2px 8px; align-items: center; text-align: left; border: 0; background: transparent; padding: 4px 2px; border-radius: 8px; cursor: pointer; font: inherit; color: inherit; }
+.poll-opt:hover { background: var(--hover); }
+.poll-opt .radio { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--dim); box-sizing: border-box; }
+.poll-opt.on .radio { border-color: var(--accent-deep); background: radial-gradient(var(--accent-deep) 45%, transparent 50%); }
+.poll-n { font-size: .85em; color: var(--dim); }
+.poll-bar { grid-column: 2 / 4; height: 6px; border-radius: 3px; background: var(--code-bg); overflow: hidden; }
+.poll-bar i { display: block; height: 100%; background: var(--accent-deep); transition: width .25s ease; }
+.poll-foot { font-size: .8em; color: var(--dim); margin-top: 6px; }
+.contact { min-width: min(280px, 78vw); }
+.contact-head { display: flex; align-items: center; gap: 10px; }
+.contact-av { width: 40px; height: 40px; border-radius: 50%; background: #c64600; color: #fff; display: grid; place-items: center; font-weight: 700; flex: none; }
+.contact-num { font-size: .85em; color: var(--dim); }
+.location { width: min(320px, 78vw); }
+.location .map { display: block; width: 100%; height: 150px; border-radius: 8px; }
+.ssticker { position: relative; display: grid; place-items: center; width: 132px; height: 132px; border-radius: 22px; background: var(--card-bg); border: 5px solid #fff; box-shadow: 0 2px 6px rgb(0 0 0 / 20%); transform: rotate(2deg); }
+.ss-emoji { font-size: 72px; line-height: 1; }
+.ssticker.playing .ss-emoji { animation: ssbounce .45s ease-in-out infinite alternate; }
+@keyframes ssbounce { from { transform: translateY(0) rotate(-6deg); } to { transform: translateY(-8px) rotate(6deg); } }
+.ss-play { position: absolute; right: 6px; bottom: 6px; width: 32px; height: 32px; border-radius: 50%; border: 0; cursor: pointer; background: rgb(0 0 0 / 55%); color: #fff; display: grid; place-items: center; }
+.ss-play .icon { width: 16px; height: 16px; }
+.quote { border-left: 3px solid var(--accent-deep); padding: 2px 8px; margin-bottom: 4px; border-radius: 4px; background: var(--code-bg); font-size: .9em; }
+.quote b { color: var(--accent-fg); }
+.deleted { font-style: italic; color: var(--dim); }
+@media (prefers-reduced-motion: reduce) { .ssticker.playing .ss-emoji { animation: none; } .poll-bar i { transition: none; } }

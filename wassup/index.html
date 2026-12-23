@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Wassup — WhatsApp nativo y ligero para GNOME</title>
-  <meta name="description" content="Un cliente no oficial y nativo de WhatsApp para GNOME. Sin vista web: unos 73 MB de RAM entre el daemon en Go y la interfaz en Rust con GTK 4 y libadwaita." />
+  <meta name="description" content="Un cliente no oficial y nativo de WhatsApp para GNOME. Sin vista web: unos 97 MB de RAM entre el daemon en Go y la interfaz en Rust con GTK 4 y libadwaita." />
   <link rel="canonical" href="https://mawceron.dev/wassup/">
   <script>!function(){var l=new URLSearchParams(location.search).get("lang"),s;try{l?localStorage.setItem("wassup-lang",l):s=localStorage.getItem("wassup-lang")}catch(e){}l=l||s||navigator.language;document.documentElement.lang=/^es/i.test(l)?"es":"en"}()</script>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -31,7 +31,7 @@
           <img src="wassup-lockup.svg" width="417" height="112" alt="Wassup">
         </a>
         <div class="presence">
-          <span class="presence-sub" data-i18n="status_online">en línea · ~73 MB de RAM</span>
+          <span class="presence-sub" data-i18n="status_online">en línea · ~97 MB de RAM</span>
         </div>
       </div>
       <div class="hb-buttons">
@@ -89,7 +89,7 @@
     const C = 'code';
     const copy = {
       es: {
-        status_online: 'en línea · ~73 MB de RAM',
+        status_online: 'en línea · ~97 MB de RAM',
         sr_title: 'Wassup: un cliente nativo de WhatsApp para GNOME',
         input_label: 'Escribe una pregunta',
         input_placeholder: 'Pregúntale algo a Wassup…',
@@ -98,7 +98,7 @@
         fineprint: 'Wassup no está afiliado con Meta ni con WhatsApp · GPL-3.0-or-later · <a href="../es/">mawceron.dev</a>',
         copy_cmd: 'Copiar',
         copied_toast: 'Comando copiado',
-        download_rpm: 'Descargar el RPM',
+        download_rpm: 'Descargar paquetes',
         open_github: 'Ver en GitHub',
         open_milestones: 'Milestones',
         open_roadmap_doc: 'docs/roadmap.md',
@@ -106,17 +106,17 @@
         play_label: 'Reproducir nota de voz',
         voice_transcript_label: 'Transcripción',
         voice_transcript: 'El truco es simple: un daemon ligero en Go, con whatsmeow y SQLite, se queda recibiendo mensajes y mandando notificaciones aunque cierres la ventana. La interfaz en Rust con GTK 4 solo aparece cuando la necesitas.',
-        photo_alt: 'Un chat de grupo en Wassup con una foto, la vista previa de un enlace, una nota de voz con su onda, un mensaje reenviado, una respuesta editada y una mención',
+        photo_alt: 'Un chat de grupo en Wassup con una foto, la vista previa de un enlace, una nota de voz con su onda, un mensaje reenviado, una respuesta editada, una encuesta y una mención',
         initial: [
           { type: 'bubble', text: '¡Qué onda! 👋 Soy <b>Wassup</b>, un cliente nativo y no oficial de WhatsApp para GNOME.' },
-          { type: 'bubble', text: 'No envuelvo WhatsApp Web: hablo el protocolo directamente, así que uso <b>unos 73 MB de RAM</b>, donde los clientes hechos sobre una vista web pasan de 1 GB.' },
-          { type: 'sticker', big: '73 MB vs 1.3 GB', sub: 'Tu ventilador te lo va a agradecer 🧊' },
+          { type: 'bubble', text: 'No envuelvo WhatsApp Web: hablo el protocolo directamente, así que uso <b>unos 97 MB de RAM</b> en un chat normal, donde los clientes hechos sobre una vista web pasan de 1 GB.' },
+          { type: 'sticker', big: '97 MB vs 1.3 GB', sub: 'Tu ventilador te lo va a agradecer 🧊' },
           { type: 'photo', caption: 'Así me veo 👀 Ventana de GTK 4 y libadwaita, en claro y en oscuro.' },
           { type: 'voice', duration: '0:16' }
         ],
         chips: [
           { id: 'features', label: '✨ ¿Qué sabe hacer?' },
-          { id: 'ram', label: '🧊 ¿Por qué solo 73 MB?' },
+          { id: 'ram', label: '🧊 ¿Cuánta memoria usa?' },
           { id: 'daemon', label: '🔔 ¿Y si cierro la ventana?' },
           { id: 'install', label: '📦 ¿Cómo lo instalo?' },
           { id: 'ban', label: '⚠️ ¿Es seguro para mi cuenta?' },
@@ -126,11 +126,17 @@
         ],
         answers: {
           features: [
-            { type: 'bubble', text: 'Todo para chatear sin salir de GNOME: textos, fotos, videos, documentos, GIFs, notas de voz y <b>stickers animados</b> sincronizados con tu teléfono, con respuestas, reacciones, vistas previas de enlaces y menciones. También edito, borro, copio y reenvío mensajes, y guardo los mensajes temporales y los chats bloqueados como el teléfono.' },
-            { type: 'bubble', text: `Puedes <b>recortar, dibujar y escribir</b> sobre una foto antes de enviarla o de hacer un sticker con ella. En un grupo, <${C}>@</${C}> lista a sus miembros, y una mención tuya avisa aunque el chat esté silenciado. Busco chats y mensajes dentro de un chat, y en Wayland puedes asignar <${C}>wassup --toggle</${C}> a una tecla. 🚀` }
+            { type: 'bubble', text: 'Todo para chatear sin salir de GNOME, sincronizado con tu teléfono: textos, fotos, videos, documentos, GIFs, notas de voz y <b>stickers animados</b>. Mira cómo se ve; <b>toca lo que quieras</b>. 👇' },
+            { type: 'poll', q: '¿Dónde paramos a comer?', hint: 'Elige una opción', opts: [{ t: 'En la cima', v: 3 }, { t: 'Junto al arroyo', v: 1 }], foot: 'Vota, o crea la tuya desde el menú de adjuntar, incluso como quiz.' },
+            { type: 'contact', name: 'Marta Ruiz', phone: '+52 449 555 0123', write: 'Escribir', copy: 'Copiar número', toast_w: 'Abriría el chat con Marta', toast_c: 'Número copiado' },
+            { type: 'location', name: 'Plaza de Armas', addr: 'Aguascalientes, México', open: 'Abrir en OpenStreetMap' },
+            { type: 'soundsticker', emoji: '🐸', label: 'Reproducir el sonido del sticker' },
+            { type: 'quoted', who: 'Marta Ruiz', quote: 'Foto', text: '¡Qué buena foto! ¿Me mandas el original?', edited: 'Editado' },
+            { type: 'deleted', text: 'Se eliminó este mensaje' },
+            { type: 'bubble', text: `Arriba: una encuesta, un contacto, una ubicación, un sticker con sonido y un mensaje editado y otro borrado, como en tu teléfono. En un grupo, <${C}>@</${C}> lista a sus miembros, y también puedes mencionar a todos. Busco chats y mensajes dentro de un chat, y en Wayland puedes asignar <${C}>wassup --toggle</${C}> a una tecla. 🚀` }
           ],
           ram: [
-            { type: 'bubble', text: 'Con una cuenta real de <b>38 chats y unos 7,200 mensajes</b>, sin ningún chat abierto, el daemon y la interfaz juntos usan unos <b>73 MB (PSS)</b>, contra 384 MB de Whats4Linux y <b>1.3 GB</b> de Karere en la misma cuenta.' },
+            { type: 'bubble', text: 'En una prueba con la misma cuenta y los mismos chats, el servicio y la ventana de Wassup 0.3.0 juntos usaron <b>97 MB</b> en un chat normal, contra <b>1,269 MB</b> de Karere (WhatsApp Web), que usa 17 procesos. En un chat lleno de stickers animados con sonido, un caso extremo, fueron <b>133 MB</b> contra <b>1,378 MB</b>. Unas 10 veces menos en esta prueba; la memoria depende sobre todo del contenido multimedia de los chats.' },
             { type: 'bubble', text: 'El secreto: ninguna vista web, GTK 4 dibujando por software y una <b>fuente de emoji en mapa de bits</b> que viene en el paquete, porque la fuente de emoji por defecto hace crecer la interfaz cientos de megas. 🧊' }
           ],
           daemon: [
@@ -138,8 +144,8 @@
             { type: 'bubble', text: `Si de verdad quieres apagarlo todo, <${C}>Ctrl+Q</${C}> sale después de confirmar y detiene los dos hasta que vuelvas a abrir Wassup. 🔕` }
           ],
           install: [
-            { type: 'bubble', text: 'Estoy en desarrollo temprano y solo me han probado en <b>Fedora 44 y 45</b>. Las primeras versiones son un RPM; un mismo archivo se instala en cualquier versión de Fedora que tenga las bibliotecas que necesito. En otras distribuciones me puedes compilar desde el código.' },
-            { type: 'code', cmd: 'sudo dnf install ./wassup-*.x86_64.rpm', note: 'Luego ábreme desde el lanzador de aplicaciones y escanea el código QR con tu teléfono, como al vincular cualquier otro dispositivo.' }
+            { type: 'bubble', text: 'Lo uso a diario en <b>Fedora 45</b>; en Debian 13, Ubuntu 26.04 y Arch solo se ha probado la ventana, en contenedores. Hay un RPM para Fedora, un <b>.deb</b> para Debian y Ubuntu, y un tarball que se instala en tu carpeta personal, también para Arch.' },
+            { type: 'code', cmd: 'sudo dnf install ./wassup-*.x86_64.rpm', note: 'Fedora 44 y 45. En Debian 13 o Ubuntu 26.04: sudo apt install ./wassup_*_amd64.deb. Luego ábreme desde el lanzador de aplicaciones y escanea el código QR con tu teléfono, como al vincular cualquier otro dispositivo.' }
           ],
           ban: [
             { type: 'warning', title: 'Aviso honesto antes de vincular', text: 'Como soy un cliente no oficial, <b>Meta podría restringir las cuentas</b> que me usen. Pruébame primero con un número secundario. Y no estoy afiliado con Meta ni con WhatsApp.' }
@@ -151,7 +157,6 @@
           roadmap: [
             { type: 'bubble', text: 'Esto es lo que sigue, sin perder ligereza: 🗺️' },
             { type: 'roadmap', items: [
-              { ver: '0.3.0', focus: 'Más tipos de mensaje', desc: 'Encuestas, contactos y ubicaciones, y mensajes de empresas.' },
               { ver: '0.4.0', focus: 'Gestión de chats', desc: 'Marcas de silenciado, archivar, silenciar, fijar y eliminar chats.' },
               { ver: '0.5.0', focus: 'Cuentas y acceso', desc: 'Varias cuentas, vinculación con número de teléfono y bloqueo de la aplicación.' }
             ] }
@@ -162,7 +167,7 @@
         }
       },
       en: {
-        status_online: 'online · ~73 MB of RAM',
+        status_online: 'online · ~97 MB of RAM',
         sr_title: 'Wassup: a native WhatsApp client for GNOME',
         input_label: 'Type a question',
         input_placeholder: 'Ask Wassup something…',
@@ -171,7 +176,7 @@
         fineprint: 'Wassup is not affiliated with Meta or WhatsApp · GPL-3.0-or-later · <a href="../">mawceron.dev</a>',
         copy_cmd: 'Copy',
         copied_toast: 'Command copied',
-        download_rpm: 'Download the RPM',
+        download_rpm: 'Download packages',
         open_github: 'View on GitHub',
         open_milestones: 'Milestones',
         open_roadmap_doc: 'docs/roadmap.md',
@@ -179,17 +184,17 @@
         play_label: 'Play voice note',
         voice_transcript_label: 'Transcript',
         voice_transcript: 'The trick is simple: a light daemon in Go, with whatsmeow and SQLite, keeps receiving messages and sending notifications even after you close the window. The Rust and GTK 4 interface only shows up when you need it.',
-        photo_alt: 'A group chat in Wassup with a photo, a link preview, a voice note with its waveform, a forwarded message, an edited reply and a mention',
+        photo_alt: 'A group chat in Wassup with a photo, a link preview, a voice note with its waveform, a forwarded message, an edited reply, a poll and a mention',
         initial: [
           { type: 'bubble', text: 'Hey there! 👋 I\'m <b>Wassup</b>, an unofficial, native WhatsApp client for GNOME.' },
-          { type: 'bubble', text: 'I don\'t wrap WhatsApp Web: I speak the protocol directly, so I use <b>about 73 MB of RAM</b>, where the clients built on a web view use over 1 GB.' },
-          { type: 'sticker', big: '73 MB vs 1.3 GB', sub: 'Your laptop fan will thank you 🧊' },
+          { type: 'bubble', text: 'I don\'t wrap WhatsApp Web: I speak the protocol directly, so I use <b>about 97 MB of RAM</b> in a normal chat, where the clients built on a web view use over 1 GB.' },
+          { type: 'sticker', big: '97 MB vs 1.3 GB', sub: 'Your laptop fan will thank you 🧊' },
           { type: 'photo', caption: 'This is me 👀 A GTK 4 and libadwaita window, light and dark.' },
           { type: 'voice', duration: '0:16' }
         ],
         chips: [
           { id: 'features', label: '✨ What can it do?' },
-          { id: 'ram', label: '🧊 Why only 73 MB?' },
+          { id: 'ram', label: '🧊 How much memory?' },
           { id: 'daemon', label: '🔔 What if I close it?' },
           { id: 'install', label: '📦 How do I install it?' },
           { id: 'ban', label: '⚠️ Is my account safe?' },
@@ -199,11 +204,17 @@
         ],
         answers: {
           features: [
-            { type: 'bubble', text: 'Everything you need to chat without leaving GNOME: text, photos, videos, documents, GIFs, voice notes and <b>animated stickers</b> synced with your phone, with replies, reactions, link previews and mentions. I also edit, delete, copy and forward messages, and keep disappearing messages and locked chats as the phone does.' },
-            { type: 'bubble', text: `You can <b>crop, draw and write</b> on a photo before sending it or making a sticker from it. In a group, <${C}>@</${C}> lists its members, and a mention of you notifies even in a muted chat. I search chats and messages inside a chat, and on Wayland you can bind <${C}>wassup --toggle</${C}> to a key. 🚀` }
+            { type: 'bubble', text: 'Everything you need to chat without leaving GNOME, synced with your phone: text, photos, videos, documents, GIFs, voice notes and <b>animated stickers</b>. See how it looks; <b>tap anything</b>. 👇' },
+            { type: 'poll', q: 'Where do we stop for lunch?', hint: 'Choose one option', opts: [{ t: 'At the summit', v: 3 }, { t: 'By the creek', v: 1 }], foot: 'Vote, or make your own from the attach menu, even as a quiz.' },
+            { type: 'contact', name: 'Marta Ruiz', phone: '+52 449 555 0123', write: 'Write', copy: 'Copy number', toast_w: 'Would open the chat with Marta', toast_c: 'Number copied' },
+            { type: 'location', name: 'Plaza de Armas', addr: 'Aguascalientes, Mexico', open: 'Open on OpenStreetMap' },
+            { type: 'soundsticker', emoji: '🐸', label: 'Play the sticker\'s sound' },
+            { type: 'quoted', who: 'Marta Ruiz', quote: 'Photo', text: 'Great shot! Can you send me the original?', edited: 'Edited' },
+            { type: 'deleted', text: 'This message was deleted' },
+            { type: 'bubble', text: `Above: a poll, a contact, a location, a sticker with sound, and an edited and a deleted message, as on your phone. In a group, <${C}>@</${C}> lists its members, and you can mention everyone too. I search chats and messages inside a chat, and on Wayland you can bind <${C}>wassup --toggle</${C}> to a key. 🚀` }
           ],
           ram: [
-            { type: 'bubble', text: 'With a real account of <b>38 chats and about 7,200 messages</b> and no chat open, the daemon and the UI together use about <b>73 MB (PSS)</b>, against 384 MB for Whats4Linux and <b>1.3 GB</b> for Karere on the same account.' },
+            { type: 'bubble', text: 'In a test with the same account and the same chats, Wassup 0.3.0\'s service and window together used <b>97 MB</b> in a normal chat, against <b>1,269 MB</b> for Karere (WhatsApp Web), which runs 17 processes. In a chat full of animated stickers with sound, an extreme case, it was <b>133 MB</b> against <b>1,378 MB</b>. About 10 times less in this test; memory depends mostly on the media in the chats.' },
             { type: 'bubble', text: 'The secret: no web view, GTK 4 drawing in software, and a <b>bitmap emoji font</b> that ships in the package, because the default emoji font makes the UI grow by hundreds of megabytes. 🧊' }
           ],
           daemon: [
@@ -211,8 +222,8 @@
             { type: 'bubble', text: `When you really want everything off, <${C}>Ctrl+Q</${C}> quits after confirming and stops both until you open Wassup again. 🔕` }
           ],
           install: [
-            { type: 'bubble', text: 'I\'m in early development and have only been tested on <b>Fedora 44 and 45</b>. The first releases are an RPM; one file installs on every Fedora release with the libraries I need. Other distributions can build me from source.' },
-            { type: 'code', cmd: 'sudo dnf install ./wassup-*.x86_64.rpm', note: 'Then open me from the application launcher and scan the QR code with your phone, as when linking any other device.' }
+            { type: 'bubble', text: 'I\'m used daily on <b>Fedora 45</b>; on Debian 13, Ubuntu 26.04 and Arch only the window has been tested, in containers. There is an RPM for Fedora, a <b>.deb</b> for Debian and Ubuntu, and a tarball that installs in your home, also for Arch.' },
+            { type: 'code', cmd: 'sudo dnf install ./wassup-*.x86_64.rpm', note: 'Fedora 44 and 45. On Debian 13 or Ubuntu 26.04: sudo apt install ./wassup_*_amd64.deb. Then open me from the application launcher and scan the QR code with your phone, as when linking any other device.' }
           ],
           ban: [
             { type: 'warning', title: 'An honest heads-up before linking', text: 'Since I\'m an unofficial client, <b>Meta could restrict accounts</b> that use me. Try me with a secondary number first. And I\'m not affiliated with Meta or WhatsApp.' }
@@ -224,7 +235,6 @@
           roadmap: [
             { type: 'bubble', text: 'Here\'s what comes next, still featherlight: 🗺️' },
             { type: 'roadmap', items: [
-              { ver: '0.3.0', focus: 'More kinds of message', desc: 'Polls, contacts and locations, and messages from businesses.' },
               { ver: '0.4.0', focus: 'Managing chats', desc: 'Muted marks, archiving, muting, pinning and deleting.' },
               { ver: '0.5.0', focus: 'Accounts and access', desc: 'Several accounts, linking by phone number, and an application lock.' }
             ] }
@@ -317,6 +327,24 @@
         return;
       }
 
+      if (item.type === 'soundsticker') {
+        row.innerHTML = `<div class="ssticker"><span class="ss-emoji">${item.emoji}</span><button type="button" class="ss-play" aria-label="${item.label}" aria-pressed="false">${icon('play')}</button></div>`;
+        const box = row.firstChild, btn = row.querySelector('.ss-play');
+        let t0;
+        btn.onclick = () => {
+          const on = !box.classList.contains('playing');
+          if (on) ribbit();
+          box.classList.toggle('playing', on);
+          btn.setAttribute('aria-pressed', String(on));
+          btn.innerHTML = icon(on ? 'pause' : 'play');
+          clearTimeout(t0);
+          if (on) t0 = setTimeout(() => { box.classList.remove('playing'); btn.setAttribute('aria-pressed', 'false'); btn.innerHTML = icon('play'); }, 2400);
+        };
+        messages.appendChild(row);
+        scrollDown();
+        return;
+      }
+
       const wrap = document.createElement('div');
       wrap.className = 'bubble-wrap';
       const bubble = document.createElement('div');
@@ -356,6 +384,46 @@
             <a class="pill-btn suggested" href="https://github.com/MawCeron/Wassup" target="_blank" rel="noopener noreferrer">${t('open_github')} ↗</a>
             <a class="pill-btn" href="https://github.com/MawCeron/Wassup/releases/latest" target="_blank" rel="noopener noreferrer">${icon('download')}${t('download_rpm')}</a>
           </div>${meta()}`;
+      } else if (item.type === 'poll') {
+        bubble.classList.add('poll');
+        const votes = item.opts.map(o => o.v);
+        let picked = -1;
+        bubble.innerHTML = `<b>${item.q}</b><div class="poll-hint">${item.hint}</div>
+          <div class="poll-opts">${item.opts.map((o, i) => `<button type="button" class="poll-opt" data-i="${i}"><span class="radio"></span><span class="poll-label">${o.t}</span><span class="poll-n"></span><span class="poll-bar"><i></i></span></button>`).join('')}</div>
+          <div class="poll-foot">${item.foot}</div>${meta()}`;
+        const paint = () => {
+          const total = votes.reduce((a, b) => a + b, 0) || 1;
+          bubble.querySelectorAll('.poll-opt').forEach((b, i) => {
+            b.classList.toggle('on', i === picked);
+            b.querySelector('.poll-n').textContent = votes[i];
+            b.querySelector('.poll-bar i').style.width = `${Math.round(votes[i] / total * 100)}%`;
+          });
+        };
+        bubble.querySelectorAll('.poll-opt').forEach((b, i) => b.onclick = () => {
+          if (picked >= 0) votes[picked]--;
+          if (picked === i) picked = -1; else { picked = i; votes[i]++; }
+          paint();
+        });
+        paint();
+      } else if (item.type === 'contact') {
+        bubble.classList.add('contact');
+        bubble.innerHTML = `<div class="contact-head"><span class="contact-av">${item.name[0]}</span><div><b>${item.name}</b><div class="contact-num">${item.phone}</div></div></div>
+          <div class="actions"><button type="button" class="pill-btn suggested" data-w>${item.write}</button><button type="button" class="pill-btn" data-c>${item.copy}</button></div>${meta()}`;
+        bubble.querySelector('[data-w]').onclick = () => showToast(item.toast_w);
+        bubble.querySelector('[data-c]').onclick = () => { if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(item.phone).catch(() => {}); showToast(item.toast_c); };
+      } else if (item.type === 'location') {
+        bubble.classList.add('photo', 'location');
+        bubble.innerHTML = `<svg class="map" viewBox="0 0 300 150" role="img" aria-label="${item.name}" preserveAspectRatio="xMidYMid slice">
+            <rect width="300" height="150" fill="var(--map-land)"/><path d="M0 110 C60 90 90 130 150 100 S250 60 300 80 V150 H0Z" fill="var(--map-water)"/>
+            <g stroke="var(--map-road)" stroke-width="7" fill="none" stroke-linecap="round"><path d="M-10 40 L310 55"/><path d="M95 -10 L120 160"/><path d="M200 -10 L180 160"/></g>
+            <g fill="var(--map-block)"><rect x="10" y="60" width="70" height="34" rx="3"/><rect x="130" y="66" width="38" height="30" rx="3"/><rect x="210" y="66" width="70" height="26" rx="3"/><rect x="140" y="8" width="44" height="26" rx="3"/></g>
+            <path d="M150 52c-9 0-15 7-15 15 0 11 15 27 15 27s15-16 15-27c0-8-6-15-15-15z" fill="#e5484d" stroke="#fff" stroke-width="2"/><circle cx="150" cy="67" r="5" fill="#fff"/></svg>
+          <div class="caption"><b>${item.name}</b><div class="contact-num">${item.addr}</div></div>
+          <div class="actions" style="padding:0 6px 4px"><a class="pill-btn suggested" href="https://www.openstreetmap.org/?mlat=21.8823&amp;mlon=-102.2826#map=17/21.8823/-102.2826" target="_blank" rel="noopener noreferrer">${item.open} ↗</a></div>${meta()}`;
+      } else if (item.type === 'quoted') {
+        bubble.innerHTML = `<div class="quote"><b>${item.who}</b><div>${item.quote}</div></div><div>${item.text}</div><div class="meta">${item.edited} · ${now()}</div>`;
+      } else if (item.type === 'deleted') {
+        bubble.innerHTML = `<div class="deleted">🚫 ${item.text}</div>${meta()}`;
       } else if (item.type === 'roadmap') {
         bubble.innerHTML = `<div class="roadmap">${item.items.map(m => `
             <div class="milestone"><span class="ver">${m.ver}</span><div><b>${m.focus}</b><span class="desc">${m.desc}</span></div></div>`).join('')}
@@ -393,6 +461,33 @@
           setTimeout(() => { bars.forEach(b => b.classList.remove('on')); time.textContent = `0:00 / ${duration}`; }, 800);
         }
       }, 400);
+    }
+
+    // A synthesised "ribbit" for the sticker with sound: no audio file, only on a click.
+    let audioCtx;
+    function ribbit() {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      audioCtx = audioCtx || new AC();
+      const ctx = audioCtx, t = ctx.currentTime;
+      const out = ctx.createGain();
+      out.gain.value = 0.25;
+      const lp = ctx.createBiquadFilter();
+      lp.type = 'lowpass'; lp.frequency.value = 900;
+      lp.connect(out); out.connect(ctx.destination);
+      [0, 0.28].forEach(d => {
+        const osc = ctx.createOscillator(), amp = ctx.createGain(), lfo = ctx.createOscillator(), depth = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(150, t + d);
+        osc.frequency.exponentialRampToValueAtTime(260, t + d + 0.18);
+        lfo.frequency.value = 42; depth.gain.value = 40;   // the rattle in the throat
+        lfo.connect(depth); depth.connect(osc.frequency);
+        amp.gain.setValueAtTime(0.0001, t + d);
+        amp.gain.exponentialRampToValueAtTime(1, t + d + 0.03);
+        amp.gain.exponentialRampToValueAtTime(0.0001, t + d + 0.22);
+        osc.connect(amp); amp.connect(lp);
+        osc.start(t + d); lfo.start(t + d); osc.stop(t + d + 0.25); lfo.stop(t + d + 0.25);
+      });
     }
 
     let pending = [];
@@ -444,7 +539,7 @@
       ['roadmap', /\b(roadmap|futuro|viene|next|milestones?|0\.[345])\b/],
       ['install', /\b(instal\w*|rpm|fedora|dnf|descarg\w*|download)\b/],
       ['ban', /\b(ban\w*|riesgo|cuenta|account|risk|meta|segur\w*|safe)\b/],
-      ['ram', /\b(ram|memoria|memory|mb|73|emoji)\b/],
+      ['ram', /\b(ram|memoria|memory|mb|97|emoji)\b/],
       ['daemon', /\b(cerrar|cierro|close|notif\w*|daemon|wassupd|segundo plano|background)\b/],
       ['hood', /\b(go|golang|rust|gtk|libadwaita|c[oó]digo|code|source|repo|github|hecho|built|arquitectura)\b/],
       ['features', /\b(hacer|do|stickers?|funci\w*|features?|wayland|fotos?|photos?|grupos?|groups?)\b/]
