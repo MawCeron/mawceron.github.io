@@ -1159,6 +1159,7 @@ a {
   scrollbar-width: none;
   padding: 4px calc((100% - var(--slide)) / 2) 14px;
   outline-offset: -2px;
+  position: relative; /* slide.offsetLeft is measured from the strip, not from the page */
 }
 
 .carousel-strip::-webkit-scrollbar {
